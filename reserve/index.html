@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book your holiday at Lingers.</title>
+  <meta name="description" content="Have you found the perfect retreat to linger? Here you can book it directly. This way!">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="bar">
+      <button class="burger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="#top" aria-label="Lingers home">
+        <img src="assets/logo.svg" alt="Lingers | Suites &amp; Residence">
+      </a>
+      <div class="tools">
+        <a class="icon-btn" href="tel:003904711550970" title="+39 0471 155 0970" aria-label="Call">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.7c0-.6.4-1 1-1H7c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.lingers.it/en/lingers/picture-gallery" title="Picture gallery" aria-label="Picture gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4V5zm2 2v8.2l3.2-3.2 2.6 2.6L16 10l2 2V7H6zm0 10h12v-1.6l-2-2-3.4 3.4-2.6-2.6L6 17z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.lingers.it/en/stay/offers" title="Offers" aria-label="Offers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.7l5-.7L12 3.4z"/></svg>
+        </a>
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="langBtn" aria-expanded="false">EN</button>
+          <div class="lang-menu" id="langMenu" hidden>
+            <button data-lang="de">DE</button>
+            <button data-lang="it">IT</button>
+            <button data-lang="en" class="is-active">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <img class="menu-bg" src="assets/menu.jpg" alt="">
+    <div class="menu-inner">
+      <nav class="menu-nav" id="menuNav"></nav>
+      <div class="menu-side">
+        <div class="menu-social">
+          <a href="https://www.facebook.com/profile.php?id=100076903655169" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/lingers_suites_residence" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
+        </div>
+        <div class="menu-cta">
+          <a class="btn-enquire" href="https://www.lingers.it/en/stay/enquiries">Enquire</a>
+          <a class="btn-book" href="#booking">Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="intro">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="https://www.lingers.it/en/">Home</a>
+        <span> / </span>
+        <a href="https://www.lingers.it/en/stay">Stay</a>
+        <span> / </span>
+        <span>Book</span>
+      </nav>
+      <div class="intro-wrap">
+        <h1><span>So close to holiday bliss.</span></h1>
+        <p>Have you decided to enjoy a holiday at Lingers? Do you prefer to stay in a stylish suite or an elegant apartment? <strong>Book your stay in just a few clicks</strong> and you’ll be a step closer from basking in unforgettable moments. We look forward to welcoming you!</p>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="widget" id="widget"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="news">
+      <p class="overline">Newsletter</p>
+      <h2>Stay up to date</h2>
+      <form class="news-form" id="newsForm">
+        <label class="sr">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="news-row">
+          <label>Title
+            <select name="title">
+              <option value="">–</option>
+              <option>Mr</option>
+              <option>Ms</option>
+              <option>Family</option>
+            </select>
+          </label>
+          <label>Name<input name="name" type="text"></label>
+          <label>Surname*<input name="surname" type="text" required></label>
+          <label>E-mail*<input name="email" type="email" required></label>
+          <button type="submit">Submit</button>
+        </div>
+        <label class="consent"><input type="checkbox" required> Consent to marketing activities*</label>
+        <p class="news-msg" id="newsMsg" hidden>Thank you. Your details stay on this page.</p>
+      </form>
+    </div>
+
+    <div class="footer-mid">
+      <button class="lang-btn" type="button">EN</button>
+      <p class="quick-text">
+        <a href="https://www.lingers.it/en/lingers/morning-afternoon-delights">Breakfast &amp; afternoon delights</a>
+        <span>.</span>
+        <a href="https://www.lingers.it/en/lingers/pool-garden">Pool &amp; Garten</a>
+        <span>.</span>
+        <a href="https://www.lingers.it/en/lingers/the-taste-of-lingers">The taste of Lingers</a>
+        <span>.</span>
+        <a href="https://www.lingers.it/en/stay/suites-apartments">Suites &amp; apartments</a>
+      </p>
+      <address>
+        <span>Lingers | Suites &amp; Residence</span>
+        <span>The Linger Family</span>
+        <span>Strada Naun 21 - 39057</span>
+        <span>Appiano - Italy</span>
+        <p>You can reach us <strong>by telephone</strong><br>everyday from <strong>8 a.m. to 7 p.m</strong>.</p>
+        <a href="tel:003904711550970">+39 0471 155 0970</a>
+        <a href="mailto:info@lingers.it">info@lingers.it</a>
+      </address>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=100076903655169" target="_blank" rel="noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/lingers_suites_residence" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.tripadvisor.com/Hotel_Review-g1185111-d3291089-Reviews-Hotel_Linger-Cornaiano_Appiano_sulla_Strada_del_Vino_Province_of_South_Tyrol_Trentino.html" target="_blank" rel="noreferrer">Tripadvisor</a>
+      </div>
+      <p class="legal">
+        <a href="https://www.lingers.it/en/">Home</a> |
+        <a href="https://www.lingers.it/en/imprint">Imprint</a> |
+        <a href="https://www.lingers.it/en/privacy">Privacy</a> |
+        <button type="button" id="privacyOpen">Privacy settings</button> |
+        <a href="https://www.lingers.it/en/accessibility">Accessibility</a> |
+        <a href="https://www.lingers.it/en/site-map">Site map</a> |
+        VAT no.: IT03201980210 |
+        © 2026 Lingers | Suites &amp; Residence
+      </p>
+    </div>
+
+    <div class="footer-end">
+      <p class="seo-links">
+        <a href="https://www.lingers.it/en/lingers/pool-garden">Eppan hotel with pool</a>
+        <span>.</span>
+        <a href="https://www.lingers.it/en/lingers/the-taste-of-lingers">Overnight stay vineyard South Tyrol</a>
+        <span>.</span>
+        <a href="https://www.lingers.it/en/active/sightseeing">Eppan sights</a>
+      </p>
+      <button class="partners-btn" id="partnersBtn" aria-expanded="false">Partners <span>⌄</span></button>
+      <a class="powered" href="https://www.brandnamic.com/en" target="_blank" rel="noreferrer">
+        <img src="assets/created-by.svg" alt="Brandnamic GmbH | Leading Hospitality Solutions">
+      </a>
+    </div>
+    <div class="partners" id="partners" hidden>
+      <img src="assets/booking-suedtirol.png" alt="Booking Südtirol">
+      <img src="assets/ws1.png" alt="Südtiroler Weinstraße">
+      <img src="assets/pace.png" alt="Peace flag">
+      <img src="assets/eppan.jpg" alt="Eppan">
+    </div>
+  </footer>
+
+  <aside class="quick" id="quick">
+    <div class="quick-social">
+      <a href="https://www.facebook.com/profile.php?id=100076903655169" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+      <a href="https://www.instagram.com/lingers_suites_residence" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
+    </div>
+    <div class="quick-box">
+      <button type="button" class="quick-date" id="quickArrival"><span id="qaDay">11</span><span id="qaMonth">December</span></button>
+      <i></i>
+      <button type="button" class="quick-date" id="quickDeparture"><span id="qdDay">18</span><span id="qdMonth">December</span></button>
+      <a class="btn-enquire" href="https://www.lingers.it/en/stay/enquiries">Enquire</a>
+      <a class="btn-book" href="#booking">Book</a>
+    </div>
+  </aside>
+
+  <a class="award" href="https://www.awwwards.com/" target="_blank" rel="noreferrer" aria-label="Awwwards">
+    <img src="assets/awwwards.svg" alt="Awwwards">
+  </a>
+
+  <button class="access" id="accessBtn" aria-label="Accessibility">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 9h14v2h-5l1.5 8h-2.1l-.8-4h-1.2l-.8 4H8.5L10 11H5V9z"/></svg>
+  </button>
+
+  <div class="privacy" id="privacy" role="dialog" aria-labelledby="privacyTitle">
+    <div class="privacy-card">
+      <div class="privacy-top">
+        <h2 id="privacyTitle">Privacy Settings</h2>
+        <span aria-hidden="true">◎</span>
+      </div>
+      <p>By using this website, you declare that you are over 16 years of age. We use cookies to improve your website experience. Some of these cookies are necessary for our website to function properly (essential cookies), while others collect anonymous statistical data to help us improve your browsing experience (functional cookies) or to show you personalised third-party advertisements (advertising cookies). You can use the corresponding opt-out buttons to choose which categories of cookies we may use. By clicking on "Accept all" or "Save settings", you consent to the use of cookies based on your settings. You can withdraw your consent at any time. For more information and setting options, please click on "More".</p>
+      <button class="more-link" type="button" id="privacyMore">More</button>
+      <div class="privacy-opts" id="privacyOpts" hidden>
+        <label><input type="checkbox" checked disabled> Essential</label>
+        <label><input type="checkbox" id="optFunc"> Functional</label>
+        <label><input type="checkbox" id="optMarket"> Marketing</label>
+      </div>
+      <div class="privacy-toggles">
+        <span>Marketing <i></i></span>
+        <span>Functional <i></i></span>
+        <span>Essential <i class="on"></i></span>
+      </div>
+      <div class="privacy-actions">
+        <button type="button" id="privacySave">Save settings</button>
+        <button type="button" id="privacyAccept">Accept all</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button type="button" class="lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* Agafay Ecolodge — Reserve-styled Contact & Booking Page */
+.agf-reserve-page {
+  background: #f7f4ee;
+  color: #1c2126;
+  font-family: "PP Fragment Serif", Georgia, serif;
+  font-size: 10px;
+  line-height: 1.3;
+  padding-top: 90px;
+  padding-bottom: 60px;
+  min-height: 100vh;
+}
+.agf-reserve-page * { box-sizing: border-box; }
+.agf-reserve-page button,
+.agf-reserve-page input,
+.agf-reserve-page select,
+.agf-reserve-page textarea { font-family: inherit; color: inherit; }
+.agf-reserve-page [hidden], .lightbox[hidden] { display: none !important; }
+.agf-reserve-page .intro { padding-top: 7em !important; }
+.agf-reserve-page .intro h1 {
+  font-family: "PP Fragment Serif", Georgia, serif;
+  color: #1c2126;
+  font-weight: 300;
+}
+.agf-reserve-page .collapse-head {
+  font-family: "PP Fragment Sans", Arial, sans-serif;
+  color: #1c2126;
+}
+.agf-reserve-page .day.bookable { background: rgba(45, 90, 61, 0.12); color: #1c2126; }
+.agf-reserve-page .day.selected { background: #5c6350 !important; color: #f7f4ee !important; }
+.agf-reserve-page .legend .g { background: rgba(45, 90, 61, 0.25); }
+.agf-reserve-page .legend .b { background: #5c6350; }
+.agf-reserve-page .room-side button,
+.agf-reserve-page .primary,
+.agf-reserve-page .status button,
+.quick .btn-book {
+  background: #1c2126 !important;
+  color: #f7f4ee !important;
+  border-color: #1c2126 !important;
+}
+.agf-reserve-page .room-side button:hover,
+.agf-reserve-page .primary:hover,
+.quick .btn-book:hover {
+  background: #5c6350 !important;
+  border-color: #5c6350 !important;
+}
+.agf-reserve-page .adult-btns button.active {
+  background: #1c2126 !important;
+  color: #f7f4ee !important;
+  border-color: #1c2126 !important;
+}
+.agf-contact-info-grid {
+  max-width: 1120px;
+  margin: 56px auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 32px;
+  font-size: 16px;
+}
+.agf-contact-card {
+  background: #fff;
+  border: 1px solid #dcd7cc;
+  padding: 28px;
+}
+.agf-contact-card h2 {
+  font-family: "PP Fragment Serif", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 14px;
+  color: #1c2126;
+}
+.agf-contact-card p, .agf-contact-card li {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #494d51;
+}
+.agf-contact-card a { color: #1c2126; text-decoration: underline; }
+.quick { z-index: 60 !important; font-family: "PP Fragment Serif", Georgia, serif; font-size: 10px; }
+.lightbox { z-index: 99999 !important; }
+@media (max-width: 900px) {
+  .agf-reserve-page { font-size: 9px; padding-top: 76px; }
+  .quick { display: none !important; }
+}
+
+.agf-reserve-page .intro { padding: 13em 0 0; margin-bottom: 10em; }
+.agf-reserve-page .crumb { margin-top: 0; }
+.agf-reserve-page .crumb {
+  margin: 0 0 3.93em 5.36em;
+  font-size: 1.4em;
+}
+.agf-reserve-page .intro-wrap {
+  width: min(109em, calc(100% - 6em));
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 9.5em;
+}
+.agf-reserve-page .intro h1 {
+  margin: 0;
+  font-family: "PP Fragment Sans", "Helvetica Neue", Arial, sans-serif, sans-serif;
+  font-weight: 400;
+  font-size: 3.6em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 2.1px;
+  color: #1c2126;
+}
+.agf-reserve-page .intro h1 span { font-size: inherit; line-height: inherit; }
+.agf-reserve-page .intro p {
+  margin: 2.5em 0 0;
+  font-size: 2.4em;
+  line-height: 1.4;
+  letter-spacing: 0.72px;
+}
+.agf-reserve-page .intro strong { font-weight: 700; }
+.agf-reserve-page .agf-booking-sec { margin-bottom: 10em; }
+.agf-reserve-page .widget {
+  width: min(1126px, calc(100% - 8em));
+  margin: 0 auto;
+  font-family: "PP Fragment Serif", Georgia, serif;
+  font-size: 16px;
+  color: #494d50;
+}
+.agf-reserve-page .collapse { margin-bottom: 24px; }
+.agf-reserve-page .collapse-head {
+  width: 100%;
+  border: 0;
+  background: #5c6350;
+  color: #fff;
+  padding: 12.8px 20px;
+  font-size: 20.8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.agf-reserve-page .collapse.disabled .collapse-head { opacity: 0.7; cursor: not-allowed; }
+.agf-reserve-page .collapse-head .chev { margin-left: auto; transition: transform .3s; }
+.agf-reserve-page .collapse.open .collapse-head .chev { transform: rotate(180deg); }
+.agf-reserve-page .collapse-body { display: none; }
+.agf-reserve-page .collapse.open .collapse-body { display: block; }
+.agf-reserve-page .occ {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  background: #fff;
+  margin-top: 16px;
+}
+.agf-reserve-page .occ-label {
+  background: #5c6350;
+  color: #fff;
+  padding: 16px 24px;
+}
+.agf-reserve-page .occ-label h3 { margin: 0; font-size: 16px; font-weight: 400; }
+.agf-reserve-page .occ-label p { margin: 8px 0 0; font-size: 14px; }
+.agf-reserve-page .occ-main {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+.agf-reserve-page .adults { display: flex; flex-direction: column; gap: 6px; }
+.agf-reserve-page .adults span { color: #565a5c; }
+.agf-reserve-page .adult-btns { display: flex; gap: 6px; }
+.agf-reserve-page .adult-btns button, .agf-reserve-page .add-room, .agf-reserve-page .small-btn {
+  border: 0;
+  background: #f1f1f1;
+  color: #565a5c;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.agf-reserve-page .adult-btns button.active { background: #5c6350; color: #fff; }
+.agf-reserve-page .note {
+  background: #f2efe8;
+  color: #1c2126;
+  border-bottom: 2px solid #5c6350;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+.agf-reserve-page .add-room { margin-left: auto; }
+.agf-reserve-page .remove-room { border: 0; background: none; cursor: pointer; color: #5c6350; }
+.agf-reserve-page .calendar {
+  background: #fff;
+  margin-top: 16px;
+  padding: 16px 8px 8px;
+  position: relative;
+}
+.agf-reserve-page .months {
+  display: flex;
+  justify-content: center;
+  gap: 5%;
+}
+.agf-reserve-page .month { width: 40%; max-width: 380px; min-width: 230px; }
+.agf-reserve-page .month select {
+  display: block;
+  margin: 0 auto 16px;
+  border: 0;
+  background: #f1f1f1;
+  padding: 12px;
+  color: #565a5c;
+  min-height: 48px;
+}
+.agf-reserve-page .weekdays, .agf-reserve-page .days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.agf-reserve-page .weekdays span { text-align: center; padding: 8px 0; font-size: 14px; color: #565a5c; }
+.agf-reserve-page .day {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  padding-top: 100%;
+  text-align: center;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: #494d50;
+  display: block;
+}
+.agf-reserve-page .day span {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.agf-reserve-page .day.bookable span { background: #5c6350; color: #1c2126; }
+.agf-reserve-page .day.warning span { background: #c8a97e; color: #1c2126; }
+.agf-reserve-page .day.selected span { background: #5c6350; color: #292929; }
+.agf-reserve-page .day.disabled { color: #dce0e0; cursor: default; }
+.agf-reserve-page .day.empty { cursor: default; }
+.agf-reserve-page .nav {
+  position: absolute;
+  top: 42%;
+  border: 0;
+  background: none;
+  font-size: 42px;
+  color: #8d9396;
+  cursor: pointer;
+  line-height: 1;
+}
+.agf-reserve-page .nav.prev { left: 8px; }
+.agf-reserve-page .nav.next { right: 8px; }
+.agf-reserve-page .legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  padding: 8px 0 16px;
+  color: #565a5c;
+}
+.agf-reserve-page .legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+.agf-reserve-page .legend .g { background: #5c6350; }
+.agf-reserve-page .legend .o { background: #c8a97e; }
+.agf-reserve-page .legend .b { background: #5c6350; }
+.agf-reserve-page .status {
+  background: #f1f1f1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #565a5c;
+  padding: 8px 160px;
+  text-align: center;
+}
+.agf-reserve-page .status button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border: 0;
+  background: #5c6350;
+  color: #fff;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.agf-reserve-page .status button:disabled { opacity: 0.55; cursor: not-allowed; }
+.agf-reserve-page .offer-info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 8px;
+  font-size: 12px;
+}
+.agf-reserve-page .room {
+  display: grid;
+  grid-template-columns: 25% 1fr 22%;
+  background: #fff;
+  margin-top: 28px;
+}
+.agf-reserve-page .room-photo {
+  position: relative;
+  background: #f1f1f1;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.agf-reserve-page .room-photo img { width: 100%; height: 100%; object-fit: cover; }
+.agf-reserve-page .room-photo em {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-style: normal;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.agf-reserve-page .room-copy { padding: 16px 0 16px 3%; }
+.agf-reserve-page .room-copy h3 {
+  margin: 0 0 6px;
+  font-size: 22.4px;
+  font-weight: 600;
+  color: #5c6350;
+}
+.agf-reserve-page .meta { display: flex; gap: 16px; font-size: 15px; margin: 8px 0; }
+.agf-reserve-page .room-copy p { margin: 8px 0; font-size: 15.2px; line-height: 1.25; }
+.agf-reserve-page .details {
+  border: 0;
+  background: #f1f1f1;
+  color: #565a5c;
+  padding: 10px 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.agf-reserve-page .features { display: none; columns: 2; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.agf-reserve-page .features.open { display: block; }
+.agf-reserve-page .room-side { padding: 16px 3% 24px; text-align: right; }
+.agf-reserve-page .price { font-weight: 600; margin-bottom: 12px; }
+.agf-reserve-page .price strong { font-size: 28px; padding-left: 4px; }
+.agf-reserve-page .room-side button, .agf-reserve-page .widget .primary {
+  background: #5c6350;
+  color: #fff;
+  border: 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.agf-reserve-page .room.unavailable { opacity: 0.55; }
+.agf-reserve-page .guest-form, .agf-reserve-page .summary { background: #fff; padding: 24px 28px 32px; }
+.agf-reserve-page .fields { display: grid; grid-template-columns: 20% 38% 38%; gap: 16px 2%; }
+.agf-reserve-page .fields label, .agf-reserve-page .wide { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #565a5c; }
+.agf-reserve-page .fields input, .agf-reserve-page .fields select, .agf-reserve-page .wide textarea, .agf-reserve-page .wide select {
+  border: 0;
+  background: #f1f1f1;
+  padding: 12px;
+  min-height: 48px;
+}
+.agf-reserve-page .wide { grid-column: 1 / -1; }
+.agf-reserve-page .half { grid-column: span 1; }
+.agf-reserve-page .error { color: #cc3e46; font-size: 13px; }
+.agf-reserve-page .summary table { width: 100%; border-collapse: collapse; }
+.agf-reserve-page .summary th, .agf-reserve-page .summary td { text-align: left; padding: 12px; }
+.agf-reserve-page .summary td { text-align: right; }
+.agf-reserve-page .done { text-align: center; padding: 48px 20px; background: #fff; }
+.agf-reserve-page .done h3 { font-family: "PP Fragment Sans", "Helvetica Neue", Arial, sans-serif, sans-serif; font-weight: 400; font-size: 28px; color: #1c2126; }
+.quick {
+  position: fixed;
+  left: 5em;
+  bottom: 5em;
+  z-index: 60;
+  pointer-events: none;
+}
+.quick-social {
+  flex-direction: column;
+  gap: 1.2em;
+  margin-bottom: 1.6em;
+  pointer-events: auto;
+  color: #d5d0c5;
+  font-size: 1.4em;
+}
+.quick-box {
+  display: flex;
+  background: #fff;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(119, 113, 98, 0.08);
+}
+.quick-date {
+  border: 0;
+  background: #fff;
+  min-width: 8.4em;
+  padding: 1em 1.4em 1.2em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "PP Fragment Sans", "Helvetica Neue", Arial, sans-serif, sans-serif;
+  color: #1c2126;
+}
+.quick-date span:first-child { font-size: 3.2em; line-height: 1; }
+.quick-date span:last-child { font-size: 1.3em; margin-top: 0.4em; }
+.quick-box i { width: 1px; background: #e0ddd7; margin: 1.4em 0; }
+.quick-box .btn-enquire, .quick-box .btn-book { min-width: 9.5em; font-size: 1.5em; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.86);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 86vw; max-height: 84vh; }
+.lightbox button {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 42px;
+  cursor: pointer;
+}
+.lb-close { top: 16px; right: 24px; }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+.agf-reserve-page @media (max-width: 1024px) {
+  .bar { height: 7em; padding: 0 2.4em; }
+.quick { display: none; }
+.agf-reserve-page .intro-wrap { padding: 0 1em; width: calc(100% - 3em); }
+.agf-reserve-page .crumb { margin-left: 1.5em; }
+.agf-reserve-page .room { grid-template-columns: 1fr; }
+.agf-reserve-page .occ { grid-template-columns: 1fr; }
+.agf-reserve-page .months { flex-direction: column; align-items: center; }
+.agf-reserve-page .month { width: 86%; }
+.agf-reserve-page .news-row, .agf-reserve-page .fields { grid-template-columns: 1fr; }
+.agf-reserve-page .menu-inner { padding: 10em 2em 4em; flex-direction: column; }
+.agf-reserve-page .menu-group > button { font-size: 4.2em; }
+.agf-reserve-page .logo img { width: 14em; }
+.agf-reserve-page }
+@media (max-width: 767px) {
+  .bar { height: 8em; }
+.agf-reserve-page .tools .icon-btn { display: none; }
+.agf-reserve-page .award { display: none; }
+.agf-reserve-page .footer-end { justify-content: center; }
+
+}

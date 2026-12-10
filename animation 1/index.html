@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agafay Ecolodge — Une nouvelle dimension de bien-être</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.is-embed #siteHeader,
+    body.is-embed #siteMenu,
+    body.is-embed #report,
+    body.is-embed .lottie-wrap {
+      display: none !important;
+    }
+  </style>
+  <script>
+    if (location.search.indexOf('embed=1') !== -1) {
+      document.addEventListener('DOMContentLoaded', function () {
+        document.body.classList.add('is-embed');
+      });
+    }
+  </script>
+</head>
+<body>
+  <canvas id="grain" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#top" aria-label="Walton Family Foundation">
+      <span class="logo-w">W</span>
+      <span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">
+      <span class="menu-label">MENU</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <nav class="site-menu" id="siteMenu" hidden>
+    <button class="menu-close" id="menuClose" type="button">Close</button>
+    <a href="#chapter-01">01 — Highest potential</a>
+    <a href="#chapter-02">02 — Opportunity today</a>
+    <a href="#cine">Lets go deeper</a>
+    <a href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noreferrer">Full report</a>
+  </nav>
+
+  <aside class="progress" id="progress" aria-hidden="true">
+    <span class="progress-mark"><i></i><i></i><i></i></span>
+    <span class="progress-track"><b id="progressDot"></b></span>
+    <span class="progress-dots"><i></i><i></i><i></i><i></i><i></i></span>
+  </aside>
+
+  <div class="report" id="report">
+    <span>02 / 08</span>
+    <a href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noreferrer">FULL REPORT <b>↗</b></a>
+  </div>
+
+  <main id="top">
+    <section class="hero" id="hero" data-block="hero">
+      <div class="hero-pin" id="heroPin">
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line"><span>Une</span></span>
+          <span class="line"><span class="italic">nouvelle</span></span>
+          <span class="line"><span>dimension</span></span>
+          <span class="line"><span>de bien-être</span></span>
+        </h1>
+        <div class="phase-one" id="phaseOne"></div>
+        <div class="phase-two" id="phaseTwo">
+          <svg viewBox="0 0 1405 698" preserveAspectRatio="none" aria-hidden="true">
+            <path id="pathTwo" d="M62 696.521C486.5 653.021 1075.8 493.019 1279 339.019C1482.2 185.019 1408.5 22.5206 1263.5 5.52084C1014.33 -23.6916 453.9 77.0215 -26.5 653.021"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-gap" aria-hidden="true"></div>
+      <div class="cue-block">
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span class="cue-tri"></span>
+          <span class="cue-line" id="cueLine"></span>
+          <span class="cue-dot"></span>
+        </div>
+        <div class="cue-buffer" aria-hidden="true"></div>
+        <div class="chapter-one" id="chapter-01">
+          <div class="caption">[01]</div>
+          <h2>Propulsés par la nature au cœur du désert d’Agafay.</h2>
+          <p>À seulement 20 minutes de Marrakech, l’Agafay Ecolodge est né d’une profonde passion pour la nature, le désert d’Agafay et l’art de vivre marocain. Alimenté principalement à l’énergie solaire, notre oasis verte allie luxe discret, sérénité absolue et respect de l’environnement.</p>
+        </div>
+      </div>
+      <div class="phase-three" id="phaseThree">
+        <svg viewBox="0 0 1512 625" aria-hidden="true">
+          <path id="pathThree" d="M-2 0.585938C315.5 440.086 882.5 623.086 1536.5 623.086"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="circle" id="chapter-02" data-block="circular-trail">
+      <div class="circular-trail__inner" id="circleInner">
+        <div class="circular-trail__text" id="conditions">
+          <p>Entre dunes minérales, jardins verdoyants et sommets de l’Atlas, chaque instant invite à ralentir.</p>
+        </div>
+        <div class="circular-trail__heading" id="circleCopy">
+          <div class="caption">[02]</div>
+          <h2>Que signifie le <em>bien-être</em><br />à Agafay ?</h2>
+        </div>
+        <div class="circle-orbit" id="circleOrbit"></div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div class="cta-copy">
+        <p>De la détente au soleil avec notre <button class="gallup" type="button"><span>Pass Journée</span><i>+</i></button> aux soirées magiques sous les étoiles avec notre Pass Soirée, chaque expérience est pensée pour vous.<br /><em>Une parenthèse hors du temps.</em></p>
+      </div>
+    </section>
+
+    <section class="scatter" id="scatter" data-block="image-scatter">
+      <div class="scatter-wrap">
+        <div class="scatter-inner" id="scatterInner">
+          <svg viewBox="0 0 1512 609" aria-hidden="true">
+            <path id="pathScatter" d="M1513 0.585938C1195.5 440.086 653.5 607.086 -0.5 607.086"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="cine" id="cine" data-block="cinematic-scroll">
+      <div class="cine-scroll" id="cineScroll">
+        <div class="cine-stage" id="cineStage">
+          <div class="slides" id="slides">
+            <div class="slides-inner" id="slidesInner">
+              <article class="slide" data-slide="0">
+                <div class="slide-inner">
+                  <div class="slide-image"><img src="/PHOTO/797158485.jpg" alt="" /></div>
+                  <div class="lottie-wrap"><div class="lottie" id="lottie67"></div></div>
+                  <div class="slide-copy">
+                    <h3>20 min <em>de </em>Marrakech</h3>
+                    <p>une oasis verte hors du temps,<br />face aux montagnes de l’Atlas.</p>
+                  </div>
+                  <button class="share" type="button">Partager <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 16a2 2 0 1 0-4 0 2 2 0 0 0 4 0M6 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0m12-6a2 2 0 1 0-4 0 2 2 0 0 0 4 0m2 0a4 4 0 0 1-7.017 2.626L7.911 9.162a4 4 0 0 1 0 1.675l5.072 2.536a4 4 0 1 1-.896 1.79l-5.071-2.537a4 4 0 1 1 0-5.253l5.072-2.536A4 4 0 1 1 20 4"/></svg></button>
+                </div>
+              </article>
+              <article class="slide" data-slide="1">
+                <div class="slide-inner">
+                  <div class="slide-image"><img src="/PHOTO/799870479.jpg" alt="" /></div>
+                  <div class="lottie-wrap"><div class="lottie lottie-wide" id="lottieTwice"></div></div>
+                  <div class="slide-copy slide-copy-long">
+                    <p>Nos 5 lodges &amp; tentes éco-luxe, du confort nomade à la <em>Chambre Royale avec piscine privée</em>, offrent une sérénité absolue sous le ciel étoilé d’Agafay.</p>
+                  </div>
+                  <button class="share" type="button">Partager <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 16a2 2 0 1 0-4 0 2 2 0 0 0 4 0M6 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0m12-6a2 2 0 1 0-4 0 2 2 0 0 0 4 0m2 0a4 4 0 0 1-7.017 2.626L7.911 9.162a4 4 0 0 1 0 1.675l5.072 2.536a4 4 0 1 1-.896 1.79l-5.071-2.537a4 4 0 1 1 0-5.253l5.072-2.536A4 4 0 1 1 20 4"/></svg></button>
+                </div>
+              </article>
+              <article class="slide" data-slide="2">
+                <div class="slide-inner">
+                  <div class="slide-image"><img src="/PHOTO/799870530.jpg" alt="" /></div>
+                  <div class="lottie-wrap"><div class="lottie" id="lottie710"></div></div>
+                  <div class="slide-copy">
+                    <h3>10 <em>expériences </em>uniques</h3>
+                    <p>montgolfière, quad, buggy, yoga, cuisine marocaine &amp; table Culinarium.</p>
+                  </div>
+                  <button class="share" type="button">Partager <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 16a2 2 0 1 0-4 0 2 2 0 0 0 4 0M6 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0m12-6a2 2 0 1 0-4 0 2 2 0 0 0 4 0m2 0a4 4 0 0 1-7.017 2.626L7.911 9.162a4 4 0 0 1 0 1.675l5.072 2.536a4 4 0 1 1-.896 1.79l-5.071-2.537a4 4 0 1 1 0-5.253l5.072-2.536A4 4 0 1 1 20 4"/></svg></button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="deeper-mask" id="deeperMask"></div>
+          <p class="deeper" id="deeper">Vivez l’expérience Agafay...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="end" id="deeperEnd">
+      <p>Vivez l’expérience Agafay...</p>
+    </section>
+  </main>
+
+  <div class="share-pop" id="sharePop" hidden>
+    <p>Partager Agafay Ecolodge</p>
+    <button type="button" id="copyLink">Copier le lien</button>
+    <button type="button" id="closeShare">Fermer</button>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { DotLottie } from "./vendor/dotlottie.js";
+    DotLottie.setWasmUrl(new URL("./vendor/dotlottie-player.wasm", location.href).href);
+    window.DotLottie = DotLottie;
+    window.dispatchEvent(new Event("dotlottie-ready"));
+  </script>
+  <script src="app.js?v=agafay5"></script>
+</body>
+</html>

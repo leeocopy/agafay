@@ -311,6 +311,14 @@
       });
     }
 
+    var fullNavLink = e.target.closest('a[href*="/galerie"], a[href*="/contact"], a[href*="/faq"]');
+    if (fullNavLink && fullNavLink.target !== '_blank') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.assign(fullNavLink.href);
+      return;
+    }
+
     var trigger = e.target.closest('[data-agafay-booking], .booking .button.--submit, a[href="#reserver"]');
     if (trigger) {
       e.preventDefault();
