@@ -1,2 +1,7 @@
+node_modules
+.next
+out
+.env
+.env.local
+data/agafay.db.json
 .DS_Store
-node_modules/

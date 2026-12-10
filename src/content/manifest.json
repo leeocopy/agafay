@@ -1,0 +1,157 @@
+{
+  "/a-propos": {
+    "slugKey": "a-propos",
+    "lang": "fr-FR",
+    "title": "À propos - Agafay Ecolodge"
+  },
+  "/contact": {
+    "slugKey": "contact",
+    "lang": "fr-FR",
+    "title": "Contact - Agafay Ecolodge"
+  },
+  "/de": {
+    "slugKey": "de",
+    "lang": "fr-FR",
+    "title": "Startseite - Agafay Ecolodge | Die grüne Oase der Wüste bei Marrakesch"
+  },
+  "/en": {
+    "slugKey": "en",
+    "lang": "en-US",
+    "title": "Home - Agafay Ecolodge | The Green Oasis of the Desert"
+  },
+  "/es": {
+    "slugKey": "es",
+    "lang": "fr-FR",
+    "title": "Inicio - Agafay Ecolodge | El oasis verde del desierto en Marrakech"
+  },
+  "/experiences/aventure-desert-et-diner": {
+    "slugKey": "experiences__aventure-desert-et-diner",
+    "lang": "fr-FR",
+    "title": "Aventure désert & dîner - Agafay Ecolodge"
+  },
+  "/experiences/aventure-en-quad": {
+    "slugKey": "experiences__aventure-en-quad",
+    "lang": "fr-FR",
+    "title": "Aventure en quad dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/aventure-vtt": {
+    "slugKey": "experiences__aventure-vtt",
+    "lang": "fr-FR",
+    "title": "Aventure VTT dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/balade-a-dos-dane": {
+    "slugKey": "experiences__balade-a-dos-dane",
+    "lang": "fr-FR",
+    "title": "Balade à dos d'âne dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/balade-a-dos-de-chameau": {
+    "slugKey": "experiences__balade-a-dos-de-chameau",
+    "lang": "fr-FR",
+    "title": "Balade à dos de chameau dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/cours-de-cuisine-marocaine": {
+    "slugKey": "experiences__cours-de-cuisine-marocaine",
+    "lang": "fr-FR",
+    "title": "Cours de cuisine marocaine - Agafay Ecolodge"
+  },
+  "/experiences/experience-buggy": {
+    "slugKey": "experiences__experience-buggy",
+    "lang": "fr-FR",
+    "title": "Expérience buggy dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences": {
+    "slugKey": "experiences",
+    "lang": "fr-FR",
+    "title": "Activités & Expériences - Agafay Ecolodge"
+  },
+  "/experiences/pilates-et-bien-etre": {
+    "slugKey": "experiences__pilates-et-bien-etre",
+    "lang": "fr-FR",
+    "title": "Pilates & bien-être dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/vol-en-montgolfiere": {
+    "slugKey": "experiences__vol-en-montgolfiere",
+    "lang": "fr-FR",
+    "title": "Vol en montgolfière au-dessus du désert d'Agafay - Agafay Ecolodge"
+  },
+  "/experiences/yoga-et-bien-etre": {
+    "slugKey": "experiences__yoga-et-bien-etre",
+    "lang": "fr-FR",
+    "title": "Yoga & bien-être dans le désert d'Agafay - Agafay Ecolodge"
+  },
+  "/faq": {
+    "slugKey": "faq",
+    "lang": "fr-FR",
+    "title": "FAQ & Questions fréquentes - Agafay Ecolodge"
+  },
+  "/galerie": {
+    "slugKey": "galerie",
+    "lang": "fr-FR",
+    "title": "Galerie - Agafay Ecolodge"
+  },
+  "/": {
+    "slugKey": "home",
+    "lang": "fr-FR",
+    "title": "Accueil - Agafay Ecolodge | L'oasis verte du désert à Marrakech"
+  },
+  "/lodges/chambre-royale-familiale": {
+    "slugKey": "lodges__chambre-royale-familiale",
+    "lang": "fr-FR",
+    "title": "Chambre Royale Familiale – Piscine privée - Agafay Ecolodge"
+  },
+  "/lodges": {
+    "slugKey": "lodges",
+    "lang": "fr-FR",
+    "title": "Lodges & Tentes - Agafay Ecolodge"
+  },
+  "/lodges/suite-deluxe-baignoire": {
+    "slugKey": "lodges__suite-deluxe-baignoire",
+    "lang": "fr-FR",
+    "title": "Suite Deluxe avec baignoire (option communicante) - Agafay Ecolodge"
+  },
+  "/lodges/tente-triple-vue-jardin": {
+    "slugKey": "lodges__tente-triple-vue-jardin",
+    "lang": "fr-FR",
+    "title": "Tente triple – Vue jardin & salle de bain privée - Agafay Ecolodge"
+  },
+  "/lodges/tente-vue-jardin": {
+    "slugKey": "lodges__tente-vue-jardin",
+    "lang": "fr-FR",
+    "title": "Tente vue jardin – Salle de bain privée - Agafay Ecolodge"
+  },
+  "/lodges/tente-vue-piscine": {
+    "slugKey": "lodges__tente-vue-piscine",
+    "lang": "fr-FR",
+    "title": "Tente vue piscine – Salle de bain privée - Agafay Ecolodge"
+  },
+  "/mentions-legales": {
+    "slugKey": "mentions-legales",
+    "lang": "fr-FR",
+    "title": "Mentions légales - Agafay Ecolodge"
+  },
+  "/pass-journee": {
+    "slugKey": "pass-journee",
+    "lang": "fr-FR",
+    "title": "Pass Journée - Agafay Ecolodge"
+  },
+  "/pass-soiree": {
+    "slugKey": "pass-soiree",
+    "lang": "fr-FR",
+    "title": "Pass Soirée - Agafay Ecolodge"
+  },
+  "/politique-de-confidentialite": {
+    "slugKey": "politique-de-confidentialite",
+    "lang": "fr-FR",
+    "title": "Politique de confidentialité - Agafay Ecolodge"
+  },
+  "/politique-de-cookies": {
+    "slugKey": "politique-de-cookies",
+    "lang": "fr-FR",
+    "title": "Politique de cookies - Agafay Ecolodge"
+  },
+  "/restaurant": {
+    "slugKey": "restaurant",
+    "lang": "fr-FR",
+    "title": "Culinarium Restaurant - Agafay Ecolodge"
+  }
+}

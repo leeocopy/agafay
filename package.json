@@ -1,10 +1,24 @@
 {
-  "name": "template-1",
-  "version": "1.0.0",
+  "name": "agafay-ecolodge",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "py -m http.server 8080",
-    "start": "py -m http.server 8080"
+    "dev": "next dev -p 8080",
+    "build": "next build",
+    "start": "next start -p 8080",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.2.4",
+    "nodemailer": "^6.10.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2"
   }
 }
-

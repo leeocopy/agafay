@@ -1,0 +1,42 @@
+import type { Metadata } from 'next';
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Agafay Ecolodge — L’oasis verte du désert à Marrakech',
+    template: '%s',
+  },
+  description:
+    'Écolodge de charme au cœur du désert d’Agafay à 30 minutes de Marrakech. Lodges & tentes de luxe, piscine panoramique, restaurant Culinarium, Pass Journée & Soirée et 10 expériences désertiques.',
+  icons: {
+    icon: '/assets/favicon.svg',
+    apple: '/Design-sans-titre-23.webp',
+  },
+  openGraph: {
+    siteName: 'Agafay Ecolodge',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <link rel="stylesheet" href="/assets/css/theme.css" />
+      </head>
+      <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
+        {children}
+      </body>
+    </html>
+  );
+}
+
