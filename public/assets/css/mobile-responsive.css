@@ -3,6 +3,15 @@
    Strictly scoped to <= 1024px so PC / Desktop (> 1024px) is 100% untouched.
    ========================================================================== */
 
+/* Align desktop navbar language selector (FR ▾) cleanly with navbar links */
+#header .header__lang.agf-lang-dd {
+  top: 4.28vw !important;
+  font-size: 0.8vw !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
 @media (max-width: 1024px) {
   /* Prevent accidental horizontal overflow across all pages */
   html,

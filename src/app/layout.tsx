@@ -11,8 +11,9 @@ export const metadata: Metadata = {
   description:
     'Écolodge de charme au cœur du désert d’Agafay à 30 minutes de Marrakech. Lodges & tentes de luxe, piscine panoramique, restaurant Culinarium, Pass Journée & Soirée et 10 expériences désertiques.',
   icons: {
-    icon: '/assets/favicon.svg',
-    apple: '/Design-sans-titre-23.webp',
+    icon: '/assets/favicon.svg?v=2',
+    shortcut: '/assets/favicon.svg?v=2',
+    apple: '/assets/favicon.svg?v=2',
   },
   openGraph: {
     siteName: 'Agafay Ecolodge',
