@@ -464,7 +464,9 @@ export default function SitePageRenderer({
       let locked = false;
       let exiting = false;
       let exitTimer: number | null = null;
+      let lockedTop = 0;
       let prevScrollY = window.scrollY;
+      let prevRectTop = sec.getBoundingClientRect().top;
       let savedPaddingRight = '';
 
       const loadIframeIfNeeded = () => {
@@ -502,12 +504,26 @@ export default function SitePageRenderer({
       frame.addEventListener('load', onFrameLoad);
       cleanups.push(() => frame.removeEventListener('load', onFrameLoad));
 
+      // Block parent wheel/touchmove (including Lenis) while locked inside the iframe
+      const blockParentScroll = (e: Event) => {
+        if (!locked) return;
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener('wheel', blockParentScroll, { passive: false, capture: true });
+      window.addEventListener('touchmove', blockParentScroll, { passive: false, capture: true });
+
       const lockSection = (enteringFromBelow: boolean) => {
         if (locked || exiting) return;
         loadIframeIfNeeded();
         locked = true;
-        const exactTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
-        window.scrollTo({ top: exactTop, behavior: 'auto' });
+        lockedTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
+        window.scrollTo({ top: lockedTop, behavior: 'auto' });
+
+        // Prevent Lenis from hijacking or drifting the parent scroll
+        sec.setAttribute('data-lenis-prevent', '');
+        sec.setAttribute('data-lenis-prevent-wheel', '');
+        sec.setAttribute('data-lenis-prevent-touch', '');
 
         // Compensate scrollbar width so locking causes zero horizontal jump
         const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
@@ -534,6 +550,9 @@ export default function SitePageRenderer({
         locked = false;
         exiting = true;
         frame.style.pointerEvents = 'none';
+        sec.removeAttribute('data-lenis-prevent');
+        sec.removeAttribute('data-lenis-prevent-wheel');
+        sec.removeAttribute('data-lenis-prevent-touch');
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
         document.body.style.paddingRight = savedPaddingRight;
@@ -541,28 +560,46 @@ export default function SitePageRenderer({
         const r = sec.getBoundingClientRect();
         const targetY =
           dir === 'down'
-            ? Math.round(window.scrollY + r.bottom + 4)
-            : Math.max(0, Math.round(window.scrollY + r.top - window.innerHeight * 0.65));
+            ? Math.round(window.scrollY + r.bottom + 2)
+            : Math.max(0, Math.round(window.scrollY + r.top - 120));
 
         window.scrollTo({ top: targetY, behavior: 'smooth' });
+        prevRectTop = sec.getBoundingClientRect().top;
         if (exitTimer) window.clearTimeout(exitTimer);
         exitTimer = window.setTimeout(() => {
           exiting = false;
-        }, 900);
+          prevRectTop = sec.getBoundingClientRect().top;
+        }, 750);
       };
 
       const checkFullViewport = () => {
         const currentY = window.scrollY;
         const goingUp = currentY < prevScrollY;
         prevScrollY = currentY;
-        if (locked || exiting) return;
+
+        // If Lenis momentum tries to drift parent scroll while locked, pin it back
+        if (locked) {
+          if (Math.abs(currentY - lockedTop) > 1) {
+            window.scrollTo({ top: lockedTop, behavior: 'auto' });
+          }
+          return;
+        }
 
         const r = sec.getBoundingClientRect();
+        const prevTop = prevRectTop;
+        prevRectTop = r.top;
+
+        if (exiting) return;
+
         const vh = window.innerHeight || document.documentElement.clientHeight;
         const visibleH = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
 
-        // Trigger ONLY when the section fills virtually 100% of the viewport
-        if (visibleH >= vh * 0.98 || (Math.abs(r.top) <= 10 && r.bottom >= vh - 10)) {
+        // Detect crossing the viewport top (impossible to overshoot on fast scroll) OR full viewport fit
+        const crossedDown = !goingUp && prevTop > 0 && r.top <= 40 && r.bottom >= vh * 0.5;
+        const crossedUp = goingUp && prevTop < 0 && r.top >= -40 && r.bottom >= vh * 0.5;
+        const fillsViewport = visibleH >= vh * 0.96 || (Math.abs(r.top) <= 16 && r.bottom >= vh - 16);
+
+        if (crossedDown || crossedUp || fillsViewport) {
           lockSection(goingUp);
         }
       };
@@ -579,8 +616,8 @@ export default function SitePageRenderer({
 
       const onResize = () => {
         if (!locked) return;
-        const exactTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
-        window.scrollTo({ top: exactTop, behavior: 'auto' });
+        lockedTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
+        window.scrollTo({ top: lockedTop, behavior: 'auto' });
       };
 
       window.addEventListener('message', onMessage);
@@ -588,10 +625,15 @@ export default function SitePageRenderer({
       window.addEventListener('resize', onResize, { passive: true });
 
       cleanups.push(() => {
+        window.removeEventListener('wheel', blockParentScroll, true);
+        window.removeEventListener('touchmove', blockParentScroll, true);
         window.removeEventListener('message', onMessage);
         window.removeEventListener('scroll', checkFullViewport);
         window.removeEventListener('resize', onResize);
         if (exitTimer) window.clearTimeout(exitTimer);
+        sec.removeAttribute('data-lenis-prevent');
+        sec.removeAttribute('data-lenis-prevent-wheel');
+        sec.removeAttribute('data-lenis-prevent-touch');
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
         document.body.style.paddingRight = savedPaddingRight;

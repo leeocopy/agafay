@@ -433,6 +433,10 @@ async function setup() {
       }
       ScrollTrigger.refresh();
     };
+    let entryGraceUntil = 0;
+    let edgeAccum = 0;
+    let edgeResetTimer = 0;
+
     window.addEventListener("message", (e) => {
       if (!e.data) return;
       if (e.data.type === "anim1-play") {
@@ -442,6 +446,9 @@ async function setup() {
           window.parent.postMessage({ type: "anim1-ready" }, "*");
         }
       } else if (e.data.type === "anim1-reset-edge") {
+        // Grace period so residual parent wheel/trackpad momentum never kicks the user out on entry
+        entryGraceUntil = Date.now() + 450;
+        edgeAccum = 0;
         // Position cleanly at top or bottom when re-entering
         if (e.data.edge === "bottom") {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -456,21 +463,41 @@ async function setup() {
       let edgeCooldown = 0;
       const notifyEdge = (dir) => {
         const now = Date.now();
-        if (now - edgeCooldown < 550) return;
+        if (now < entryGraceUntil || now - edgeCooldown < 600) return;
         edgeCooldown = now;
+        edgeAccum = 0;
         window.parent.postMessage({ type: "anim1-edge", dir }, "*");
       };
-      const checkEdge = (deltaY) => {
+      const checkEdge = (deltaY, immediate) => {
+        const now = Date.now();
+        if (now < entryGraceUntil) return;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        if (deltaY > 0 && window.scrollY >= maxScroll - 6) {
+        const atBottom = deltaY > 0 && window.scrollY >= maxScroll - 6;
+        const atTop = deltaY < 0 && window.scrollY <= 4;
+        if (!atBottom && !atTop) {
+          edgeAccum = 0;
+          return;
+        }
+        if (immediate) {
+          notifyEdge(atBottom ? "down" : "up");
+          return;
+        }
+        // Reset accumulator if direction flips
+        if ((edgeAccum > 0 && deltaY < 0) || (edgeAccum < 0 && deltaY > 0)) {
+          edgeAccum = 0;
+        }
+        edgeAccum += deltaY;
+        clearTimeout(edgeResetTimer);
+        edgeResetTimer = setTimeout(() => { edgeAccum = 0; }, 280);
+        if (atBottom && edgeAccum >= 80) {
           notifyEdge("down");
-        } else if (deltaY < 0 && window.scrollY <= 4) {
+        } else if (atTop && edgeAccum <= -80) {
           notifyEdge("up");
         }
       };
       window.addEventListener("wheel", (e) => {
         if (Math.abs(e.deltaY) < 2) return;
-        checkEdge(e.deltaY);
+        checkEdge(e.deltaY, false);
       }, { passive: true });
       let touchStartY = 0;
       window.addEventListener("touchstart", (e) => {
@@ -479,11 +506,11 @@ async function setup() {
       window.addEventListener("touchmove", (e) => {
         if (!e.touches || !e.touches[0]) return;
         const deltaY = touchStartY - e.touches[0].clientY;
-        if (Math.abs(deltaY) > 18) checkEdge(deltaY);
+        if (Math.abs(deltaY) > 18) checkEdge(deltaY, false);
       }, { passive: true });
       window.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") checkEdge(100);
-        if (e.key === "ArrowUp" || e.key === "PageUp") checkEdge(-100);
+        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") checkEdge(100, true);
+        if (e.key === "ArrowUp" || e.key === "PageUp") checkEdge(-100, true);
       });
     }
   }
