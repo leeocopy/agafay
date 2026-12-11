@@ -12,6 +12,12 @@
   align-items: center !important;
 }
 
+/* React Bits ScrollReveal word pieces */
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}
+
 @media (max-width: 1024px) {
   /* Prevent accidental horizontal overflow across all pages */
   html,

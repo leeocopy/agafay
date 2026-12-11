@@ -20,19 +20,24 @@ export async function generateMetadata(props: {
 
   const canonicalPath = page.route === '/' ? '/' : `${page.route}/`;
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const isHomeRoute = ['/', '/en', '/es', '/de'].includes(page.route);
 
   return {
     title: page.title,
     description: page.description,
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        fr: `${SITE_URL}/`,
-        en: `${SITE_URL}/en/`,
-        es: `${SITE_URL}/es/`,
-        de: `${SITE_URL}/de/`,
-        'x-default': `${SITE_URL}/`,
-      },
+      ...(isHomeRoute
+        ? {
+            languages: {
+              fr: `${SITE_URL}/`,
+              en: `${SITE_URL}/en/`,
+              es: `${SITE_URL}/es/`,
+              de: `${SITE_URL}/de/`,
+              'x-default': `${SITE_URL}/`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: page.title,

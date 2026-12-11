@@ -3,13 +3,13 @@ gsap.config({ force3D: true });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const phaseOneData = [
-  { src: "/PHOTO/797158485.jpg", w: 0.089, left: 0.05, bottom: 0.07559550561797752, ar: "1500 / 1128" },
-  { src: "/PHOTO/799870323.jpg", w: 0.14, left: 0.11, bottom: 0.21179775280898877, ar: "1500 / 1121" },
-  { src: "/PHOTO/799870401.jpg", w: 0.207, left: 0.23, bottom: 0.13972134831460675, ar: "1500 / 934" },
-  { src: "/PHOTO/799870425.jpg", w: 0.345, left: 0.36, bottom: 0.2424269662921349, ar: "1500 / 989" },
-  { src: "/PHOTO/799870451.jpg", w: 0.17, left: 0.67, bottom: 0.17856179775280898, ar: "1500 / 1202" },
-  { src: "/PHOTO/799870467.jpg", w: 0.089, left: 0.76, bottom: 0.4757303370786517, ar: "1500 / 1091" },
-  { src: "/PHOTO/799870468.jpg", w: 0.046, left: 0.904, bottom: 0.5408988764044944, ar: "1500 / 1119" },
+  { src: "/PHOTO/797158485.jpg", w: 0.105, left: 0.03, bottom: 0.06, ar: "4 / 3" },
+  { src: "/PHOTO/799870323.jpg", w: 0.135, left: 0.13, bottom: 0.25, ar: "4 / 3" },
+  { src: "/PHOTO/799870401.jpg", w: 0.155, left: 0.24, bottom: 0.07, ar: "3 / 2" },
+  { src: "/PHOTO/799870425.jpg", w: 0.215, left: 0.40, bottom: 0.30, ar: "3 / 2" },
+  { src: "/PHOTO/799870451.jpg", w: 0.150, left: 0.65, bottom: 0.12, ar: "4 / 3" },
+  { src: "/PHOTO/799870467.jpg", w: 0.125, left: 0.77, bottom: 0.44, ar: "4 / 3" },
+  { src: "/PHOTO/799870468.jpg", w: 0.095, left: 0.87, bottom: 0.62, ar: "4 / 3" },
 ];
 
 const phaseTwoData = [
@@ -433,85 +433,32 @@ async function setup() {
       }
       ScrollTrigger.refresh();
     };
-    let entryGraceUntil = 0;
-    let edgeAccum = 0;
-    let edgeResetTimer = 0;
+    let lastScrubP = -1;
+    const reportHeight = () => {
+      if (window.parent && window.parent !== window) {
+        const sh = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        window.parent.postMessage({ type: "anim1-ready", scrollHeight: sh }, "*");
+      }
+    };
 
     window.addEventListener("message", (e) => {
       if (!e.data) return;
       if (e.data.type === "anim1-play") {
         playIntro();
       } else if (e.data.type === "anim1-ping") {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "anim1-ready" }, "*");
-        }
-      } else if (e.data.type === "anim1-reset-edge") {
-        // Grace period so residual parent wheel/trackpad momentum never kicks the user out on entry
-        entryGraceUntil = Date.now() + 450;
-        edgeAccum = 0;
-        // Position cleanly at top or bottom when re-entering
-        if (e.data.edge === "bottom") {
-          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          window.scrollTo(0, Math.max(0, maxScroll - 2));
-        } else {
-          window.scrollTo(0, 0);
-        }
+        reportHeight();
+      } else if (e.data.type === "anim1-scrub" && typeof e.data.progress === "number") {
+        const p = Math.max(0, Math.min(1, e.data.progress));
+        if (Math.abs(p - lastScrubP) < 0.0001) return;
+        lastScrubP = p;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, p * maxScroll);
       }
     });
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: "anim1-ready" }, "*");
-      let edgeCooldown = 0;
-      const notifyEdge = (dir) => {
-        const now = Date.now();
-        if (now < entryGraceUntil || now - edgeCooldown < 600) return;
-        edgeCooldown = now;
-        edgeAccum = 0;
-        window.parent.postMessage({ type: "anim1-edge", dir }, "*");
-      };
-      const checkEdge = (deltaY, immediate) => {
-        const now = Date.now();
-        if (now < entryGraceUntil) return;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const atBottom = deltaY > 0 && window.scrollY >= maxScroll - 6;
-        const atTop = deltaY < 0 && window.scrollY <= 4;
-        if (!atBottom && !atTop) {
-          edgeAccum = 0;
-          return;
-        }
-        if (immediate) {
-          notifyEdge(atBottom ? "down" : "up");
-          return;
-        }
-        // Reset accumulator if direction flips
-        if ((edgeAccum > 0 && deltaY < 0) || (edgeAccum < 0 && deltaY > 0)) {
-          edgeAccum = 0;
-        }
-        edgeAccum += deltaY;
-        clearTimeout(edgeResetTimer);
-        edgeResetTimer = setTimeout(() => { edgeAccum = 0; }, 280);
-        if (atBottom && edgeAccum >= 80) {
-          notifyEdge("down");
-        } else if (atTop && edgeAccum <= -80) {
-          notifyEdge("up");
-        }
-      };
-      window.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaY) < 2) return;
-        checkEdge(e.deltaY, false);
-      }, { passive: true });
-      let touchStartY = 0;
-      window.addEventListener("touchstart", (e) => {
-        if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      window.addEventListener("touchmove", (e) => {
-        if (!e.touches || !e.touches[0]) return;
-        const deltaY = touchStartY - e.touches[0].clientY;
-        if (Math.abs(deltaY) > 18) checkEdge(deltaY, false);
-      }, { passive: true });
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") checkEdge(100, true);
-        if (e.key === "ArrowUp" || e.key === "PageUp") checkEdge(-100, true);
-      });
+      reportHeight();
+      window.addEventListener("resize", () => setTimeout(reportHeight, 120), { passive: true });
+      setTimeout(reportHeight, 600);
     }
   }
 

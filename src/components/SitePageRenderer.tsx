@@ -1,6 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import InkHeadline from './ui/ink-headline';
+
+const StaticHtmlBody = memo(function StaticHtmlBody({ html }: { html: string }) {
+  const markup = useMemo(() => ({ __html: html }), [html]);
+  return <div suppressHydrationWarning dangerouslySetInnerHTML={markup} />;
+});
 
 interface Props {
   lang: string;
@@ -19,7 +26,28 @@ export default function SitePageRenderer({
   bodyHtml,
   hasReserveWidget,
 }: Props) {
+  const [heroInkSlot, setHeroInkSlot] = useState<{
+    el: HTMLElement;
+    text: string;
+    className: string;
+    italicAfterFirstLine: boolean;
+    key: number;
+  } | null>(null);
+
   useEffect(() => {
+    // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll
+    const handleUnhandledRejection = (e: PromiseRejectionEvent) => {
+      const reason = e.reason;
+      if (
+        reason &&
+        (reason.name === 'AbortError' ||
+          String(reason.message || reason).includes('play() request was interrupted'))
+      ) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('unhandledrejection', handleUnhandledRejection);
+
     // Sync html lang & body classes for exact theme behavior (preserve gallery lock classes)
     document.documentElement.lang = lang || 'fr-FR';
     document.body.dataset.site = 'agafay';
@@ -252,6 +280,7 @@ export default function SitePageRenderer({
           const vh = window.innerHeight || 800;
           const stickyTop = 84;
           const visibleCards = allCards.filter((c) => c.style.display !== 'none');
+          let needsMoreFrames = false;
 
           allCards.forEach((card, idx) => {
             if (isMobile || card.style.display === 'none') {
@@ -281,16 +310,17 @@ export default function SitePageRenderer({
             if (Math.abs(st.p - targetP) < 0.0005 && Math.abs(st.v) < 0.0005) {
               st.p = targetP;
               st.v = 0;
+            } else {
+              needsMoreFrames = true;
             }
 
             const clampedP = Math.max(0, Math.min(1, st.p));
-            const scale = 1 - 0.5 * clampedP; // 1.0 -> 0.5 (exact Tidescape!)
-            const opacity = 1 - clampedP; // 1.0 -> 0.0 (exact Tidescape!)
+            const scale = 1 - 0.5 * clampedP;
+            const opacity = 1 - clampedP;
             card.style.transform = clampedP > 0.0005 ? `scale(${scale.toFixed(4)})` : 'none';
             card.style.opacity = clampedP > 0.0005 ? opacity.toFixed(4) : '1';
           });
 
-          // Animate 4-corner CTA spread + center bloom (exact Tidescape tGhh5Lmwf)
           if (ctaWrap && ctaCenter) {
             if (isMobile) {
               ctaCenter.style.transform = '';
@@ -303,7 +333,6 @@ export default function SitePageRenderer({
             } else {
               const rect = ctaWrap.getBoundingClientRect();
               const scrollable = Math.max(1, rect.height - vh);
-              // Progress goes 0 -> 1 over the first 65% of the sticky runway, then holds at 1
               const rawP = (-rect.top) / (scrollable * 0.65);
               const targetCtaP = Math.max(0, Math.min(1, rawP));
 
@@ -313,12 +342,13 @@ export default function SitePageRenderer({
               if (Math.abs(ctaSpring.p - targetCtaP) < 0.0005 && Math.abs(ctaSpring.v) < 0.0005) {
                 ctaSpring.p = targetCtaP;
                 ctaSpring.v = 0;
+              } else {
+                needsMoreFrames = true;
               }
 
               const p = Math.max(0, Math.min(1, ctaSpring.p));
               const inv = 1 - p;
 
-              // Exact Tidescape offsets (Desktop vs Tablet)
               const offsets: Array<[number, number]> = isTablet
                 ? [
                     [200, 130],
@@ -339,35 +369,43 @@ export default function SitePageRenderer({
                 im.style.transform = `translate3d(${(ox * inv).toFixed(2)}px, ${(oy * inv).toFixed(2)}px, 0)`;
               });
 
-              // Center title bloom: opacity 0->1, scale 0->1, y 140->0
               ctaCenter.style.opacity = p.toFixed(4);
               ctaCenter.style.transform = `translate3d(0, ${(140 * inv).toFixed(2)}px, 0) scale(${p.toFixed(4)})`;
             }
           }
 
-          rafId = window.requestAnimationFrame(tick);
+          if (needsMoreFrames) {
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
         };
 
-        rafId = window.requestAnimationFrame(tick);
-        localCleanups.push(() => window.cancelAnimationFrame(rafId));
+        const wakeTick = () => {
+          if (!rafId) {
+            lastTime = performance.now();
+            rafId = window.requestAnimationFrame(tick);
+          }
+        };
+
+        wakeTick();
+        window.addEventListener('scroll', wakeTick, { passive: true });
+        window.addEventListener('resize', wakeTick, { passive: true });
+        document.addEventListener('click', wakeTick);
+        localCleanups.push(() => {
+          if (rafId) window.cancelAnimationFrame(rafId);
+          window.removeEventListener('scroll', wakeTick);
+          window.removeEventListener('resize', wakeTick);
+          document.removeEventListener('click', wakeTick);
+        });
       }
 
       activeTsCleanup = () => localCleanups.forEach((fn) => fn());
     };
 
     initTidescapeLodges();
-    // Re-init automatically if Taxi.js swaps .ts-lodges into the DOM
     let lastTsRoot = document.querySelector('.ts-lodges');
-    const tsDomObserver = new MutationObserver(() => {
-      const currentTsRoot = document.querySelector('.ts-lodges');
-      if (currentTsRoot !== lastTsRoot) {
-        lastTsRoot = currentTsRoot;
-        initTidescapeLodges();
-      }
-    });
-    tsDomObserver.observe(document.body, { childList: true, subtree: true });
     cleanups.push(() => {
-      tsDomObserver.disconnect();
       if (activeTsCleanup) activeTsCleanup();
     });
 
@@ -441,33 +479,357 @@ export default function SitePageRenderer({
 
     initHotelGardenDine();
     let lastHgRoot = document.querySelector('.hg-dine');
-    const hgDomObserver = new MutationObserver(() => {
-      const currentHgRoot = document.querySelector('.hg-dine');
-      if (currentHgRoot !== lastHgRoot) {
-        lastHgRoot = currentHgRoot;
-        initHotelGardenDine();
-      }
-    });
-    hgDomObserver.observe(document.body, { childList: true, subtree: true });
     cleanups.push(() => {
-      hgDomObserver.disconnect();
       if (activeHgCleanup) activeHgCleanup();
     });
 
-    // 100%-viewport smooth scroll controller for #agafay-anim1-showcase
-    const sec = document.getElementById('agafay-anim1-showcase');
-    const frame = document.getElementById('agafay-anim1-frame') as HTMLIFrameElement | null;
+    // React Bits <ScrollReveal /> exact scrub word-blur-fade-rotation reveal on [data-scroll-reveal]
+    let activeSrCleanup: (() => void) | null = null;
+    const initScrollReveal = () => {
+      if (activeSrCleanup) {
+        activeSrCleanup();
+        activeSrCleanup = null;
+      }
+      const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-reveal]'));
+      if (!targets.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    if (sec && frame) {
+      const SCRUB_SPAN = 0.5;
+      const STAGGER = 0.05;
+      const BASE_OPACITY = 0.1;
+      const BASE_ROTATION = 3;
+      const BLUR_STRENGTH = 4;
+      const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
+
+      const instances = targets.map((el) => {
+        if (!el.dataset.srSplit) {
+          el.dataset.srSplit = '1';
+          const paragraphs = Array.from(el.querySelectorAll('p'));
+          const containers = paragraphs.length ? paragraphs : [el];
+          containers.forEach((p) => {
+            const rawText = p.textContent || '';
+            p.setAttribute('aria-label', rawText);
+            p.textContent = '';
+            const frag = document.createDocumentFragment();
+            rawText.split(/(\s+)/).forEach((tok) => {
+              if (!tok) return;
+              if (tok.trim() === '') {
+                frag.appendChild(document.createTextNode(tok));
+              } else {
+                const w = document.createElement('span');
+                w.className = 'scroll-reveal-word';
+                w.setAttribute('aria-hidden', 'true');
+                const piece = document.createElement('span');
+                piece.className = 'scroll-reveal-piece';
+                piece.textContent = tok;
+                w.appendChild(piece);
+                frag.appendChild(w);
+              }
+            });
+            p.appendChild(frag);
+          });
+        }
+
+        const pieces = Array.from(el.querySelectorAll<HTMLElement>('.scroll-reveal-piece'));
+        pieces.forEach((piece) => {
+          piece.style.willChange = pieces.length > 80 ? '' : 'opacity, filter';
+        });
+        el.style.transformOrigin = '0% 50%';
+        const last = pieces.map(() => -1);
+        const total = SCRUB_SPAN + Math.max(0, pieces.length - 1) * STAGGER;
+        return { el, pieces, last, total };
+      });
+
+      let rafId = 0;
+      const renderAll = () => {
+        rafId = 0;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        instances.forEach(({ el, pieces, last, total }) => {
+          const rect = el.getBoundingClientRect();
+          const elH = Math.max(1, el.offsetHeight);
+
+          // Rotation scrub: start='top bottom' (rect.top = vh) -> end='bottom bottom' (rect.bottom = vh)
+          const rotDenom = Math.max(1, elH);
+          const rotP = clamp01((vh - rect.top) / rotDenom);
+          const rot = BASE_ROTATION * (1 - rotP);
+          el.style.transform = rot > 0.005 ? `rotate(${rot.toFixed(3)}deg)` : '';
+
+          // Word reveal scrub: start='top bottom-=20%' -> end='bottom bottom'
+          const startTop = vh - 0.2 * Math.min(elH, vh);
+          const endTop = vh - elH;
+          const wordDenom = Math.max(1, startTop - endTop);
+          const wordP = clamp01((startTop - rect.top) / wordDenom);
+
+          const at = wordP * total;
+          pieces.forEach((piece, idx) => {
+            const t = clamp01((at - idx * STAGGER) / SCRUB_SPAN);
+            if (Math.abs(t - last[idx]) < 0.002) return;
+            last[idx] = t;
+            piece.style.opacity = t >= 1 ? '' : (BASE_OPACITY + (1 - BASE_OPACITY) * t).toFixed(3);
+            piece.style.filter = t < 1 ? `blur(${(BLUR_STRENGTH * (1 - t)).toFixed(2)}px)` : '';
+          });
+        });
+      };
+
+      const scheduleRender = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(renderAll);
+      };
+
+      renderAll();
+      window.addEventListener('scroll', scheduleRender, { passive: true });
+      window.addEventListener('resize', scheduleRender, { passive: true });
+
+      activeSrCleanup = () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        window.removeEventListener('scroll', scheduleRender);
+        window.removeEventListener('resize', scheduleRender);
+      };
+    };
+
+    initScrollReveal();
+    let lastSrEl = document.querySelector('[data-scroll-reveal]');
+    cleanups.push(() => {
+      if (activeSrCleanup) activeSrCleanup();
+    });
+
+    // ReadingTextReveal smooth word-by-word eye-level illumination on [data-reading-reveal]
+    let activeRrCleanup: (() => void) | null = null;
+    const initReadingReveal = () => {
+      if (activeRrCleanup) {
+        activeRrCleanup();
+        activeRrCleanup = null;
+      }
+      const containers = Array.from(document.querySelectorAll<HTMLElement>('[data-reading-reveal]'));
+      if (!containers.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const splitTextNodes = (root: HTMLElement): HTMLElement[] => {
+        if (!root.dataset.rrSplit) {
+          root.dataset.rrSplit = '1';
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          const textNodes: Text[] = [];
+          let n = walker.nextNode();
+          while (n) {
+            if (n.nodeValue && n.nodeValue.trim().length > 0) {
+              textNodes.push(n as Text);
+            }
+            n = walker.nextNode();
+          }
+          textNodes.forEach((tn) => {
+            const raw = tn.nodeValue || '';
+            const frag = document.createDocumentFragment();
+            raw.split(/(\s+)/).forEach((tok) => {
+              if (!tok) return;
+              if (tok.trim() === '') {
+                frag.appendChild(document.createTextNode(tok));
+              } else {
+                const span = document.createElement('span');
+                span.className = 'reading-reveal-word';
+                span.style.transition = 'opacity 0.3s ease-out';
+                span.style.opacity = '0.22';
+                span.textContent = tok;
+                frag.appendChild(span);
+              }
+            });
+            tn.parentNode?.replaceChild(frag, tn);
+          });
+        }
+        return Array.from(root.querySelectorAll<HTMLElement>('.reading-reveal-word'));
+      };
+
+      const blocks = containers.map((container) => {
+        // If container has separate desktop/mobile wysiwyg children, track each independently
+        const desktopMobile = Array.from(
+          container.querySelectorAll<HTMLElement>(':scope > [data-desktop], :scope > [data-mobile]')
+        );
+        const wordGroups: HTMLElement[][] = desktopMobile.length
+          ? desktopMobile.map((el) => splitTextNodes(el))
+          : [splitTextNodes(container)];
+        return { container, wordGroups, currentP: 0, targetP: 0 };
+      });
+
+      let rafId = 0;
+      const tick = () => {
+        let keepRunning = false;
+        blocks.forEach((b) => {
+          const diff = b.targetP - b.currentP;
+          if (Math.abs(diff) > 0.001) {
+            b.currentP += diff * 0.12;
+            keepRunning = true;
+          } else {
+            b.currentP = b.targetP;
+          }
+
+          b.wordGroups.forEach((words) => {
+            const count = Math.round(b.currentP * words.length);
+            words.forEach((w, idx) => {
+              const targetOp = idx < count ? '1' : '0.22';
+              if (w.style.opacity !== targetOp) {
+                w.style.opacity = targetOp;
+              }
+            });
+          });
+        });
+
+        if (keepRunning) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = 0;
+        }
+      };
+
+      const onScroll = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const startY = vh * 0.86;
+        const endY = vh * 0.34;
+        blocks.forEach((b) => {
+          const rect = b.container.getBoundingClientRect();
+          const span = Math.max(1, startY - endY + rect.height);
+          const progress = (startY - rect.top) / span;
+          b.targetP = Math.max(0, Math.min(1, progress));
+        });
+        if (!rafId) rafId = window.requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+
+      activeRrCleanup = () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      };
+    };
+
+    initReadingReveal();
+    let lastRrEl = document.querySelector('[data-reading-reveal]');
+    cleanups.push(() => {
+      if (activeRrCleanup) activeRrCleanup();
+    });
+
+    // Mount WebGL2 <InkHeadline /> into hero titles (Home, Lodges, Restaurant, Expériences, À propos, Contact)
+    let lastHeroTarget: HTMLElement | null = null;
+    const mountHeroInk = () => {
+      const homeHeadline = document.querySelector<HTMLElement>('section.hero-v1 .element.headline');
+      const hgH1 = document.querySelector<HTMLElement>('.hg-main h1');
+      const tsH1 = document.querySelector<HTMLElement>('.ts-hero-title');
+      const target = homeHeadline || hgH1 || tsH1;
+
+      if (target === lastHeroTarget) return;
+      lastHeroTarget = target;
+      if (!target) {
+        setHeroInkSlot(null);
+        return;
+      }
+
+      if (homeHeadline) {
+        const h1 = homeHeadline.querySelector('h1');
+        if (!h1) return;
+        const text = h1.innerHTML
+          .replace(/<br\s*\/?>/gi, '\n')
+          .replace(/<[^>]+>/g, '')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n[ \t]+/g, '\n')
+          .trim();
+        Array.from(homeHeadline.children).forEach((child) => {
+          if (!(child as HTMLElement).classList.contains('ink-portal-host')) {
+            (child as HTMLElement).style.display = 'none';
+            (child as HTMLElement).setAttribute('aria-hidden', 'true');
+          }
+        });
+        let host = homeHeadline.querySelector<HTMLElement>('.ink-portal-host');
+        if (!host) {
+          host = document.createElement('div');
+          host.className = 'ink-portal-host';
+          homeHeadline.appendChild(host);
+        }
+        setHeroInkSlot({
+          el: host,
+          text,
+          className: 'title --xlarge --text-center',
+          italicAfterFirstLine: true,
+          key: Date.now(),
+        });
+        return;
+      }
+
+      if (hgH1) {
+        const lines = Array.from(hgH1.querySelectorAll('.hg-line'))
+          .map((n) => (n.textContent || '').trim())
+          .filter(Boolean);
+        const text = lines.length ? lines.join('\n') : (hgH1.textContent || '').trim();
+        const parent = hgH1.parentElement;
+        if (!parent) return;
+        hgH1.style.display = 'none';
+        hgH1.setAttribute('aria-hidden', 'true');
+        let host = parent.querySelector<HTMLElement>('.ink-portal-host');
+        if (!host) {
+          host = document.createElement('div');
+          host.className = 'ink-portal-host';
+          hgH1.insertAdjacentElement('afterend', host);
+        }
+        setHeroInkSlot({
+          el: host,
+          text,
+          className: '',
+          italicAfterFirstLine: false,
+          key: Date.now(),
+        });
+        return;
+      }
+
+      if (tsH1) {
+        const text = (tsH1.textContent || '').trim();
+        const parent = tsH1.parentElement;
+        if (!parent) return;
+        tsH1.style.display = 'none';
+        tsH1.setAttribute('aria-hidden', 'true');
+        let host = parent.querySelector<HTMLElement>('.ink-portal-host');
+        if (!host) {
+          host = document.createElement('div');
+          host.className = 'ink-portal-host';
+          tsH1.insertAdjacentElement('afterend', host);
+        }
+        setHeroInkSlot({
+          el: host,
+          text,
+          className: 'ts-hero-title',
+          italicAfterFirstLine: false,
+          key: Date.now(),
+        });
+      }
+    };
+
+    mountHeroInk();
+
+    // Unified native-scroll sticky controller for #agafay-anim1-showcase (Option 1: zero lock, 100% smooth with Lenis)
+    let activeAnim1Cleanup: (() => void) | null = null;
+    const initAnim1Showcase = () => {
+      if (activeAnim1Cleanup) {
+        activeAnim1Cleanup();
+        activeAnim1Cleanup = null;
+      }
+      const sec = document.getElementById('agafay-anim1-showcase');
+      const frame = document.getElementById('agafay-anim1-frame') as HTMLIFrameElement | null;
+      if (!sec || !frame) return;
+
+      const localCleanups: Array<() => void> = [];
       let frameReady = false;
-      let triggered = false;
-      let locked = false;
-      let exiting = false;
-      let exitTimer: number | null = null;
-      let lockedTop = 0;
-      let prevScrollY = window.scrollY;
-      let prevRectTop = sec.getBoundingClientRect().top;
-      let savedPaddingRight = '';
+      let played = false;
+      let inView = false;
+      let lastProgress = -1;
+      let rafId = 0;
+
+      // Ensure html/body allow position:sticky to work natively
+      const prevHtmlOx = document.documentElement.style.overflowX;
+      const prevBodyOx = document.body.style.overflowX;
+      document.documentElement.style.overflowX = 'clip';
+      document.body.style.overflowX = 'clip';
+      localCleanups.push(() => {
+        document.documentElement.style.overflowX = prevHtmlOx;
+        document.body.style.overflowX = prevBodyOx;
+      });
 
       const loadIframeIfNeeded = () => {
         const targetSrc = frame.getAttribute('data-src');
@@ -476,7 +838,7 @@ export default function SitePageRenderer({
         }
       };
 
-      // Preload iframe smoothly when user is within 700px of the section
+      // Preload well ahead so the title is already visible when approaching from "Nos hébergements"
       const preloadObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -484,15 +846,46 @@ export default function SitePageRenderer({
             preloadObserver.disconnect();
           }
         },
-        { rootMargin: '700px 0px' }
+        { rootMargin: '1200px 0px' }
       );
       preloadObserver.observe(sec);
-      cleanups.push(() => preloadObserver.disconnect());
+      localCleanups.push(() => preloadObserver.disconnect());
 
       const tryPlay = () => {
-        if (triggered || !frameReady || !frame.contentWindow) return;
-        triggered = true;
+        if (played || !frameReady || !inView || !frame.contentWindow) return;
+        played = true;
         frame.contentWindow.postMessage({ type: 'anim1-play' }, '*');
+      };
+
+      // Start intro as soon as the top of the section enters view so the title is immediately visible
+      const playObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            inView = true;
+            loadIframeIfNeeded();
+            tryPlay();
+            playObserver.disconnect();
+          }
+        },
+        { threshold: 0.02 }
+      );
+      playObserver.observe(sec);
+      localCleanups.push(() => playObserver.disconnect());
+
+      const syncScrub = () => {
+        rafId = 0;
+        if (!frameReady || !frame.contentWindow) return;
+        const rect = sec.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const scrollable = Math.max(1, rect.height - vh);
+        const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+        if (Math.abs(progress - lastProgress) < 0.0002) return;
+        lastProgress = progress;
+        frame.contentWindow.postMessage({ type: 'anim1-scrub', progress }, '*');
+      };
+
+      const scheduleScrub = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(syncScrub);
       };
 
       const onFrameLoad = () => {
@@ -502,145 +895,87 @@ export default function SitePageRenderer({
         } catch {}
       };
       frame.addEventListener('load', onFrameLoad);
-      cleanups.push(() => frame.removeEventListener('load', onFrameLoad));
-
-      // Block parent wheel/touchmove (including Lenis) while locked inside the iframe
-      const blockParentScroll = (e: Event) => {
-        if (!locked) return;
-        e.preventDefault();
-        e.stopPropagation();
-      };
-      window.addEventListener('wheel', blockParentScroll, { passive: false, capture: true });
-      window.addEventListener('touchmove', blockParentScroll, { passive: false, capture: true });
-
-      const lockSection = (enteringFromBelow: boolean) => {
-        if (locked || exiting) return;
-        loadIframeIfNeeded();
-        locked = true;
-        lockedTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
-        window.scrollTo({ top: lockedTop, behavior: 'auto' });
-
-        // Prevent Lenis from hijacking or drifting the parent scroll
-        sec.setAttribute('data-lenis-prevent', '');
-        sec.setAttribute('data-lenis-prevent-wheel', '');
-        sec.setAttribute('data-lenis-prevent-touch', '');
-
-        // Compensate scrollbar width so locking causes zero horizontal jump
-        const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
-        savedPaddingRight = document.body.style.paddingRight;
-        if (scrollbarW > 0) {
-          document.body.style.paddingRight = `${scrollbarW}px`;
-        }
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-        frame.style.pointerEvents = 'auto';
-
-        try {
-          frame.contentWindow?.postMessage(
-            { type: 'anim1-reset-edge', edge: enteringFromBelow ? 'bottom' : 'top' },
-            '*'
-          );
-          frame.focus({ preventScroll: true });
-        } catch {}
-        tryPlay();
-      };
-
-      const unlockAndMove = (dir: 'up' | 'down') => {
-        if (!locked) return;
-        locked = false;
-        exiting = true;
-        frame.style.pointerEvents = 'none';
-        sec.removeAttribute('data-lenis-prevent');
-        sec.removeAttribute('data-lenis-prevent-wheel');
-        sec.removeAttribute('data-lenis-prevent-touch');
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        document.body.style.paddingRight = savedPaddingRight;
-
-        const r = sec.getBoundingClientRect();
-        const targetY =
-          dir === 'down'
-            ? Math.round(window.scrollY + r.bottom + 2)
-            : Math.max(0, Math.round(window.scrollY + r.top - 120));
-
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-        prevRectTop = sec.getBoundingClientRect().top;
-        if (exitTimer) window.clearTimeout(exitTimer);
-        exitTimer = window.setTimeout(() => {
-          exiting = false;
-          prevRectTop = sec.getBoundingClientRect().top;
-        }, 750);
-      };
-
-      const checkFullViewport = () => {
-        const currentY = window.scrollY;
-        const goingUp = currentY < prevScrollY;
-        prevScrollY = currentY;
-
-        // If Lenis momentum tries to drift parent scroll while locked, pin it back
-        if (locked) {
-          if (Math.abs(currentY - lockedTop) > 1) {
-            window.scrollTo({ top: lockedTop, behavior: 'auto' });
-          }
-          return;
-        }
-
-        const r = sec.getBoundingClientRect();
-        const prevTop = prevRectTop;
-        prevRectTop = r.top;
-
-        if (exiting) return;
-
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const visibleH = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-
-        // Detect crossing the viewport top (impossible to overshoot on fast scroll) OR full viewport fit
-        const crossedDown = !goingUp && prevTop > 0 && r.top <= 40 && r.bottom >= vh * 0.5;
-        const crossedUp = goingUp && prevTop < 0 && r.top >= -40 && r.bottom >= vh * 0.5;
-        const fillsViewport = visibleH >= vh * 0.96 || (Math.abs(r.top) <= 16 && r.bottom >= vh - 16);
-
-        if (crossedDown || crossedUp || fillsViewport) {
-          lockSection(goingUp);
-        }
-      };
+      localCleanups.push(() => frame.removeEventListener('load', onFrameLoad));
 
       const onMessage = (e: MessageEvent) => {
         if (!e.data || typeof e.data !== 'object') return;
         if (e.data.type === 'anim1-ready') {
           frameReady = true;
-          if (locked) tryPlay();
-        } else if (e.data.type === 'anim1-edge' && (e.data.dir === 'up' || e.data.dir === 'down')) {
-          unlockAndMove(e.data.dir);
+          if (typeof e.data.scrollHeight === 'number' && e.data.scrollHeight > window.innerHeight) {
+            sec.style.height = `${Math.round(e.data.scrollHeight)}px`;
+          }
+          tryPlay();
+          lastProgress = -1;
+          scheduleScrub();
         }
       };
 
-      const onResize = () => {
-        if (!locked) return;
-        lockedTop = Math.round(window.scrollY + sec.getBoundingClientRect().top);
-        window.scrollTo({ top: lockedTop, behavior: 'auto' });
-      };
-
       window.addEventListener('message', onMessage);
-      window.addEventListener('scroll', checkFullViewport, { passive: true });
-      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('scroll', scheduleScrub, { passive: true });
+      window.addEventListener('resize', scheduleScrub, { passive: true });
 
-      cleanups.push(() => {
-        window.removeEventListener('wheel', blockParentScroll, true);
-        window.removeEventListener('touchmove', blockParentScroll, true);
+      localCleanups.push(() => {
+        if (rafId) window.cancelAnimationFrame(rafId);
         window.removeEventListener('message', onMessage);
-        window.removeEventListener('scroll', checkFullViewport);
-        window.removeEventListener('resize', onResize);
-        if (exitTimer) window.clearTimeout(exitTimer);
-        sec.removeAttribute('data-lenis-prevent');
-        sec.removeAttribute('data-lenis-prevent-wheel');
-        sec.removeAttribute('data-lenis-prevent-touch');
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        document.body.style.paddingRight = savedPaddingRight;
+        window.removeEventListener('scroll', scheduleScrub);
+        window.removeEventListener('resize', scheduleScrub);
       });
-    }
+
+      activeAnim1Cleanup = () => localCleanups.forEach((fn) => fn());
+    };
+
+    initAnim1Showcase();
+    let lastAnim1Sec = document.getElementById('agafay-anim1-showcase');
+    cleanups.push(() => {
+      if (activeAnim1Cleanup) activeAnim1Cleanup();
+    });
+
+    // Single debounced MutationObserver for Taxi.js DOM swaps (replaces 5 separate observers)
+    let domSyncRaf = 0;
+    const syncAllOnDomChange = () => {
+      if (domSyncRaf) return;
+      domSyncRaf = window.requestAnimationFrame(() => {
+        domSyncRaf = 0;
+        const currTs = document.querySelector('.ts-lodges');
+        if (currTs !== lastTsRoot) {
+          lastTsRoot = currTs;
+          initTidescapeLodges();
+        }
+        const currHg = document.querySelector('.hg-dine');
+        if (currHg !== lastHgRoot) {
+          lastHgRoot = currHg;
+          initHotelGardenDine();
+        }
+        const currSr = document.querySelector('[data-scroll-reveal]');
+        if (currSr !== lastSrEl) {
+          lastSrEl = currSr;
+          initScrollReveal();
+        }
+        const currRr = document.querySelector('[data-reading-reveal]');
+        if (currRr !== lastRrEl) {
+          lastRrEl = currRr;
+          initReadingReveal();
+        }
+        const currAnim1 = document.getElementById('agafay-anim1-showcase');
+        if (currAnim1 !== lastAnim1Sec) {
+          lastAnim1Sec = currAnim1;
+          initAnim1Showcase();
+        }
+        mountHeroInk();
+      });
+    };
+
+    const appRoot = document.getElementById('app') || document.body;
+    const unifiedDomObserver = new MutationObserver(syncAllOnDomChange);
+    unifiedDomObserver.observe(appRoot, { childList: true, subtree: true });
+    cleanups.push(() => {
+      unifiedDomObserver.disconnect();
+      if (domSyncRaf) window.cancelAnimationFrame(domSyncRaf);
+      setHeroInkSlot(null);
+    });
 
     return () => {
+      window.removeEventListener('unhandledrejection', handleUnhandledRejection);
       document.removeEventListener('submit', handleContactSubmit, true);
       document.removeEventListener('click', handleFilterClick);
       cleanups.forEach((fn) => fn());
@@ -662,7 +997,29 @@ export default function SitePageRenderer({
           dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
-      <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+      <StaticHtmlBody html={bodyHtml} />
+      {heroInkSlot
+        ? createPortal(
+            <InkHeadline
+              key={heroInkSlot.key}
+              as="h1"
+              by="word"
+              trigger="inView"
+              duration={1800}
+              stagger={240}
+              ease="linear"
+              bleed={0.6}
+              feather={0.12}
+              noiseScale={2.2}
+              delayMs={350}
+              italicAfterFirstLine={heroInkSlot.italicAfterFirstLine}
+              className={heroInkSlot.className}
+            >
+              {heroInkSlot.text}
+            </InkHeadline>,
+            heroInkSlot.el
+          )
+        : null}
     </>
   );
 }
