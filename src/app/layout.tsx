@@ -32,6 +32,7 @@ export default function RootLayout({
     <html lang="fr" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="/assets/css/theme.css" />
+        <link rel="stylesheet" href="/assets/css/mobile-responsive.css" />
       </head>
       <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
         {children}
