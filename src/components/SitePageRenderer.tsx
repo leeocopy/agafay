@@ -2,8 +2,13 @@
 
 import { memo, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import dynamic from 'next/dynamic';
 import InkHeadline from './ui/ink-headline';
-import { SmoothScrollHero } from './ui/modern-hero';
+
+const SmoothScrollHero = dynamic(
+  () => import('./ui/modern-hero').then((m) => m.SmoothScrollHero),
+  { ssr: false }
+);
 
 const StaticHtmlBody = memo(function StaticHtmlBody({ html }: { html: string }) {
   const markup = useMemo(() => ({ __html: html }), [html]);
@@ -1332,13 +1337,13 @@ export default function SitePageRenderer({
               as="h1"
               by="word"
               trigger="inView"
-              duration={1800}
-              stagger={240}
+              duration={1100}
+              stagger={130}
               ease="linear"
               bleed={0.6}
               feather={0.12}
               noiseScale={2.2}
-              delayMs={350}
+              delayMs={0}
               italicAfterFirstLine={heroInkSlot.italicAfterFirstLine}
               className={heroInkSlot.className}
             >

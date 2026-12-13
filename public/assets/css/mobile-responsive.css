@@ -19,7 +19,16 @@
   padding: 4px 6px !important;
 }
 
-/* Do not block initial FCP/LCP/Speed Index with full-screen preloader curtain */
+/* Do not block initial FCP/LCP/Speed Index with full-screen preloader curtain or black body */
+html,
+body {
+  background-color: #fff;
+}
+
+#app {
+  opacity: 1 !important;
+}
+
 #loader {
   display: none !important;
 }
