@@ -4,6 +4,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import InkHeadline from './ui/ink-headline';
+import { HeroBookingBar, type BookingLang } from './ui/hero-booking-bar';
 
 const SmoothScrollHero = dynamic(
   () => import('./ui/modern-hero').then((m) => m.SmoothScrollHero),
@@ -40,6 +41,10 @@ export default function SitePageRenderer({
     key: number;
   } | null>(null);
   const [modernHeroSlot, setModernHeroSlot] = useState<HTMLElement | null>(null);
+  const [heroBookingSlot, setHeroBookingSlot] = useState<{
+    el: HTMLElement;
+    lang: BookingLang;
+  } | null>(null);
 
   useEffect(() => {
     // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll
@@ -1287,6 +1292,18 @@ export default function SitePageRenderer({
           lastModernHeroSlot = currModernHero;
           setModernHeroSlot(currModernHero);
         }
+        const currHeroBooking = document.getElementById('agafay-hero-booking-slot');
+        if (currHeroBooking !== lastHeroBookingSlot) {
+          lastHeroBookingSlot = currHeroBooking;
+          if (currHeroBooking) {
+            const rawLang = (currHeroBooking.getAttribute('data-booking-lang') || 'fr').slice(0, 2).toLowerCase();
+            const safeLang: BookingLang =
+              rawLang === 'en' || rawLang === 'es' || rawLang === 'de' ? rawLang : 'fr';
+            setHeroBookingSlot({ el: currHeroBooking, lang: safeLang });
+          } else {
+            setHeroBookingSlot(null);
+          }
+        }
         mountHeroInk();
       });
     };
@@ -1294,6 +1311,13 @@ export default function SitePageRenderer({
     let lastModernHeroSlot = document.getElementById('agafay-modern-hero-slot');
     if (lastModernHeroSlot) {
       setModernHeroSlot(lastModernHeroSlot);
+    }
+    let lastHeroBookingSlot = document.getElementById('agafay-hero-booking-slot');
+    if (lastHeroBookingSlot) {
+      const rawLang = (lastHeroBookingSlot.getAttribute('data-booking-lang') || 'fr').slice(0, 2).toLowerCase();
+      const safeLang: BookingLang =
+        rawLang === 'en' || rawLang === 'es' || rawLang === 'de' ? rawLang : 'fr';
+      setHeroBookingSlot({ el: lastHeroBookingSlot, lang: safeLang });
     }
 
     const appRoot = document.getElementById('app') || document.body;
@@ -1304,6 +1328,7 @@ export default function SitePageRenderer({
       if (domSyncRaf) window.cancelAnimationFrame(domSyncRaf);
       setHeroInkSlot(null);
       setModernHeroSlot(null);
+      setHeroBookingSlot(null);
     });
 
     return () => {
@@ -1351,6 +1376,9 @@ export default function SitePageRenderer({
             </InkHeadline>,
             heroInkSlot.el
           )
+        : null}
+      {heroBookingSlot
+        ? createPortal(<HeroBookingBar lang={heroBookingSlot.lang} />, heroBookingSlot.el)
         : null}
       {modernHeroSlot ? createPortal(<SmoothScrollHero />, modernHeroSlot) : null}
     </>

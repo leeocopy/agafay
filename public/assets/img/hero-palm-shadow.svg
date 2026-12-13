@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1100" preserveAspectRatio="xMinYMin slice" fill="none" aria-hidden="true">
+  <defs>
+    <filter id="palmPenumbra" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="palmCore" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+    <!-- Pure corner radial mask anchored at (0%, 0%): full opacity at top-left, smooth fade outward -->
+    <radialGradient id="cornerFade" cx="0%" cy="0%" fx="0%" fy="0%" r="92%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="46%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="edgeRightBottomMask">
+      <rect x="0" y="0" width="1100" height="1100" fill="url(#cornerFade)" />
+    </mask>
+  </defs>
+
+  <g mask="url(#edgeRightBottomMask)">
+    <!-- Soft outer diffused penumbra (4 sweeping, spread-out overlapping fronds) -->
+    <g filter="url(#palmPenumbra)" fill="#685848" opacity="0.095">
+      <!-- Frond 1: High wide sweeping frond across navbar region -->
+      <path d="M-80,10 C110,48 310,104 545,198 C540,208 532,212 522,208 C295,118 102,64 -88,28 Z" />
+      <path d="M0,26 C155,-4 328,2 482,36 C334,40 164,46 8,46 Z" />
+      <path d="M84,48 C242,26 416,52 574,106 C418,98 248,84 92,68 Z" />
+      <path d="M178,78 C342,74 514,118 656,194 C504,166 338,132 186,100 Z" />
+      <path d="M276,114 C434,126 588,184 714,274 C568,232 420,180 284,136 Z" />
+      <path d="M-20,38 C102,114 214,208 310,322 C188,232 82,142 -28,60 Z" />
+      <path d="M70,64 C204,154 328,258 430,384 C304,282 188,184 78,86 Z" />
+      <path d="M164,96 C302,194 426,312 524,448 C398,338 280,226 172,120 Z" />
+
+      <!-- Frond 2: Main mid-diagonal lush open frond fanning wide from left edge -->
+      <path d="M-110,130 C84,212 272,318 498,478 C490,488 480,490 470,482 C250,332 68,230 -118,150 Z" />
+      <path d="M-10,172 C148,150 326,178 492,244 C330,232 156,214 -2,194 Z" />
+      <path d="M68,204 C244,198 424,244 584,332 C418,296 244,260 76,228 Z" />
+      <path d="M154,248 C332,258 512,324 662,432 C498,378 326,320 164,272 Z" />
+      <path d="M244,298 C416,328 582,414 714,540 C558,460 400,380 254,322 Z" />
+      <path d="M336,356 C488,402 628,496 732,626 C598,530 464,442 344,378 Z" />
+      <path d="M-24,180 C-26,324 8,478 72,622 C52,478 36,332 4,198 Z" />
+      <path d="M56,216 C64,366 108,526 190,678 C154,526 122,374 80,236 Z" />
+      <path d="M140,260 C164,412 222,572 318,722 C266,570 214,418 162,282 Z" />
+      <path d="M228,312 C268,458 338,614 446,754 C378,608 314,464 250,334 Z" />
+
+      <!-- Frond 3: Steep cascading frond sweeping from top edge -->
+      <path d="M52,-80 C98,128 148,342 228,616 C218,624 208,622 202,610 C128,340 78,130 32,-74 Z" />
+      <path d="M66,34 C158,92 256,178 338,290 C240,204 146,124 60,54 Z" />
+      <path d="M94,142 C196,214 298,310 382,430 C278,332 180,240 88,164 Z" />
+      <path d="M124,256 C232,338 334,446 416,576 C312,464 210,358 118,278 Z" />
+      <path d="M156,376 C264,464 358,578 432,712 C332,592 236,484 150,398 Z" />
+      <path d="M54,56 C-4,186 -26,330 -12,476 C8,334 28,194 66,78 Z" />
+      <path d="M86,170 C40,306 34,456 64,606 C68,460 80,316 100,192 Z" />
+      <path d="M120,290 C90,426 102,576 154,720 C138,578 132,434 136,312 Z" />
+
+      <!-- Frond 4: Lower broad frond flowing along bottom-left of hero -->
+      <path d="M-100,430 C52,516 214,626 396,778 C388,788 378,788 368,780 C194,636 40,530 -108,450 Z" />
+      <path d="M-8,480 C136,486 286,534 422,622 C282,576 138,534 2,502 Z" />
+      <path d="M76,530 C222,554 366,618 490,722 C354,656 214,596 86,552 Z" />
+      <path d="M166,588 C306,628 438,708 540,824 C414,742 288,664 176,610 Z" />
+      <path d="M8,498 C24,632 72,770 152,896 C110,768 68,638 30,518 Z" />
+      <path d="M100,552 C134,684 198,816 292,938 C230,810 176,684 122,572 Z" />
+    </g>
+
+    <!-- Subtle inner core streaks for crisp sunlit leaf definition -->
+    <g filter="url(#palmCore)" fill="#58493b" opacity="0.045">
+      <path d="M86,52 C240,32 406,58 552,110 C404,100 246,84 94,70 Z" />
+      <path d="M180,82 C338,80 502,126 632,198 C490,168 334,134 188,102 Z" />
+      <path d="M70,208 C242,204 414,250 564,336 C408,298 242,262 78,230 Z" />
+      <path d="M156,252 C328,266 498,334 636,438 C484,380 322,322 166,274 Z" />
+      <path d="M62,222 C74,368 118,522 196,668 C158,520 128,374 84,242 Z" />
+      <path d="M144,268 C170,414 226,568 318,712 C264,564 214,416 164,288 Z" />
+      <path d="M98,148 C196,220 292,316 372,432 C272,334 180,244 92,170 Z" />
+      <path d="M128,262 C232,344 330,450 406,574 C306,464 210,362 122,284 Z" />
+      <path d="M80,534 C218,560 356,624 472,724 C344,658 212,598 90,554 Z" />
+    </g>
+  </g>
+</svg>

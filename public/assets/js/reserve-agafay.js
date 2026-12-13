@@ -117,6 +117,7 @@
 
   const state = {
     rooms: [{ adults: 2 }],
+    children: 0,
     view: new Date(today.getFullYear(), today.getMonth(), 1),
     arrival: null,
     departure: null,
@@ -128,6 +129,43 @@
     refCode: "",
     guestData: {},
   };
+
+  let prefilledFromQuery = false;
+  try {
+    const qp = new URLSearchParams(window.location.search);
+    const qpIn = qp.get("checkin");
+    const qpOut = qp.get("checkout");
+    const qpRooms = Math.min(3, Math.max(1, parseInt(qp.get("rooms") || "1", 10) || 1));
+    const qpAdults = Math.min(12, Math.max(1, parseInt(qp.get("adults") || "2", 10) || 2));
+    const qpChildren = Math.min(8, Math.max(0, parseInt(qp.get("children") || "0", 10) || 0));
+
+    if (qp.has("adults") || qp.has("rooms") || qp.has("children")) {
+      const nextRooms = [];
+      let remaining = qpAdults;
+      for (let i = 0; i < qpRooms; i++) {
+        const share = i === qpRooms - 1
+          ? Math.min(4, Math.max(1, remaining))
+          : Math.min(4, Math.max(1, Math.ceil(remaining / (qpRooms - i))));
+        nextRooms.push({ adults: share });
+        remaining = Math.max(0, remaining - share);
+      }
+      state.rooms = nextRooms;
+      state.children = qpChildren;
+    }
+
+    const isoRe = /^\d{4}-\d{2}-\d{2}$/;
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    if (qpIn && isoRe.test(qpIn) && qpIn >= todayStr) {
+      state.arrival = qpIn;
+      const [yy, mm] = qpIn.split("-").map(Number);
+      state.view = new Date(yy, mm - 1, 1);
+      if (qpOut && isoRe.test(qpOut) && qpOut > qpIn) {
+        state.departure = qpOut;
+        state.checked = true;
+        prefilledFromQuery = true;
+      }
+    }
+  } catch {}
 
   function iso(date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -577,4 +615,9 @@
   });
 
   renderWidget();
+  if (prefilledFromQuery) {
+    setTimeout(() => {
+      document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 200);
+  }
 })();
