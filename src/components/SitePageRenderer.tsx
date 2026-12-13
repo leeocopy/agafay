@@ -3,6 +3,7 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import InkHeadline from './ui/ink-headline';
+import { SmoothScrollHero } from './ui/modern-hero';
 
 const StaticHtmlBody = memo(function StaticHtmlBody({ html }: { html: string }) {
   const markup = useMemo(() => ({ __html: html }), [html]);
@@ -33,6 +34,7 @@ export default function SitePageRenderer({
     italicAfterFirstLine: boolean;
     key: number;
   } | null>(null);
+  const [modernHeroSlot, setModernHeroSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll
@@ -79,9 +81,11 @@ export default function SitePageRenderer({
     }
 
     (async () => {
+      // Load booking modal handler in parallel with theme bundle
+      const bookingPromise = loadScript('/assets/js/agafay-booking.js');
       await loadScript('/assets/js/vendor.min.js');
       await loadScript('/assets/js/app.min.js');
-      await loadScript('/assets/js/agafay-booking.js');
+      await bookingPromise;
       if (hasReserveWidget) {
         await loadScript('/assets/js/reserve-agafay.js');
       }
@@ -508,7 +512,6 @@ export default function SitePageRenderer({
           const containers = paragraphs.length ? paragraphs : [el];
           containers.forEach((p) => {
             const rawText = p.textContent || '';
-            p.setAttribute('aria-label', rawText);
             p.textContent = '';
             const frag = document.createDocumentFragment();
             rawText.split(/(\s+)/).forEach((tok) => {
@@ -518,7 +521,6 @@ export default function SitePageRenderer({
               } else {
                 const w = document.createElement('span');
                 w.className = 'scroll-reveal-word';
-                w.setAttribute('aria-hidden', 'true');
                 const piece = document.createElement('span');
                 piece.className = 'scroll-reveal-piece';
                 piece.textContent = tok;
@@ -544,10 +546,13 @@ export default function SitePageRenderer({
       const renderAll = () => {
         rafId = 0;
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        instances.forEach(({ el, pieces, last, total }) => {
-          const rect = el.getBoundingClientRect();
-          const elH = Math.max(1, el.offsetHeight);
-
+        // Batch all layout reads before any style writes to avoid forced reflow
+        const measurements = instances.map((inst) => ({
+          inst,
+          rect: inst.el.getBoundingClientRect(),
+          elH: Math.max(1, inst.el.offsetHeight),
+        }));
+        measurements.forEach(({ inst: { el, pieces, last, total }, rect, elH }) => {
           // Rotation scrub: start='top bottom' (rect.top = vh) -> end='bottom bottom' (rect.bottom = vh)
           const rotDenom = Math.max(1, elH);
           const rotP = clamp01((vh - rect.top) / rotDenom);
@@ -586,10 +591,26 @@ export default function SitePageRenderer({
       };
     };
 
-    initScrollReveal();
     let lastSrEl = document.querySelector('[data-scroll-reveal]');
+    let lastRrEl = document.querySelector('[data-reading-reveal]');
+    let lastAnim1Sec = document.getElementById('agafay-anim1-showcase');
+    let lastProcessRoot = document.querySelector('#process .process__map');
+    const deferredInitTimer = window.setTimeout(() => {
+      initScrollReveal();
+      lastSrEl = document.querySelector('[data-scroll-reveal]');
+      initReadingReveal();
+      lastRrEl = document.querySelector('[data-reading-reveal]');
+      initAnim1Showcase();
+      lastAnim1Sec = document.getElementById('agafay-anim1-showcase');
+      initProcessMap();
+      lastProcessRoot = document.querySelector('#process .process__map');
+    }, 0);
     cleanups.push(() => {
+      window.clearTimeout(deferredInitTimer);
       if (activeSrCleanup) activeSrCleanup();
+      if (activeRrCleanup) activeRrCleanup();
+      if (activeAnim1Cleanup) activeAnim1Cleanup();
+      if (activeProcessCleanup) activeProcessCleanup();
     });
 
     // ReadingTextReveal smooth word-by-word eye-level illumination on [data-reading-reveal]
@@ -702,11 +723,7 @@ export default function SitePageRenderer({
       };
     };
 
-    initReadingReveal();
-    let lastRrEl = document.querySelector('[data-reading-reveal]');
-    cleanups.push(() => {
-      if (activeRrCleanup) activeRrCleanup();
-    });
+    // ReadingTextReveal initialized in deferredInitTimer above
 
     // Mount WebGL2 <InkHeadline /> into hero titles (Home, Lodges, Restaurant, Expériences, À propos, Contact)
     let lastHeroTarget: HTMLElement | null = null;
@@ -732,9 +749,11 @@ export default function SitePageRenderer({
           .replace(/[ \t]+\n/g, '\n')
           .replace(/\n[ \t]+/g, '\n')
           .trim();
+        homeHeadline.style.position = 'relative';
         Array.from(homeHeadline.children).forEach((child) => {
           if (!(child as HTMLElement).classList.contains('ink-portal-host')) {
-            (child as HTMLElement).style.display = 'none';
+            (child as HTMLElement).style.visibility = 'hidden';
+            (child as HTMLElement).style.pointerEvents = 'none';
             (child as HTMLElement).setAttribute('aria-hidden', 'true');
           }
         });
@@ -747,7 +766,7 @@ export default function SitePageRenderer({
         setHeroInkSlot({
           el: host,
           text,
-          className: 'title --xlarge --text-center',
+          className: 'title --xlarge --text-center --na',
           italicAfterFirstLine: true,
           key: Date.now(),
         });
@@ -761,7 +780,9 @@ export default function SitePageRenderer({
         const text = lines.length ? lines.join('\n') : (hgH1.textContent || '').trim();
         const parent = hgH1.parentElement;
         if (!parent) return;
-        hgH1.style.display = 'none';
+        parent.style.position = 'relative';
+        hgH1.style.visibility = 'hidden';
+        hgH1.style.pointerEvents = 'none';
         hgH1.setAttribute('aria-hidden', 'true');
         let host = parent.querySelector<HTMLElement>('.ink-portal-host');
         if (!host) {
@@ -772,7 +793,7 @@ export default function SitePageRenderer({
         setHeroInkSlot({
           el: host,
           text,
-          className: '',
+          className: '--na',
           italicAfterFirstLine: false,
           key: Date.now(),
         });
@@ -783,7 +804,9 @@ export default function SitePageRenderer({
         const text = (tsH1.textContent || '').trim();
         const parent = tsH1.parentElement;
         if (!parent) return;
-        tsH1.style.display = 'none';
+        parent.style.position = 'relative';
+        tsH1.style.visibility = 'hidden';
+        tsH1.style.pointerEvents = 'none';
         tsH1.setAttribute('aria-hidden', 'true');
         let host = parent.querySelector<HTMLElement>('.ink-portal-host');
         if (!host) {
@@ -794,7 +817,7 @@ export default function SitePageRenderer({
         setHeroInkSlot({
           el: host,
           text,
-          className: 'ts-hero-title',
+          className: 'ts-hero-title --na',
           italicAfterFirstLine: false,
           key: Date.now(),
         });
@@ -838,7 +861,7 @@ export default function SitePageRenderer({
         }
       };
 
-      // Preload well ahead so the title is already visible when approaching from "Nos hébergements"
+      // Defer iframe load until user scrolls near the showcase section
       const preloadObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -846,7 +869,7 @@ export default function SitePageRenderer({
             preloadObserver.disconnect();
           }
         },
-        { rootMargin: '1200px 0px' }
+        { rootMargin: '600px 0px' }
       );
       preloadObserver.observe(sec);
       localCleanups.push(() => preloadObserver.disconnect());
@@ -924,11 +947,299 @@ export default function SitePageRenderer({
       activeAnim1Cleanup = () => localCleanups.forEach((fn) => fn());
     };
 
-    initAnim1Showcase();
-    let lastAnim1Sec = document.getElementById('agafay-anim1-showcase');
-    cleanups.push(() => {
-      if (activeAnim1Cleanup) activeAnim1Cleanup();
-    });
+    // Anim1Showcase initialized in deferredInitTimer above
+
+    // Winding SVG Process Map (#process) exact Catmull-Rom + scroll-scrubbed rider & trail
+    let activeProcessCleanup: (() => void) | null = null;
+    const initProcessMap = () => {
+      if (activeProcessCleanup) {
+        activeProcessCleanup();
+        activeProcessCleanup = null;
+      }
+      const mapEl = document.querySelector<HTMLElement>('#process .process__map');
+      const svgEl = mapEl?.querySelector<SVGSVGElement>('.process__line');
+      const routeEl = svgEl?.querySelector<SVGPathElement>('.process__route');
+      const trailEl = svgEl?.querySelector<SVGPathElement>('.process__trail');
+      const riderEl = svgEl?.querySelector<SVGGElement>('.process__rider');
+      if (!mapEl || !svgEl || !routeEl || !trailEl || !riderEl) return;
+
+      const stepEls = Array.from(mapEl.querySelectorAll<HTMLElement>('.step'));
+      const rawControlPoints: Array<[number, number] | number> = [
+        [205,0],[228,66],[292,118],[372,162],[445,182],[520,172],[554,135],[530,98],[470,79],[412,92],[380,132],[372,190],[386,245],[406,290],
+        0,
+        [410,318],[394,352],[345,388],[298,428],[275,478],[292,528],[336,552],[430,552],[560,535],[680,536],[752,556],[838,548],[853,515],[834,482],[796,482],[777,515],[796,548],[884,562],[930,578],[960,600],
+        1,
+        [963,640],[952,684],[902,722],[800,755],[690,776],[590,798],[512,816],[462,846],[430,886],
+        2,
+        [421,940],[442,990],[500,1024],[570,1032],[642,1014],[705,992],[770,966],
+        3,
+        [796,930],[772,897],[730,888],[698,910],[688,958],[686,1012],[683,1062],[668,1092],[652,1118],[650,1170],
+        4,
+        [655,1235],[660,1330],
+      ];
+      const defaultSides: Array<'right' | 'left'> = ['right', 'right', 'left', 'right', 'left'];
+      const points: Array<{ x: number; y: number }> = [];
+      const milestonePointIdx: number[] = [];
+      for (const entry of rawControlPoints) {
+        if (typeof entry === 'number') {
+          milestonePointIdx[entry] = points.length;
+        } else {
+          points.push({ x: entry[0], y: entry[1] });
+        }
+      }
+      const maxY = Math.max(...points.map((p) => p.y));
+
+      const buildCubicSegments = (pts: Array<{ x: number; y: number }>) => {
+        const fmt = (p: { x: number; y: number }) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+        const segs: string[] = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] ?? pts[i];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2] ?? p2;
+          const cp1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+          const cp2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+          segs.push(` C ${fmt(cp1)} ${fmt(cp2)} ${fmt(p2)}`);
+        }
+        return segs;
+      };
+
+      let totalLen = 1;
+      let milestoneLens: number[] = [];
+      let reachedIdx = -2;
+
+      const layoutMap = () => {
+        const width = mapEl.clientWidth;
+        if (!width) return;
+        const scale = width / 1400;
+        const scaledPts = points.map((p) => ({ x: p.x * scale, y: p.y * scale }));
+        const height = maxY * scale;
+        mapEl.style.height = `${height}px`;
+        svgEl.setAttribute('width', String(width));
+        svgEl.setAttribute('height', String(height));
+
+        const segs = buildCubicSegments(scaledPts);
+        let dStr = `M ${scaledPts[0].x} ${scaledPts[0].y}`;
+        milestoneLens = [];
+        segs.forEach((seg, idx) => {
+          dStr += seg;
+          if (milestonePointIdx.includes(idx + 1)) {
+            trailEl.setAttribute('d', dStr);
+            milestoneLens.push(trailEl.getTotalLength());
+          }
+        });
+        routeEl.setAttribute('d', dStr);
+        trailEl.setAttribute('d', dStr);
+        totalLen = Math.max(1, trailEl.getTotalLength());
+        trailEl.style.strokeDasharray = `${totalLen}`;
+
+        const samples: Array<{ x: number; y: number }> = [];
+        for (let len = 0; len < totalLen; len += 5) {
+          const pt = routeEl.getPointAtLength(len);
+          samples.push({ x: pt.x, y: pt.y });
+        }
+
+        stepEls.forEach((stepEl, idx) => {
+          const anchor = scaledPts[milestonePointIdx[idx]];
+          if (!anchor) return;
+          const applyPos = (side: 'right' | 'left', shift: number) => {
+            stepEl.dataset.side = side;
+            stepEl.style.top = `${anchor.y + shift}px`;
+            stepEl.style.left = side === 'right' ? `${anchor.x}px` : '';
+            stepEl.style.right = side === 'left' ? `${width - anchor.x}px` : '';
+            stepEl.style.setProperty('--shift', `${shift}px`);
+          };
+          const measureBoxes = (side: 'right' | 'left') => {
+            applyPos(side, 0);
+            const stepRect = stepEl.getBoundingClientRect();
+            const edgeX = side === 'right' ? stepRect.left : stepRect.right;
+            const rects: DOMRect[] = [];
+            for (const child of Array.from(stepEl.querySelectorAll(':scope > :not(.step__dot)'))) {
+              const range = document.createRange();
+              range.selectNodeContents(child);
+              rects.push(...Array.from(range.getClientRects()));
+            }
+            rects.sort((a, b) => a.top - b.top);
+            return rects.map((rc, ri) => ({
+              left: rc.left - edgeX - 8,
+              right: rc.right - edgeX + 8,
+              top: (ri ? Math.min(rc.top, rects[ri - 1].bottom) : rc.top) - stepRect.top - 6,
+              bottom: rc.bottom - stepRect.top + 6,
+            }));
+          };
+
+          const prefSide = defaultSides[idx] || 'right';
+          const stepH = stepEl.offsetHeight;
+          let best: { side: 'right' | 'left'; shift: number; cost: number } = {
+            side: prefSide,
+            shift: 0,
+            cost: Infinity,
+          };
+          const sides: Array<'right' | 'left'> = [prefSide, prefSide === 'right' ? 'left' : 'right'];
+          for (const side of sides) {
+            const boxes = measureBoxes(side);
+            for (let frac = -0.7; frac <= 0.41; frac += 0.05) {
+              const shift = Math.round(frac * stepH);
+              const topOffset = anchor.y - 10 + shift;
+              const absBoxes = boxes.map((bx) => ({
+                left: anchor.x + bx.left,
+                right: anchor.x + bx.right,
+                top: topOffset + bx.top,
+                bottom: topOffset + bx.bottom,
+              }));
+              if (absBoxes.some((bx) => bx.left < 0 || bx.right > width)) continue;
+              const hits = samples.filter((pt) =>
+                absBoxes.some((bx) => pt.x > bx.left && pt.x < bx.right && pt.y > bx.top && pt.y < bx.bottom)
+              ).length;
+              const cost = hits * 1000 + Math.abs(shift) + (side === prefSide ? 0 : 40);
+              if (cost < best.cost) {
+                best = { side, shift, cost };
+              }
+            }
+          }
+          applyPos(best.side, best.shift);
+        });
+      };
+
+      const renderProgress = (p: number) => {
+        const clamped = Math.max(0, Math.min(1, p));
+        const len = totalLen * clamped;
+        trailEl.style.strokeDashoffset = `${totalLen - len}`;
+        const pt = trailEl.getPointAtLength(len);
+        riderEl.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+        const idxReached = milestoneLens.filter((ml) => len >= ml - 2).length - 1;
+        if (idxReached !== reachedIdx) {
+          reachedIdx = idxReached;
+          stepEls.forEach((el, i) => el.classList.toggle('is-reached', i <= idxReached));
+        }
+      };
+
+      const resetLayout = () => {
+        mapEl.classList.remove('is-drawn', 'is-riding');
+        mapEl.style.height = '';
+        for (const el of stepEls) {
+          el.style.top = '';
+          el.style.left = '';
+          el.style.right = '';
+          el.style.removeProperty('--shift');
+          el.classList.remove('is-reached');
+        }
+        reachedIdx = -2;
+      };
+
+      const wideMq = window.matchMedia('(min-width: 900px)');
+      const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let localModeCleanup: (() => void) | null = null;
+
+      const setupMode = () => {
+        if (localModeCleanup) {
+          localModeCleanup();
+          localModeCleanup = null;
+        }
+        if (!wideMq.matches) {
+          resetLayout();
+          return;
+        }
+
+        const cleanMode: Array<() => void> = [];
+        mapEl.classList.add('is-drawn');
+        layoutMap();
+        let lastWidth = mapEl.clientWidth;
+
+        if (reducedMq.matches) {
+          renderProgress(1);
+          riderEl.style.display = 'none';
+          const ro = new ResizeObserver(() => {
+            if (mapEl.clientWidth !== lastWidth) {
+              lastWidth = mapEl.clientWidth;
+              layoutMap();
+              renderProgress(1);
+            }
+          });
+          ro.observe(mapEl);
+          cleanMode.push(() => {
+            ro.disconnect();
+            riderEl.style.display = '';
+            resetLayout();
+          });
+          localModeCleanup = () => cleanMode.forEach((fn) => fn());
+          return;
+        }
+
+        mapEl.classList.add('is-riding');
+        let currentP = 0;
+        let targetP = 0;
+        let rafId = 0;
+        let lastTime = performance.now();
+
+        const computeTarget = () => {
+          const rect = mapEl.getBoundingClientRect();
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          const startTop = vh * 0.65;
+          const endTop = vh * 0.70 - rect.height;
+          const denom = Math.max(1, startTop - endTop);
+          targetP = Math.max(0, Math.min(1, (startTop - rect.top) / denom));
+        };
+
+        const tick = (now: number) => {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          const diff = targetP - currentP;
+          if (Math.abs(diff) > 0.0005) {
+            currentP += diff * (1 - Math.exp(-dt * 8));
+            renderProgress(currentP);
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            currentP = targetP;
+            renderProgress(currentP);
+            rafId = 0;
+          }
+        };
+
+        const onScroll = () => {
+          computeTarget();
+          if (!rafId) {
+            lastTime = performance.now();
+            rafId = window.requestAnimationFrame(tick);
+          }
+        };
+
+        computeTarget();
+        currentP = targetP;
+        renderProgress(currentP);
+
+        const ro = new ResizeObserver(() => {
+          if (mapEl.clientWidth !== lastWidth) {
+            lastWidth = mapEl.clientWidth;
+            layoutMap();
+            computeTarget();
+            renderProgress(currentP);
+          }
+        });
+        ro.observe(mapEl);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+
+        cleanMode.push(() => {
+          if (rafId) window.cancelAnimationFrame(rafId);
+          ro.disconnect();
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+          resetLayout();
+        });
+        localModeCleanup = () => cleanMode.forEach((fn) => fn());
+      };
+
+      setupMode();
+      wideMq.addEventListener('change', setupMode);
+      reducedMq.addEventListener('change', setupMode);
+
+      activeProcessCleanup = () => {
+        if (localModeCleanup) localModeCleanup();
+        wideMq.removeEventListener('change', setupMode);
+        reducedMq.removeEventListener('change', setupMode);
+      };
+    };
 
     // Single debounced MutationObserver for Taxi.js DOM swaps (replaces 5 separate observers)
     let domSyncRaf = 0;
@@ -961,9 +1272,24 @@ export default function SitePageRenderer({
           lastAnim1Sec = currAnim1;
           initAnim1Showcase();
         }
+        const currProcess = document.querySelector('#process .process__map');
+        if (currProcess !== lastProcessRoot) {
+          lastProcessRoot = currProcess;
+          initProcessMap();
+        }
+        const currModernHero = document.getElementById('agafay-modern-hero-slot');
+        if (currModernHero !== lastModernHeroSlot) {
+          lastModernHeroSlot = currModernHero;
+          setModernHeroSlot(currModernHero);
+        }
         mountHeroInk();
       });
     };
+
+    let lastModernHeroSlot = document.getElementById('agafay-modern-hero-slot');
+    if (lastModernHeroSlot) {
+      setModernHeroSlot(lastModernHeroSlot);
+    }
 
     const appRoot = document.getElementById('app') || document.body;
     const unifiedDomObserver = new MutationObserver(syncAllOnDomChange);
@@ -972,6 +1298,7 @@ export default function SitePageRenderer({
       unifiedDomObserver.disconnect();
       if (domSyncRaf) window.cancelAnimationFrame(domSyncRaf);
       setHeroInkSlot(null);
+      setModernHeroSlot(null);
     });
 
     return () => {
@@ -1020,6 +1347,7 @@ export default function SitePageRenderer({
             heroInkSlot.el
           )
         : null}
+      {modernHeroSlot ? createPortal(<SmoothScrollHero />, modernHeroSlot) : null}
     </>
   );
 }

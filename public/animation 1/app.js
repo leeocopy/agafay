@@ -3,72 +3,72 @@ gsap.config({ force3D: true });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const phaseOneData = [
-  { src: "/PHOTO/797158485.jpg", w: 0.105, left: 0.03, bottom: 0.06, ar: "4 / 3" },
-  { src: "/PHOTO/799870323.jpg", w: 0.135, left: 0.13, bottom: 0.25, ar: "4 / 3" },
-  { src: "/PHOTO/799870401.jpg", w: 0.155, left: 0.24, bottom: 0.07, ar: "3 / 2" },
-  { src: "/PHOTO/799870425.jpg", w: 0.215, left: 0.40, bottom: 0.30, ar: "3 / 2" },
-  { src: "/PHOTO/799870451.jpg", w: 0.150, left: 0.65, bottom: 0.12, ar: "4 / 3" },
-  { src: "/PHOTO/799870467.jpg", w: 0.125, left: 0.77, bottom: 0.44, ar: "4 / 3" },
-  { src: "/PHOTO/799870468.jpg", w: 0.095, left: 0.87, bottom: 0.62, ar: "4 / 3" },
+  { src: "/PHOTO/thumb/797158485.webp", w: 0.105, left: 0.03, bottom: 0.06, ar: "4 / 3" },
+  { src: "/PHOTO/thumb/799870323.webp", w: 0.135, left: 0.13, bottom: 0.25, ar: "4 / 3" },
+  { src: "/PHOTO/thumb/799870401.webp", w: 0.155, left: 0.24, bottom: 0.07, ar: "3 / 2" },
+  { src: "/PHOTO/thumb/799870425.webp", w: 0.215, left: 0.40, bottom: 0.30, ar: "3 / 2" },
+  { src: "/PHOTO/thumb/799870451.webp", w: 0.150, left: 0.65, bottom: 0.12, ar: "4 / 3" },
+  { src: "/PHOTO/thumb/799870467.webp", w: 0.125, left: 0.77, bottom: 0.44, ar: "4 / 3" },
+  { src: "/PHOTO/thumb/799870468.webp", w: 0.095, left: 0.87, bottom: 0.62, ar: "4 / 3" },
 ];
 
 const phaseTwoData = [
   { color: "blue", w: "2.18vw", left: "88%", top: "-3%", ar: "29 / 22" },
-  { src: "/PHOTO/799870476.jpg", w: "4vw", left: "80%", top: "-5%", ar: "1500 / 1872" },
-  { src: "/PHOTO/799870479.jpg", w: "8.4vw", left: "69%", top: "-7%", ar: "1500 / 998" },
-  { src: "/PHOTO/799870488.jpg", w: "14vw", left: "50%", top: "-1%", ar: "1500 / 1000" },
-  { src: "/PHOTO/799870495.jpg", w: "8.39vw", left: "42%", top: "14%", ar: "1500 / 844" },
-  { src: "/PHOTO/799870508.jpg", w: "5.88vw", left: "28%", top: "31%", ar: "1500 / 2138" },
+  { src: "/PHOTO/thumb/799870476.webp", w: "4vw", left: "80%", top: "-5%", ar: "1500 / 1872" },
+  { src: "/PHOTO/thumb/799870479.webp", w: "8.4vw", left: "69%", top: "-7%", ar: "1500 / 998" },
+  { src: "/PHOTO/thumb/799870488.webp", w: "14vw", left: "50%", top: "-1%", ar: "1500 / 1000" },
+  { src: "/PHOTO/thumb/799870495.webp", w: "8.39vw", left: "42%", top: "14%", ar: "1500 / 844" },
+  { src: "/PHOTO/thumb/799870508.webp", w: "5.88vw", left: "28%", top: "31%", ar: "1500 / 2138" },
   { color: "green", w: "4.16vw", left: "22%", top: "45%", ar: "54 / 41" },
-  { src: "/PHOTO/799870511.jpg", w: "8.46vw", left: "14%", top: "48%", ar: "1500 / 998" },
+  { src: "/PHOTO/thumb/799870511.webp", w: "8.46vw", left: "14%", top: "48%", ar: "1500 / 998" },
   { color: "yellow", w: "3vw", left: "9%", top: "68%", ar: "28 / 21" },
 ];
 
 const phaseThreeData = [
-  { src: "/PHOTO/799870520.jpg", w: "11.5vw", left: "-14%", top: "-10%", mw: "21.5vw", ml: "-18%", mt: "-10%", ar: "1500 / 1209" },
-  { src: "/PHOTO/799870527.jpg", w: "22.7vw", left: "-10%", top: "3.6%", mw: "42vw", ml: "-14%", mt: "4%", ar: "1500 / 1157" },
-  { src: "/PHOTO/799870529.jpg", w: "7vw", left: "1%", top: "38%", mw: "12.8vw", ml: "6%", mt: "44%", ar: "1500 / 1132" },
+  { src: "/PHOTO/thumb/799870520.webp", w: "11.5vw", left: "-14%", top: "-10%", mw: "21.5vw", ml: "-18%", mt: "-10%", ar: "1500 / 1209" },
+  { src: "/PHOTO/thumb/799870527.webp", w: "22.7vw", left: "-10%", top: "3.6%", mw: "42vw", ml: "-14%", mt: "4%", ar: "1500 / 1157" },
+  { src: "/PHOTO/thumb/799870529.webp", w: "7vw", left: "1%", top: "38%", mw: "12.8vw", ml: "6%", mt: "44%", ar: "1500 / 1132" },
   { color: "blue", w: "1.9vw", left: "14.3%", top: "52%", mw: "3.5vw", ml: "30%", mt: "55%", ar: "29 / 22" },
-  { src: "/PHOTO/799870530.jpg", w: "17.7vw", left: "19.9%", top: "42%", mw: "33.3vw", ml: "37%", mt: "50%", ar: "1500 / 1041" },
-  { src: "/PHOTO/799870537.jpg", w: "7vw", left: "27.6%", top: "37%", ar: "1500 / 1132", desktop: true },
+  { src: "/PHOTO/thumb/799870530.webp", w: "17.7vw", left: "19.9%", top: "42%", mw: "33.3vw", ml: "37%", mt: "50%", ar: "1500 / 1041" },
+  { src: "/PHOTO/thumb/799870537.webp", w: "7vw", left: "27.6%", top: "37%", ar: "1500 / 1132", desktop: true },
   { color: "green", w: "3.5vw", left: "44.2%", top: "40%", ar: "54 / 41", desktop: true },
   { color: "yellow", w: "1.8vw", left: "43.2%", top: "64%", mw: "3.3vw", ml: "78%", mt: "70%", ar: "28 / 21" },
-  { src: "/PHOTO/799870546.jpg", w: "6.9vw", left: "52%", top: "66%", mw: "6.6vw", ml: "80%", mt: "50%", ar: "1500 / 1122" },
-  { src: "/PHOTO/799870556.jpg", w: "11.5vw", left: "71.5%", top: "48%", ar: "1500 / 1200", desktop: true },
-  { src: "/PHOTO/799870558.jpg", w: "22.8vw", left: "69.5%", top: "60%", ar: "1500 / 1122", desktop: true },
+  { src: "/PHOTO/thumb/799870546.webp", w: "6.9vw", left: "52%", top: "66%", mw: "6.6vw", ml: "80%", mt: "50%", ar: "1500 / 1122" },
+  { src: "/PHOTO/thumb/799870556.webp", w: "11.5vw", left: "71.5%", top: "48%", ar: "1500 / 1200", desktop: true },
+  { src: "/PHOTO/thumb/799870558.webp", w: "22.8vw", left: "69.5%", top: "60%", ar: "1500 / 1122", desktop: true },
   { color: "brown", w: "1.8vw", left: "83.9%", top: "100%", ar: "28 / 21", desktop: true },
 ];
 
 const circleData = [
   { color: "yellow", w: 5, ar: "121 / 91" },
-  { src: "/PHOTO/799870559.jpg", w: 11, ar: "1500 / 1134" },
+  { src: "/PHOTO/thumb/799870559.webp", w: 11, ar: "1500 / 1134" },
   { color: "brown", w: 4, ar: "341 / 178" },
-  { src: "/PHOTO/799885023.jpg", w: 12, ar: "1500 / 1157" },
-  { src: "/PHOTO/799885039.jpg", w: 9, ar: "1500 / 1200" },
-  { src: "/PHOTO/799885076.jpg", w: 5, ar: "1500 / 1869" },
-  { src: "/PHOTO/799885095.jpg", w: 11, ar: "1500 / 1131" },
+  { src: "/PHOTO/thumb/799885023.webp", w: 12, ar: "1500 / 1157" },
+  { src: "/PHOTO/thumb/799885039.webp", w: 9, ar: "1500 / 1200" },
+  { src: "/PHOTO/thumb/799885076.webp", w: 5, ar: "1500 / 1869" },
+  { src: "/PHOTO/thumb/799885095.webp", w: 11, ar: "1500 / 1131" },
   { color: "green", w: 4, ar: "3000 / 2000" },
-  { src: "/PHOTO/799885114.jpg", w: 12, ar: "1500 / 1198" },
-  { src: "/PHOTO/799885118.jpg", w: 9, ar: "1500 / 1151" },
+  { src: "/PHOTO/thumb/799885114.webp", w: 12, ar: "1500 / 1198" },
+  { src: "/PHOTO/thumb/799885118.webp", w: 9, ar: "1500 / 1151" },
   { color: "blue", w: 3.5, ar: "1500 / 2000" },
-  { src: "/PHOTO/799886803.jpg", w: 8, ar: "1500 / 1869" },
-  { src: "/PHOTO/799886827.jpg", w: 8, ar: "1500 / 1131" },
-  { src: "/PHOTO/800154081.jpg", w: 12, ar: "1500 / 1157" },
-  { src: "/PHOTO/800162318.jpg", w: 9, ar: "1500 / 1200" },
+  { src: "/PHOTO/thumb/799886803.webp", w: 8, ar: "1500 / 1869" },
+  { src: "/PHOTO/thumb/799886827.webp", w: 8, ar: "1500 / 1131" },
+  { src: "/PHOTO/thumb/800154081.webp", w: 12, ar: "1500 / 1157" },
+  { src: "/PHOTO/thumb/800162318.webp", w: 9, ar: "1500 / 1200" },
 ];
 
 const scatterData = [
-  { src: "/PHOTO/800162319.jpg", w: "11.5vw", left: "99.5%", top: "-40%", ar: "1500 / 1209", desktop: true },
-  { src: "/PHOTO/797158485.jpg", w: "17.6vw", left: "91.5%", top: "-19%", mw: "21.2vw", ml: "97%", mt: "-42%", ar: "1500 / 1124" },
-  { src: "/PHOTO/799870323.jpg", w: "7vw", left: "93%", top: "34%", mw: "12.8vw", ml: "93%", mt: "60%", ar: "1500 / 1132" },
+  { src: "/PHOTO/thumb/800162319.webp", w: "11.5vw", left: "99.5%", top: "-40%", ar: "1500 / 1209", desktop: true },
+  { src: "/PHOTO/thumb/797158485.webp", w: "17.6vw", left: "91.5%", top: "-19%", mw: "21.2vw", ml: "97%", mt: "-42%", ar: "1500 / 1124" },
+  { src: "/PHOTO/thumb/799870323.webp", w: "7vw", left: "93%", top: "34%", mw: "12.8vw", ml: "93%", mt: "60%", ar: "1500 / 1132" },
   { color: "blue", w: "3.6vw", left: "79.8%", top: "22%", mw: "3.6vw", ml: "93%", mt: "42%", ar: "54 / 41" },
   { color: "green", w: "1.85vw", left: "78%", top: "52%", ar: "28 / 21", desktop: true },
-  { src: "/PHOTO/799870401.jpg", w: "7vw", left: "68%", top: "74%", mw: "21.5vw", ml: "32%", mt: "110%", ar: "1500 / 1132" },
+  { src: "/PHOTO/thumb/799870401.webp", w: "7vw", left: "68%", top: "74%", mw: "21.5vw", ml: "32%", mt: "110%", ar: "1500 / 1132" },
   { forest: true, w: "18.9vw", left: "52.25%", top: "40%", mw: "31.2vw", ml: "48%", mt: "34%", ar: "0.8218390804597702" },
   { color: "yellow", w: "1.85vw", left: "49%", top: "65%", mw: "6.4vw", ml: "16%", mt: "95%", ar: "28 / 21" },
-  { src: "/PHOTO/799870425.jpg", w: "6.9vw", left: "39%", top: "80%", ar: "1500 / 1157", desktop: true },
-  { src: "/PHOTO/799870451.jpg", w: "8.8vw", left: "16%", top: "62%", ar: "1500 / 1198", desktop: true },
-  { src: "/PHOTO/799870467.jpg", w: "22.8vw", left: "10%", top: "75%", ar: "1500 / 1122", desktop: true },
+  { src: "/PHOTO/thumb/799870425.webp", w: "6.9vw", left: "39%", top: "80%", ar: "1500 / 1157", desktop: true },
+  { src: "/PHOTO/thumb/799870451.webp", w: "8.8vw", left: "16%", top: "62%", ar: "1500 / 1198", desktop: true },
+  { src: "/PHOTO/thumb/799870467.webp", w: "22.8vw", left: "10%", top: "75%", ar: "1500 / 1122", desktop: true },
   { color: "brown", w: "1.85vw", left: "19%", top: "126%", mw: "3.5vw", ml: "11%", mt: "150%", ar: "28 / 21" },
 ];
 
@@ -317,11 +317,14 @@ function loadLottie(DotLottie, id, src) {
     player.addEventListener("loadError", () => resolve(api));
   });
 }
-const lottieReady = whenDotLottie().then((DotLottie) => Promise.all([
-  loadLottie(DotLottie, "lottie67", "assets/lottie/67percent.json"),
-  loadLottie(DotLottie, "lottieTwice", "assets/lottie/more-than-twice.json"),
-  loadLottie(DotLottie, "lottie710", "assets/lottie/7in10.json"),
-]));
+const lottieReady =
+  location.search.indexOf("embed=1") !== -1
+    ? Promise.resolve()
+    : whenDotLottie().then((DotLottie) => Promise.all([
+        loadLottie(DotLottie, "lottie67", "assets/lottie/67percent.json"),
+        loadLottie(DotLottie, "lottieTwice", "assets/lottie/more-than-twice.json"),
+        loadLottie(DotLottie, "lottie710", "assets/lottie/7in10.json"),
+      ]));
 
 function seeded(n) {
   const t = 10000 * Math.sin(n);
@@ -885,25 +888,29 @@ async function setup() {
   });
 
   const ids = ["lottie67", "lottieTwice", "lottie710"];
-  ids.forEach((id, i) => {
-    const startAt = innerHeight * (0.5 + 1.5 * i - 0.5);
-    const endAt = innerHeight * (0.5 + 1.5 * i + 1.5 - 1);
-    const play = () => {
-      const anim = lotties[id];
-      if (!anim || !anim.totalFrames) return;
-      ScrollTrigger.create({
-        trigger: cine,
-        start: () => `top+=${startAt} top`,
-        end: () => `top+=${endAt} top`,
-        scrub: true,
-        onUpdate(self) {
-          anim.goToAndStop(self.progress * (anim.totalFrames - 1), true);
-        },
-      });
-    };
-    if (lotties[id].totalFrames) play();
-    else lotties[id].addEventListener("DOMLoaded", play);
-  });
+  if (!isEmbed) {
+    ids.forEach((id, i) => {
+      const animObj = lotties[id];
+      if (!animObj) return;
+      const startAt = innerHeight * (0.5 + 1.5 * i - 0.5);
+      const endAt = innerHeight * (0.5 + 1.5 * i + 1.5 - 1);
+      const play = () => {
+        const anim = lotties[id];
+        if (!anim || !anim.totalFrames) return;
+        ScrollTrigger.create({
+          trigger: cine,
+          start: () => `top+=${startAt} top`,
+          end: () => `top+=${endAt} top`,
+          scrub: true,
+          onUpdate(self) {
+            anim.goToAndStop(self.progress * (anim.totalFrames - 1), true);
+          },
+        });
+      };
+      if (animObj.totalFrames) play();
+      else animObj.addEventListener && animObj.addEventListener("DOMLoaded", play);
+    });
+  }
 
   slides.forEach((slide, i) => {
     const copy = slide.querySelector(".slide-copy");
@@ -1002,12 +1009,15 @@ async function setup() {
   ScrollTrigger.refresh();
 }
 
-Promise.all([
-  document.fonts ? document.fonts.ready : Promise.resolve(),
-  ...[...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
-    img.addEventListener("load", resolve, { once: true });
-    img.addEventListener("error", resolve, { once: true });
-  })),
+Promise.race([
+  Promise.all([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    ...[...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    })),
+  ]),
+  new Promise((resolve) => setTimeout(resolve, 1500)),
 ]).then(() => {
   setup();
   requestAnimationFrame(() => ScrollTrigger.refresh());

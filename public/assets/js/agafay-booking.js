@@ -348,20 +348,35 @@
       });
     }
 
-    var fullNavLink = e.target.closest('a[href*="/galerie"], a[href*="/contact"], a[href*="/faq"], a[href*="/blog"], a[href*="/suivi"], a[href*="/admin"]');
-    if (fullNavLink && fullNavLink.target !== '_blank') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      window.location.assign(fullNavLink.href);
-      return;
-    }
-
     var trigger = e.target.closest('[data-agafay-booking], .booking .button.--submit, a[href="#reserver"]');
     if (trigger) {
       e.preventDefault();
       e.stopImmediatePropagation();
       var preset = trigger.getAttribute('data-agafay-booking') || '';
       window.openAgafayBooking(preset || undefined);
+      return;
+    }
+
+    var navLink = e.target.closest('a[href]');
+    if (navLink && navLink.target !== '_blank') {
+      var rawHref = navLink.getAttribute('href') || '';
+      if (
+        rawHref &&
+        rawHref.charAt(0) !== '#' &&
+        rawHref.indexOf('mailto:') !== 0 &&
+        rawHref.indexOf('tel:') !== 0 &&
+        rawHref.indexOf('javascript:') !== 0
+      ) {
+        try {
+          var targetUrl = new URL(navLink.href, window.location.origin);
+          if (targetUrl.origin === window.location.origin) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.location.assign(targetUrl.href);
+            return;
+          }
+        } catch (err) {}
+      }
     }
   }, true);
 })();

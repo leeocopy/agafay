@@ -34,7 +34,7 @@ const ARTICLES = [
     category: 'Destination',
     date: 'Décembre 2026',
     readTime: '4 min',
-    image: '/PHOTO/799870323.jpg',
+    image: '/PHOTO/799870323.webp',
     title: 'Désert d’Agafay : pourquoi cette oasis minérale à 30 minutes de Marrakech fascine les voyageurs',
     excerpt:
       'Contrairement aux dunes de sable du Sahara, le désert d’Agafay dévoile des reliefs rocailleux lunaires face aux sommets enneigés de l’Atlas. Voici tout ce qu’il faut savoir pour profiter pleinement de la lumière dorée, du silence et de notre oasis verdoyante.',
@@ -46,7 +46,7 @@ const ARTICLES = [
     category: 'Gastronomie',
     date: 'Novembre 2026',
     readTime: '3 min',
-    image: '/PHOTO/799870495.jpg',
+    image: '/PHOTO/799870495.webp',
     title: 'Culinarium : trois rendez-vous gourmands du petit-déjeuner au dîner sous les étoiles',
     excerpt:
       'Au restaurant Culinarium, chaque moment de la journée a son rythme : petit-déjeuner de 7h30 à 11h00 face au désert, déjeuner frais de 12h00 à 15h30 au bord de la piscine, et dîner aux chandelles de 19h00 à 22h30 autour de produits locaux de saison.',
@@ -58,7 +58,7 @@ const ARTICLES = [
     category: 'Expériences',
     date: 'Octobre 2026',
     readTime: '3 min',
-    image: '/PHOTO/799870468.jpg',
+    image: '/PHOTO/799870468.webp',
     title: 'Pass Journée (400 MAD) ou Pass Soirée (550 MAD) : quelle formule choisir ?',
     excerpt:
       'Que vous souhaitiez passer une journée détente au bord de notre piscine panoramique avec déjeuner, ou vivre la magie du coucher du soleil suivi d’un dîner traditionnel dès 19h, nos formules à la journée s’adaptent à votre programme à Marrakech.',
@@ -70,7 +70,7 @@ const ARTICLES = [
     category: 'Aventure & Bien-être',
     date: 'Octobre 2026',
     readTime: '5 min',
-    image: '/PHOTO/799870451.jpg',
+    image: '/PHOTO/799870451.webp',
     title: '10 expériences authentiques à vivre à Agafay Ecolodge',
     excerpt:
       'Vol en montgolfière au lever du jour, balade à dos de chameau ou d’âne, randonnée VTT, quad et buggy sur les pistes minérales, ou encore yoga, Pilates et cours de cuisine marocaine : composez un séjour sur mesure entre adrénaline et sérénité.',

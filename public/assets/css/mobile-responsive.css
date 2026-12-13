@@ -5,11 +5,53 @@
 
 /* Align desktop navbar language selector (FR ▾) cleanly with navbar links */
 #header .header__lang.agf-lang-dd {
-  top: 4.28vw !important;
+  top: 4.05vw !important;
   font-size: 0.8vw !important;
   line-height: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
+}
+
+.agf-lang-btn {
+  min-width: 32px !important;
+  min-height: 28px !important;
+  justify-content: center !important;
+  padding: 4px 6px !important;
+}
+
+/* Do not block initial FCP/LCP/Speed Index with full-screen preloader curtain */
+#loader {
+  display: none !important;
+}
+
+/* Zero-CLS overlay host for WebGL2 InkHeadline */
+.ink-portal-host {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Footer accessibility: >= 24px touch targets & spacing + >= 4.5:1 label contrast */
+#footer .columns__item .label {
+  color: #454c3d !important;
+}
+
+#footer .columns__item ul li {
+  margin-bottom: 4px !important;
+}
+
+#footer .columns__item ul li a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 26px !important;
+  padding: 4px 0 !important;
+}
+
+/* Generous bottom breathing room for Testimonials section before Footer */
+#testimonials-shortscut.testimonials_home_wrap {
+  padding-bottom: clamp(4.5rem, 7.5vw, 7.5rem) !important;
 }
 
 /* React Bits ScrollReveal word pieces */

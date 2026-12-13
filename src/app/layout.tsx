@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import DeferredFonts from '@/components/DeferredFonts';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com';
 
@@ -32,16 +33,32 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Oranienbaum&display=swap"
+          rel="preload"
+          href="/assets/fonts/PPFragment-SerifLight.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/assets/fonts/PPFragment-SerifLightItalic.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/assets/fonts/PPFragment-SansLight.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
         <link rel="stylesheet" href="/assets/css/theme.css" />
         <link rel="stylesheet" href="/assets/css/mobile-responsive.css" />
       </head>
       <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
+        <DeferredFonts />
         {children}
       </body>
     </html>
