@@ -95,17 +95,53 @@
     }
   };
 
-  var OPTIONS = [
-    { value: 'tente-vue-piscine', label: 'Tente vue piscine · 200 € / nuit' },
-    { value: 'tente-vue-jardin', label: 'Tente vue jardin · 220 € / nuit' },
-    { value: 'tente-triple-vue-jardin', label: 'Tente triple vue jardin · 220 € / nuit' },
-    { value: 'suite-deluxe-baignoire', label: 'Suite Deluxe avec baignoire · 300 € / nuit' },
-    { value: 'chambre-royale-familiale', label: 'Chambre Royale Familiale (Piscine privée) · 420 € / nuit' },
-    { value: 'pass-journee', label: 'Pass Journée · 400 MAD' },
-    { value: 'pass-soiree', label: 'Pass Soirée (à partir de 19h) · 550 MAD' },
-    { value: 'restaurant', label: 'Table au Restaurant Culinarium' },
-    { value: 'experience', label: 'Activité / Expérience dans le désert d’Agafay' }
-  ];
+  var OPTIONS_BY_LANG = {
+    fr: [
+      { value: 'tente-vue-piscine', label: 'Tente vue piscine · 200 € / nuit' },
+      { value: 'tente-vue-jardin', label: 'Tente vue jardin · 220 € / nuit' },
+      { value: 'tente-triple-vue-jardin', label: 'Tente triple vue jardin · 220 € / nuit' },
+      { value: 'suite-deluxe-baignoire', label: 'Suite Deluxe avec baignoire · 300 € / nuit' },
+      { value: 'chambre-royale-familiale', label: 'Chambre Royale Familiale (Piscine privée) · 420 € / nuit' },
+      { value: 'pass-journee', label: 'Pass Journée · 400 MAD' },
+      { value: 'pass-soiree', label: 'Pass Soirée (à partir de 19h) · 550 MAD' },
+      { value: 'restaurant', label: 'Table au Restaurant Culinarium' },
+      { value: 'experience', label: 'Activité / Expérience dans le désert d’Agafay' }
+    ],
+    en: [
+      { value: 'tente-vue-piscine', label: 'Pool View Tent · €200 / night' },
+      { value: 'tente-vue-jardin', label: 'Garden View Tent · €220 / night' },
+      { value: 'tente-triple-vue-jardin', label: 'Triple Tent – Garden View · €220 / night' },
+      { value: 'suite-deluxe-baignoire', label: 'Deluxe Suite with Bathtub · €300 / night' },
+      { value: 'chambre-royale-familiale', label: 'Royal Family Suite (Private Pool) · €420 / night' },
+      { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
+      { value: 'pass-soiree', label: 'Evening Pass (from 7:00 PM) · 550 MAD' },
+      { value: 'restaurant', label: 'Table at Culinarium Restaurant' },
+      { value: 'experience', label: 'Desert Activity / Experience in Agafay' }
+    ],
+    es: [
+      { value: 'tente-vue-piscine', label: 'Tienda Vista Piscina · 200 € / noche' },
+      { value: 'tente-vue-jardin', label: 'Tienda Vista Jardín · 220 € / noche' },
+      { value: 'tente-triple-vue-jardin', label: 'Tienda Triple Vista Jardín · 220 € / noche' },
+      { value: 'suite-deluxe-baignoire', label: 'Suite Deluxe con Bañera · 300 € / noche' },
+      { value: 'chambre-royale-familiale', label: 'Habitación Real Familiar (Piscina Privada) · 420 € / noche' },
+      { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
+      { value: 'pass-soiree', label: 'Pase de Noche (desde las 19:00) · 550 MAD' },
+      { value: 'restaurant', label: 'Mesa en el Restaurante Culinarium' },
+      { value: 'experience', label: 'Actividad / Experiencia en el desierto de Agafay' }
+    ],
+    de: [
+      { value: 'tente-vue-piscine', label: 'Zelt mit Poolblick · 200 € / Nacht' },
+      { value: 'tente-vue-jardin', label: 'Zelt mit Gartenblick · 220 € / Nacht' },
+      { value: 'tente-triple-vue-jardin', label: 'Dreibett-Zelt mit Gartenblick · 220 € / Nacht' },
+      { value: 'suite-deluxe-baignoire', label: 'Deluxe-Suite mit Badewanne · 300 € / Nacht' },
+      { value: 'chambre-royale-familiale', label: 'Königliches Familienzimmer (Privatpool) · 420 € / Nacht' },
+      { value: 'pass-journee', label: 'Tagespass (Day Pass) · 400 MAD' },
+      { value: 'pass-soiree', label: 'Abendpass (ab 19:00 Uhr) · 550 MAD' },
+      { value: 'restaurant', label: 'Tisch im Restaurant Culinarium' },
+      { value: 'experience', label: 'Aktivität / Erlebnis in der Agafay-Wüste' }
+    ]
+  };
+  var OPTIONS = OPTIONS_BY_LANG[LANG] || OPTIONS_BY_LANG.fr;
 
   var t = I18N[LANG];
 
@@ -269,7 +305,7 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.data && res.data.error || 'Erreur');
         var realRef = res.data.reference || ref;
-        var trackingUrl = res.data.trackingUrl || ('/suivi/?ref=' + encodeURIComponent(realRef) + '&token=' + encodeURIComponent(res.data.trackingToken || ''));
+        var trackingUrl = res.data.trackingUrl || ('/suivi/?ref=' + encodeURIComponent(realRef) + '&token=' + encodeURIComponent(res.data.trackingToken || '') + '&lang=' + LANG);
         var summary =
           'Demande de réservation Agafay Ecolodge\n' +
           'Référence : ' + realRef + '\n' +

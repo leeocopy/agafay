@@ -23,9 +23,37 @@ export interface SmoothScrollHeroProps {
   centerImage?: string;
   photos?: ParallaxPhotoItem[];
   backgroundColor?: string;
+  lang?: 'fr' | 'en' | 'es' | 'de';
 }
 
 const DEFAULT_CENTER_IMAGE = '/PHOTO/799870323.webp';
+
+const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de', string[]> = {
+  fr: [
+    'Piscine panoramique et oasis d’Agafay Ecolodge',
+    'Vue panoramique sur le désert d’Agafay et les tentes',
+    'Chambre Royale et art de vivre marocain',
+    'Détente et luxe discret au cœur du désert',
+  ],
+  en: [
+    'Panoramic swimming pool and Agafay Ecolodge oasis',
+    'Panoramic view over the Agafay Desert and lodges',
+    'Royal Suite and authentic Moroccan hospitality',
+    'Relaxation and understated luxury in the heart of the desert',
+  ],
+  es: [
+    'Piscina panorámica y oasis de Agafay Ecolodge',
+    'Vista panorámica del desierto de Agafay y las tiendas',
+    'Habitación Real y arte de vivir marroquí',
+    'Descanso y lujo discreto en el corazón del desierto',
+  ],
+  de: [
+    'Panoramapool und Oase der Agafay Ecolodge',
+    'Panoramablick auf die Agafay-Wüste und die Zelte',
+    'Königliche Suite und marokkanische Lebenskunst',
+    'Entspannung und dezenter Luxus im Herzen der Wüste',
+  ],
+};
 
 const DEFAULT_PHOTOS: ParallaxPhotoItem[] = [
   {
@@ -60,9 +88,17 @@ const DEFAULT_PHOTOS: ParallaxPhotoItem[] = [
 
 export const SmoothScrollHero = ({
   centerImage = DEFAULT_CENTER_IMAGE,
-  photos = DEFAULT_PHOTOS,
+  photos,
   backgroundColor = 'var(--hotels, #5f6754)',
+  lang = 'fr',
 }: SmoothScrollHeroProps) => {
+  const alts = LOCALIZED_ALTS[lang] || LOCALIZED_ALTS.fr;
+  const resolvedPhotos =
+    photos ||
+    DEFAULT_PHOTOS.map((item, idx) => ({
+      ...item,
+      alt: alts[idx] || item.alt,
+    }));
   return (
     <div
       id="agafay-modern-hero"
@@ -150,7 +186,7 @@ export const SmoothScrollHero = ({
       `}</style>
       <Hero
         centerImage={centerImage}
-        photos={photos}
+        photos={resolvedPhotos}
         backgroundColor={backgroundColor}
       />
     </div>

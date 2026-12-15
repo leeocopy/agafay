@@ -1,116 +1,529 @@
 (function () {
   'use strict';
 
-  const rooms = [
-    {
-      id: "tente-vue-piscine",
-      title: "Tente vue piscine – Salle de bain privée",
-      occ: "2 personnes",
-      min: 1,
-      max: 2,
-      priceLabel: "200 € / nuit",
-      price: 200,
-      currency: "€",
-      perNight: true,
-      extra: 3,
-      text: "Évadez-vous dans notre Tente vue piscine alliant authenticité nomade et confort raffiné : salle de bain privée, terrasse aménagée et vue directe sur la piscine face au désert d’Agafay.",
-      features: ["Salle de bain privée", "Terrasse vue piscine", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale", "Blanchisserie", "Site sécurisé"],
-      photos: ["/PHOTO/799870323.jpg", "/PHOTO/799870468.jpg", "/PHOTO/799870476.jpg"],
+  function detectLang() {
+    const p = window.location.pathname.toLowerCase();
+    if (p.startsWith('/en/') || p === '/en') return 'en';
+    if (p.startsWith('/es/') || p === '/es') return 'es';
+    if (p.startsWith('/de/') || p === '/de') return 'de';
+    const htmlLang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+    return ['fr', 'en', 'es', 'de'].includes(htmlLang) ? htmlLang : 'fr';
+  }
+
+  const LANG = detectLang();
+  const PREFIX = LANG === 'fr' ? '' : `/${LANG}`;
+
+  const LOCALE = {
+    fr: {
+      months: ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
+      weekdays: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"],
+      adultOne: "adulte",
+      adultMany: "adultes",
+      nightOne: "nuit",
+      nightMany: "nuits",
+      monthSelectAria: "Mois et année",
+      prevMonth: "Mois précédent",
+      nextMonth: "Mois suivant",
+      statusRange: (a, b, n, u) => `Du ${a} au ${b} · ${n} ${u}`,
+      statusPickDep: "Sélectionnez votre date de départ",
+      statusPickArr: "Sélectionnez votre date d’arrivée",
+      step1Title: "1. Dates &amp; Voyageurs",
+      roomLabel: (i) => `Chambre ${i + 1}`,
+      guestsLabelShort: "Voyageurs",
+      familyNote: "Les familles et enfants sont les bienvenus à l’Agafay Ecolodge.",
+      addRoom: "+ Ajouter un hébergement",
+      removeRoom: "Retirer",
+      available: "Disponible",
+      yourSelection: "Votre sélection",
+      chooseAccommodation: "Choisir l’hébergement",
+      step2Title: "2. Hébergements &amp; Pass Agafay",
+      offersCount: "5 lodges &amp; 2 Pass",
+      capacity: "Capacité",
+      rate: "Tarif",
+      featuresBtn: "Équipements &amp; détails",
+      totalWord: "Total",
+      pickSelect: "Sélectionner",
+      pickVerify: "Vérifier / Choisir",
+      step3Title: "3. Vos coordonnées",
+      civility: "Civilité",
+      civilityOptions: ["–", "M.", "Mme", "Famille"],
+      firstName: "Prénom *",
+      lastName: "Nom *",
+      email: "E-mail *",
+      phone: "Téléphone / WhatsApp *",
+      country: "Pays",
+      countryOptions: ["Maroc", "France", "Espagne", "Allemagne", "Royaume-Uni", "Autre"],
+      noteLabel: "Message ou demandes particulières (transfert Marrakech, activités, allergies...)",
+      acceptPrefix: "J’accepte la",
+      privacyText: "politique de confidentialité",
+      formError: "Veuillez remplir tous les champs obligatoires.",
+      seeSummary: "Voir le récapitulatif",
+      step4Title: "4. Récapitulatif &amp; Confirmation",
+      arrival: "Arrivée",
+      departure: "Départ",
+      guests: "Voyageurs",
+      service: "Prestation",
+      estimate: "Estimation",
+      confirmBtn: "Confirmer ma demande",
+      savingBtn: "Enregistrement en cours...",
+      serverError: "Erreur serveur",
+      submitError: "Erreur lors de l’envoi de votre demande.",
+      retryBtn: "Confirmer la demande",
+      trackBtn: (ref) => `Suivre ma demande en ligne (${ref}) →`,
+      doneTitle: (ref) => `Demande enregistrée · Réf. ${ref}`,
+      doneBody: (first) => `Merci ${first} ! Notre équipe d’Agafay Ecolodge vous répondra sous 24h pour confirmer votre disponibilité. Vous pouvez envoyer directement votre récapitulatif :`,
+      waConfirm: "Confirmer sur WhatsApp",
+      mailSend: "Envoyer par e-mail",
+      waSummaryHead: "Demande de réservation Agafay Ecolodge",
+      waRef: "Référence",
+      waService: "Prestation",
+      waDates: "Dates",
+      waGuests: "Voyageurs",
+      waEstimate: "Total estimé",
+      waClient: "Client",
+      waEmail: "E-mail",
+      waPhone: "Téléphone",
+      waMsg: "Message",
+      defaultService: "Séjour Agafay Ecolodge",
+      rooms: {
+        "tente-vue-piscine": {
+          title: "Tente vue piscine – Salle de bain privée",
+          occ: "2 personnes",
+          priceLabel: "200 € / nuit",
+          text: "Évadez-vous dans notre Tente vue piscine alliant authenticité nomade et confort raffiné : salle de bain privée, terrasse aménagée et vue directe sur la piscine face au désert d’Agafay.",
+          features: ["Salle de bain privée", "Terrasse vue piscine", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale", "Blanchisserie", "Site sécurisé"],
+        },
+        "tente-vue-jardin": {
+          title: "Tente vue jardin – Salle de bain privée",
+          occ: "2 personnes",
+          priceLabel: "220 € / nuit",
+          text: "Niché dans un écrin de verdure au calme absolu, ce lodge-tente offre une terrasse ombragée vue jardin, une salle de bain privée et tout le confort éco-luxe de l’oasis.",
+          features: ["Salle de bain privée", "Terrasse ombragée vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale", "Blanchisserie"],
+        },
+        "tente-triple-vue-jardin": {
+          title: "Tente triple – Vue jardin & salle de bain privée",
+          occ: "2 à 3 personnes",
+          priceLabel: "220 € / nuit",
+          text: "Spacieuse tente triple idéale entre amis ou en petite famille, avec vue apaisante sur nos jardins écologiques, salle de bain privée et accès complet à la piscine.",
+          features: ["Capacité 3 personnes", "Salle de bain privée", "Terrasse vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale"],
+        },
+        "suite-deluxe-baignoire": {
+          title: "Suite Deluxe avec baignoire (option communicante)",
+          occ: "2 à 4 personnes",
+          priceLabel: "300 € / nuit",
+          text: "Suite élégante avec baignoire privative, option chambres communicantes et vue panoramique sur les dunes rocailleuses du désert d’Agafay.",
+          features: ["Baignoire privative", "Option communicante", "Vue panoramique désert", "Climatisation", "Smart TV", "Wi-Fi gratuit", "Accès piscine principale"],
+        },
+        "chambre-royale-familiale": {
+          title: "Chambre Royale Familiale – Piscine privée",
+          occ: "2 à 4 personnes",
+          priceLabel: "420 € / nuit",
+          text: "Notre hébergement signature : suite familiale spacieuse dotée de sa propre piscine privée, terrasse intime face aux sommets de l’Atlas et service attentionné.",
+          features: ["Piscine privée", "Suite familiale spacieuse", "Terrasse face à l’Atlas", "Salle de bain privée", "Climatisation", "Smart TV", "Wi-Fi gratuit"],
+        },
+        "pass-journee": {
+          title: "Pass Journée – Piscine & Déjeuner au Culinarium",
+          occ: "1 à 4 personnes",
+          priceLabel: "400 MAD / pers.",
+          text: "Profitez d’une journée d’évasion à 20 minutes de Marrakech : accès piscine avec transat, serviette et déjeuner au restaurant Culinarium (12h00–15h30).",
+          features: ["Accès piscine", "Transat & serviette", "Déjeuner au Culinarium (12h–15h30)", "Wi-Fi gratuit"],
+        },
+        "pass-soiree": {
+          title: "Pass Soirée – Dîner sous les étoiles (à partir de 19h)",
+          occ: "1 à 4 personnes",
+          priceLabel: "550 MAD / pers.",
+          text: "Vivez la magie du désert d’Agafay dès 19h00 : ambiance féerique aux bougies, feu de camp et dîner gastronomique au Culinarium (19h00–22h30).",
+          features: ["À partir de 19h00", "Dîner sous les étoiles (19h–22h30)", "Feu de camp & ambiance musicale", "Vue désert nocturne"],
+        },
+      },
     },
-    {
-      id: "tente-vue-jardin",
-      title: "Tente vue jardin – Salle de bain privée",
-      occ: "2 personnes",
-      min: 1,
-      max: 2,
-      priceLabel: "220 € / nuit",
-      price: 220,
-      currency: "€",
-      perNight: true,
-      extra: 3,
-      text: "Niché dans un écrin de verdure au calme absolu, ce lodge-tente offre une terrasse ombragée vue jardin, une salle de bain privée et tout le confort éco-luxe de l’oasis.",
-      features: ["Salle de bain privée", "Terrasse ombragée vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale", "Blanchisserie"],
-      photos: ["/PHOTO/799870401.jpg", "/PHOTO/799870425.jpg", "/PHOTO/799870479.jpg"],
+    en: {
+      months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+      adultOne: "adult",
+      adultMany: "adults",
+      nightOne: "night",
+      nightMany: "nights",
+      monthSelectAria: "Month and year",
+      prevMonth: "Previous month",
+      nextMonth: "Next month",
+      statusRange: (a, b, n, u) => `From ${a} to ${b} · ${n} ${u}`,
+      statusPickDep: "Select your departure date",
+      statusPickArr: "Select your arrival date",
+      step1Title: "1. Dates &amp; Guests",
+      roomLabel: (i) => `Room ${i + 1}`,
+      guestsLabelShort: "Guests",
+      familyNote: "Families and children are warmly welcome at Agafay Ecolodge.",
+      addRoom: "+ Add an accommodation",
+      removeRoom: "Remove",
+      available: "Available",
+      yourSelection: "Your selection",
+      chooseAccommodation: "Choose accommodation",
+      step2Title: "2. Accommodations &amp; Agafay Passes",
+      offersCount: "5 lodges &amp; 2 Passes",
+      capacity: "Capacity",
+      rate: "Rate",
+      featuresBtn: "Amenities &amp; details",
+      totalWord: "Total",
+      pickSelect: "Select",
+      pickVerify: "Check / Choose",
+      step3Title: "3. Your details",
+      civility: "Title",
+      civilityOptions: ["–", "Mr.", "Ms.", "Family"],
+      firstName: "First name *",
+      lastName: "Last name *",
+      email: "Email *",
+      phone: "Phone / WhatsApp *",
+      country: "Country",
+      countryOptions: ["Morocco", "France", "Spain", "Germany", "United Kingdom", "Other"],
+      noteLabel: "Message or special requests (Marrakech transfer, activities, allergies...)",
+      acceptPrefix: "I accept the",
+      privacyText: "privacy policy",
+      formError: "Please fill in all required fields.",
+      seeSummary: "View summary",
+      step4Title: "4. Summary &amp; Confirmation",
+      arrival: "Check-in",
+      departure: "Check-out",
+      guests: "Guests",
+      service: "Selection",
+      estimate: "Estimate",
+      confirmBtn: "Confirm my request",
+      savingBtn: "Submitting request...",
+      serverError: "Server error",
+      submitError: "Error submitting your request.",
+      retryBtn: "Confirm request",
+      trackBtn: (ref) => `Track my request online (${ref}) →`,
+      doneTitle: (ref) => `Request registered · Ref. ${ref}`,
+      doneBody: (first) => `Thank you ${first}! Our Agafay Ecolodge team will reply within 24 hours to confirm availability. You can also send your summary directly:`,
+      waConfirm: "Confirm on WhatsApp",
+      mailSend: "Send by email",
+      waSummaryHead: "Booking Request Agafay Ecolodge",
+      waRef: "Reference",
+      waService: "Selection",
+      waDates: "Dates",
+      waGuests: "Guests",
+      waEstimate: "Estimated total",
+      waClient: "Guest",
+      waEmail: "Email",
+      waPhone: "Phone",
+      waMsg: "Message",
+      defaultService: "Agafay Ecolodge Stay",
+      rooms: {
+        "tente-vue-piscine": {
+          title: "Pool View Tent – Private Bathroom",
+          occ: "2 guests",
+          priceLabel: "€200 / night",
+          text: "Escape to our Pool View Tent blending nomadic authenticity with refined comfort: private bathroom, furnished terrace, and direct pool view facing the Agafay Desert.",
+          features: ["Private bathroom", "Pool-view terrace", "Air conditioning", "Free Wi-Fi", "Main pool access", "Laundry service", "24/7 secured site"],
+        },
+        "tente-vue-jardin": {
+          title: "Garden View Tent – Private Bathroom",
+          occ: "2 guests",
+          priceLabel: "€220 / night",
+          text: "Nestled in a peaceful green oasis, this lodge tent offers a shaded garden-view terrace, private bathroom, and understated eco-luxury comfort.",
+          features: ["Private bathroom", "Shaded garden terrace", "Air conditioning", "Free Wi-Fi", "Main pool access", "Laundry service"],
+        },
+        "tente-triple-vue-jardin": {
+          title: "Triple Tent – Garden View & Private Bathroom",
+          occ: "2 to 3 guests",
+          priceLabel: "€220 / night",
+          text: "Spacious triple tent ideal for friends or small families, overlooking our organic gardens with a private bathroom and full pool access.",
+          features: ["Sleeps up to 3", "Private bathroom", "Garden-view terrace", "Air conditioning", "Free Wi-Fi", "Main pool access"],
+        },
+        "suite-deluxe-baignoire": {
+          title: "Deluxe Suite with Bathtub (Interconnecting Option)",
+          occ: "2 to 4 guests",
+          priceLabel: "€300 / night",
+          text: "Elegant suite featuring a private bathtub, optional interconnecting rooms, and sweeping panoramic views of the rocky Agafay dunes.",
+          features: ["Private bathtub", "Interconnecting option", "Panoramic desert view", "Air conditioning", "Smart TV", "Free Wi-Fi", "Main pool access"],
+        },
+        "chambre-royale-familiale": {
+          title: "Royal Family Suite – Private Pool",
+          occ: "2 to 4 guests",
+          priceLabel: "€420 / night",
+          text: "Our signature accommodation: spacious family suite with its own private swimming pool, intimate terrace facing the Atlas peaks, and dedicated service.",
+          features: ["Private pool", "Spacious family suite", "Atlas mountain terrace", "Private bathroom", "Air conditioning", "Smart TV", "Free Wi-Fi"],
+        },
+        "pass-journee": {
+          title: "Day Pass – Pool Access & Lunch at Culinarium",
+          occ: "1 to 4 guests",
+          priceLabel: "400 MAD / guest",
+          text: "Enjoy a relaxing desert escape just 20 minutes from Marrakech: panoramic pool access with sunbed, towel, and lunch at Culinarium restaurant (12:00 PM – 3:30 PM).",
+          features: ["Swimming pool access", "Sunbed & towel", "Lunch at Culinarium (12:00–3:30 PM)", "Free Wi-Fi"],
+        },
+        "pass-soiree": {
+          title: "Evening Pass – Dinner Under the Stars (from 7:00 PM)",
+          occ: "1 to 4 guests",
+          priceLabel: "550 MAD / guest",
+          text: "Experience the magic of the Agafay Desert from 7:00 PM: candlelit oasis atmosphere, campfire, and gourmet dinner at Culinarium (7:00 PM – 10:30 PM).",
+          features: ["From 7:00 PM", "Dinner under the stars (7:00–10:30 PM)", "Campfire & live ambiance", "Night desert views"],
+        },
+      },
     },
-    {
-      id: "tente-triple-vue-jardin",
-      title: "Tente triple – Vue jardin & salle de bain privée",
-      occ: "2 à 3 personnes",
-      min: 1,
-      max: 3,
-      priceLabel: "220 € / nuit",
-      price: 220,
-      currency: "€",
-      perNight: true,
-      extra: 3,
-      text: "Spacieuse tente triple idéale entre amis ou en petite famille, avec vue apaisante sur nos jardins écologiques, salle de bain privée et accès complet à la piscine.",
-      features: ["Capacité 3 personnes", "Salle de bain privée", "Terrasse vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale"],
-      photos: ["/PHOTO/799870451.jpg", "/PHOTO/799870467.jpg", "/PHOTO/799870488.jpg"],
+    es: {
+      months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      weekdays: ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"],
+      adultOne: "adulto",
+      adultMany: "adultos",
+      nightOne: "noche",
+      nightMany: "noches",
+      monthSelectAria: "Mes y año",
+      prevMonth: "Mes anterior",
+      nextMonth: "Mes siguiente",
+      statusRange: (a, b, n, u) => `Del ${a} al ${b} · ${n} ${u}`,
+      statusPickDep: "Seleccione su fecha de salida",
+      statusPickArr: "Seleccione su fecha de llegada",
+      step1Title: "1. Fechas &amp; Huéspedes",
+      roomLabel: (i) => `Habitación ${i + 1}`,
+      guestsLabelShort: "Huéspedes",
+      familyNote: "Las familias y los niños son bienvenidos en Agafay Ecolodge.",
+      addRoom: "+ Añadir un alojamiento",
+      removeRoom: "Eliminar",
+      available: "Disponible",
+      yourSelection: "Su selección",
+      chooseAccommodation: "Elegir alojamiento",
+      step2Title: "2. Alojamientos &amp; Pases Agafay",
+      offersCount: "5 lodges &amp; 2 Pases",
+      capacity: "Capacidad",
+      rate: "Tarifa",
+      featuresBtn: "Servicios &amp; detalles",
+      totalWord: "Total",
+      pickSelect: "Seleccionar",
+      pickVerify: "Verificar / Elegir",
+      step3Title: "3. Sus datos",
+      civility: "Tratamiento",
+      civilityOptions: ["–", "Sr.", "Sra.", "Familia"],
+      firstName: "Nombre *",
+      lastName: "Apellidos *",
+      email: "Correo electrónico *",
+      phone: "Teléfono / WhatsApp *",
+      country: "País",
+      countryOptions: ["Marruecos", "Francia", "España", "Alemania", "Reino Unido", "Otro"],
+      noteLabel: "Mensaje o peticiones especiales (traslado desde Marrakech, actividades, alergias...)",
+      acceptPrefix: "Acepto la",
+      privacyText: "política de privacidad",
+      formError: "Por favor complete todos los campos obligatorios.",
+      seeSummary: "Ver resumen",
+      step4Title: "4. Resumen &amp; Confirmación",
+      arrival: "Llegada",
+      departure: "Salida",
+      guests: "Huéspedes",
+      service: "Servicio",
+      estimate: "Estimación",
+      confirmBtn: "Confirmar mi solicitud",
+      savingBtn: "Registrando solicitud...",
+      serverError: "Error del servidor",
+      submitError: "Error al enviar su solicitud.",
+      retryBtn: "Confirmar solicitud",
+      trackBtn: (ref) => `Seguir mi solicitud en línea (${ref}) →`,
+      doneTitle: (ref) => `Solicitud registrada · Ref. ${ref}`,
+      doneBody: (first) => `¡Gracias ${first}! Nuestro equipo de Agafay Ecolodge le responderá en menos de 24h para confirmar disponibilidad. También puede enviar su resumen directamente:`,
+      waConfirm: "Confirmar por WhatsApp",
+      mailSend: "Enviar por correo",
+      waSummaryHead: "Solicitud de reserva Agafay Ecolodge",
+      waRef: "Referencia",
+      waService: "Servicio",
+      waDates: "Fechas",
+      waGuests: "Huéspedes",
+      waEstimate: "Total estimado",
+      waClient: "Cliente",
+      waEmail: "Correo",
+      waPhone: "Teléfono",
+      waMsg: "Mensaje",
+      defaultService: "Estancia Agafay Ecolodge",
+      rooms: {
+        "tente-vue-piscine": {
+          title: "Tienda Vista Piscina – Baño privado",
+          occ: "2 personas",
+          priceLabel: "200 € / noche",
+          text: "Escápese a nuestra Tienda Vista Piscina combinando autenticidad nómada y confort refinado: baño privado, terraza equipada y vista directa a la piscina frente al desierto de Agafay.",
+          features: ["Baño privado", "Terraza vista piscina", "Aire acondicionado", "Wi-Fi gratuito", "Acceso piscina principal", "Lavandería", "Recinto seguro"],
+        },
+        "tente-vue-jardin": {
+          title: "Tienda Vista Jardín – Baño privado",
+          occ: "2 personas",
+          priceLabel: "220 € / noche",
+          text: "Rodeada de calma en nuestro oasis verde, esta tienda lodge ofrece terraza sombreada al jardín, baño privado y todo el confort eco-lujo.",
+          features: ["Baño privado", "Terraza sombreada al jardín", "Aire acondicionado", "Wi-Fi gratuito", "Acceso piscina principal", "Lavandería"],
+        },
+        "tente-triple-vue-jardin": {
+          title: "Tienda Triple – Vista jardín y baño privado",
+          occ: "2 a 3 personas",
+          priceLabel: "220 € / noche",
+          text: "Amplia tienda triple ideal para amigos o familias pequeñas, con vistas serenas a nuestros jardines ecológicos, baño privado y acceso completo a la piscina.",
+          features: ["Capacidad 3 personas", "Baño privado", "Terraza vista jardín", "Aire acondicionado", "Wi-Fi gratuito", "Acceso piscina principal"],
+        },
+        "suite-deluxe-baignoire": {
+          title: "Suite Deluxe con bañera (opción comunicada)",
+          occ: "2 a 4 personas",
+          priceLabel: "300 € / noche",
+          text: "Elegante suite con bañera privada, opción de habitaciones comunicadas y vistas panorámicas a las dunas minerales del desierto de Agafay.",
+          features: ["Bañera privada", "Opción comunicada", "Vista panorámica desierto", "Aire acondicionado", "Smart TV", "Wi-Fi gratuito", "Acceso piscina principal"],
+        },
+        "chambre-royale-familiale": {
+          title: "Habitación Real Familiar – Piscina privada",
+          occ: "2 a 4 personas",
+          priceLabel: "420 € / noche",
+          text: "Nuestro alojamiento insignia: amplia suite familiar con piscina privada propia, terraza íntima frente a las cumbres del Atlas y servicio atento.",
+          features: ["Piscina privada", "Suite familiar espaciosa", "Terraza frente al Atlas", "Baño privado", "Aire acondicionado", "Smart TV", "Wi-Fi gratuito"],
+        },
+        "pass-journee": {
+          title: "Day Pass – Piscina & Almuerzo en Culinarium",
+          occ: "1 a 4 personas",
+          priceLabel: "400 MAD / pers.",
+          text: "Disfrute de un día de evasión a 20 minutos de Marrakech: acceso a la piscina con tumbona, toalla y almuerzo en el restaurante Culinarium (12:00–15:30).",
+          features: ["Acceso a piscina", "Tumbona y toalla", "Almuerzo en Culinarium (12h–15h30)", "Wi-Fi gratuito"],
+        },
+        "pass-soiree": {
+          title: "Pase de Noche – Cena bajo las estrellas (desde las 19h)",
+          occ: "1 a 4 personas",
+          priceLabel: "550 MAD / pers.",
+          text: "Viva la magia del desierto de Agafay desde las 19:00: ambiente mágico con velas, hoguera y cena gastronómica en Culinarium (19:00–22:30).",
+          features: ["Desde las 19:00", "Cena bajo las estrellas (19h–22h30)", "Hoguera y ambiente musical", "Vistas nocturnas del desierto"],
+        },
+      },
     },
-    {
-      id: "suite-deluxe-baignoire",
-      title: "Suite Deluxe avec baignoire (option communicante)",
-      occ: "2 à 4 personnes",
-      min: 1,
-      max: 4,
-      priceLabel: "300 € / nuit",
-      price: 300,
-      currency: "€",
-      perNight: true,
-      extra: 3,
-      text: "Suite élégante avec baignoire privative, option chambres communicantes et vue panoramique sur les dunes rocailleuses du désert d’Agafay.",
-      features: ["Baignoire privative", "Option communicante", "Vue panoramique désert", "Climatisation", "Smart TV", "Wi-Fi gratuit", "Accès piscine principale"],
-      photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"],
+    de: {
+      months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+      weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+      adultOne: "Erwachsener",
+      adultMany: "Erwachsene",
+      nightOne: "Nacht",
+      nightMany: "Nächte",
+      monthSelectAria: "Monat und Jahr",
+      prevMonth: "Vorheriger Monat",
+      nextMonth: "Nächster Monat",
+      statusRange: (a, b, n, u) => `Vom ${a} bis ${b} · ${n} ${u}`,
+      statusPickDep: "Wählen Sie Ihr Abreisedatum",
+      statusPickArr: "Wählen Sie Ihr Anreisedatum",
+      step1Title: "1. Daten &amp; Gäste",
+      roomLabel: (i) => `Zimmer ${i + 1}`,
+      guestsLabelShort: "Gäste",
+      familyNote: "Familien und Kinder sind in der Agafay Ecolodge herzlich willkommen.",
+      addRoom: "+ Unterkunft hinzufügen",
+      removeRoom: "Entfernen",
+      available: "Verfügbar",
+      yourSelection: "Ihre Auswahl",
+      chooseAccommodation: "Unterkunft wählen",
+      step2Title: "2. Unterkünfte &amp; Agafay Pässe",
+      offersCount: "5 Lodges &amp; 2 Pässe",
+      capacity: "Kapazität",
+      rate: "Preis",
+      featuresBtn: "Ausstattung &amp; Details",
+      totalWord: "Gesamt",
+      pickSelect: "Auswählen",
+      pickVerify: "Prüfen / Auswählen",
+      step3Title: "3. Ihre Kontaktdaten",
+      civility: "Anrede",
+      civilityOptions: ["–", "Herr", "Frau", "Familie"],
+      firstName: "Vorname *",
+      lastName: "Nachname *",
+      email: "E-Mail *",
+      phone: "Telefon / WhatsApp *",
+      country: "Land",
+      countryOptions: ["Marokko", "Frankreich", "Spanien", "Deutschland", "Vereinigtes Königreich", "Anderes"],
+      noteLabel: "Nachricht oder besondere Wünsche (Transfer ab Marrakesch, Aktivitäten, Allergien...)",
+      acceptPrefix: "Ich akzeptiere die",
+      privacyText: "Datenschutzerklärung",
+      formError: "Bitte füllen Sie alle Pflichtfelder aus.",
+      seeSummary: "Zusammenfassung ansehen",
+      step4Title: "4. Zusammenfassung &amp; Bestätigung",
+      arrival: "Anreise",
+      departure: "Abreise",
+      guests: "Gäste",
+      service: "Leistung",
+      estimate: "Geschätzt",
+      confirmBtn: "Anfrage bestätigen",
+      savingBtn: "Wird gesendet...",
+      serverError: "Serverfehler",
+      submitError: "Fehler beim Senden Ihrer Anfrage.",
+      retryBtn: "Anfrage bestätigen",
+      trackBtn: (ref) => `Anfrage online verfolgen (${ref}) →`,
+      doneTitle: (ref) => `Anfrage registriert · Ref. ${ref}`,
+      doneBody: (first) => `Vielen Dank ${first}! Unser Team der Agafay Ecolodge antwortet innerhalb von 24 Stunden, um die Verfügbarkeit zu bestätigen. Sie können Ihre Zusammenfassung auch direkt senden:`,
+      waConfirm: "Per WhatsApp bestätigen",
+      mailSend: "Per E-Mail senden",
+      waSummaryHead: "Buchungsanfrage Agafay Ecolodge",
+      waRef: "Referenz",
+      waService: "Leistung",
+      waDates: "Daten",
+      waGuests: "Gäste",
+      waEstimate: "Geschätzter Gesamtpreis",
+      waClient: "Gast",
+      waEmail: "E-Mail",
+      waPhone: "Telefon",
+      waMsg: "Nachricht",
+      defaultService: "Aufenthalt Agafay Ecolodge",
+      rooms: {
+        "tente-vue-piscine": {
+          title: "Zelt mit Poolblick – Privates Bad",
+          occ: "2 Personen",
+          priceLabel: "200 € / Nacht",
+          text: "Entfliehen Sie in unser Zelt mit Poolblick – eine Verbindung aus nomadischer Authentizität und gehobenem Komfort mit eigenem Bad, möblierter Terrasse und direktem Poolblick auf die Agafay-Wüste.",
+          features: ["Privates Bad", "Terrasse mit Poolblick", "Klimaanlage", "Kostenloses WLAN", "Zugang zum Hauptpool", "Wäscheservice", "Gesicherte Anlage"],
+        },
+        "tente-vue-jardin": {
+          title: "Zelt mit Gartenblick – Privates Bad",
+          occ: "2 Personen",
+          priceLabel: "220 € / Nacht",
+          text: "Eingebettet in absolute Ruhe inmitten grüner Oasengärten bietet dieses Zelt eine schattige Gartenterrasse, ein privates Bad und diskreten Öko-Luxus.",
+          features: ["Privates Bad", "Schattige Gartenterrasse", "Klimaanlage", "Kostenloses WLAN", "Zugang zum Hauptpool", "Wäscheservice"],
+        },
+        "tente-triple-vue-jardin": {
+          title: "Dreibett-Zelt – Gartenblick & privates Bad",
+          occ: "2 bis 3 Personen",
+          priceLabel: "220 € / Nacht",
+          text: "Geräumiges Dreibett-Zelt ideal für Freunde oder kleine Familien, mit ruhigem Blick auf unsere ökologischen Gärten, privatem Bad und vollem Poolzugang.",
+          features: ["Für bis zu 3 Personen", "Privates Bad", "Terrasse mit Gartenblick", "Klimaanlage", "Kostenloses WLAN", "Zugang zum Hauptpool"],
+        },
+        "suite-deluxe-baignoire": {
+          title: "Deluxe-Suite mit Badewanne (Verbindungsoption)",
+          occ: "2 bis 4 Personen",
+          priceLabel: "300 € / Nacht",
+          text: "Elegante Suite mit eigener Badewanne, optionaler Zimmerverbindung und Panoramablick auf die mineralischen Dünen der Agafay-Wüste.",
+          features: ["Private Badewanne", "Verbindungsoption", "Wüstenpanoramablick", "Klimaanlage", "Smart-TV", "Kostenloses WLAN", "Zugang zum Hauptpool"],
+        },
+        "chambre-royale-familiale": {
+          title: "Königliches Familienzimmer – Privatpool",
+          occ: "2 bis 4 Personen",
+          priceLabel: "420 € / Nacht",
+          text: "Unsere Signatur-Unterkunft: großzügige Familiensuite mit eigenem Privatpool, intimer Terrasse mit Blick auf das Atlasgebirge und persönlichem Service.",
+          features: ["Privatpool", "Großzügige Familiensuite", "Terrasse mit Atlasblick", "Privates Bad", "Klimaanlage", "Smart-TV", "Kostenloses WLAN"],
+        },
+        "pass-journee": {
+          title: "Tagespass – Pool & Mittagessen im Culinarium",
+          occ: "1 bis 4 Personen",
+          priceLabel: "400 MAD / Pers.",
+          text: "Genießen Sie einen erholsamen Tag nur 20 Minuten von Marrakesch entfernt: Poolzugang mit Sonnenliege, Handtuch und Mittagessen im Culinarium (12:00–15:30).",
+          features: ["Poolzugang", "Sonnenliege & Handtuch", "Mittagessen im Culinarium (12:00–15:30)", "Kostenloses WLAN"],
+        },
+        "pass-soiree": {
+          title: "Abendpass – Dinner unter dem Sternenhimmel (ab 19 Uhr)",
+          occ: "1 bis 4 Personen",
+          priceLabel: "550 MAD / Pers.",
+          text: "Erleben Sie die Magie der Agafay-Wüste ab 19:00 Uhr: stimmungsvolles Kerzenlicht, Lagerfeuer und Gourmet-Dinner im Culinarium (19:00–22:30).",
+          features: ["Ab 19:00 Uhr", "Dinner unter Sternen (19:00–22:30)", "Lagerfeuer & Live-Atmosphäre", "Nächtlicher Wüstenblick"],
+        },
+      },
     },
-    {
-      id: "chambre-royale-familiale",
-      title: "Chambre Royale Familiale – Piscine privée",
-      occ: "2 à 4 personnes",
-      min: 1,
-      max: 4,
-      priceLabel: "420 € / nuit",
-      price: 420,
-      currency: "€",
-      perNight: true,
-      extra: 3,
-      text: "Notre hébergement signature : suite familiale spacieuse dotée de sa propre piscine privée, terrasse intime face aux sommets de l’Atlas et service attentionné.",
-      features: ["Piscine privée", "Suite familiale spacieuse", "Terrasse face à l’Atlas", "Salle de bain privée", "Climatisation", "Smart TV", "Wi-Fi gratuit"],
-      photos: ["/PHOTO/799870530.jpg", "/PHOTO/799870527.jpg", "/PHOTO/799870537.jpg"],
-    },
-    {
-      id: "pass-journee",
-      title: "Pass Journée – Piscine & Déjeuner au Culinarium",
-      occ: "1 à 4 personnes",
-      min: 1,
-      max: 4,
-      priceLabel: "400 MAD / pers.",
-      price: 400,
-      currency: "MAD",
-      perNight: false,
-      extra: 2,
-      text: "Profitez d’une journée d’évasion à 20 minutes de Marrakech : accès piscine avec transat, serviette et déjeuner au restaurant Culinarium (12h00–15h30).",
-      features: ["Accès piscine", "Transat & serviette", "Déjeuner au Culinarium (12h–15h30)", "Wi-Fi gratuit"],
-      photos: ["/PHOTO/799870495.jpg", "/PHOTO/799870546.jpg", "/PHOTO/799870556.jpg"],
-    },
-    {
-      id: "pass-soiree",
-      title: "Pass Soirée – Dîner sous les étoiles (à partir de 19h)",
-      occ: "1 à 4 personnes",
-      min: 1,
-      max: 4,
-      priceLabel: "550 MAD / pers.",
-      price: 550,
-      currency: "MAD",
-      perNight: false,
-      extra: 2,
-      text: "Vivez la magie du désert d’Agafay dès 19h00 : ambiance féerique aux bougies, feu de camp et dîner gastronomique au Culinarium (19h00–22h30).",
-      features: ["À partir de 19h00", "Dîner sous les étoiles (19h–22h30)", "Feu de camp & ambiance musicale", "Vue désert nocturne"],
-      photos: ["/PHOTO/799870558.jpg", "/PHOTO/799870559.jpg", "/PHOTO/799885023.jpg"],
-    },
+  };
+
+  const T = LOCALE[LANG] || LOCALE.fr;
+  const CURR_UNIT = LANG === 'fr' ? { nuit: '€', mad: 'MAD' } : LANG === 'en' ? { nuit: '€', mad: 'MAD' } : LANG === 'es' ? { nuit: '€', mad: 'MAD' } : { nuit: '€', mad: 'MAD' };
+
+  const baseRooms = [
+    { id: "tente-vue-piscine", min: 1, max: 2, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870323.jpg", "/PHOTO/799870468.jpg", "/PHOTO/799870476.jpg"] },
+    { id: "tente-vue-jardin", min: 1, max: 2, price: 220, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870401.jpg", "/PHOTO/799870425.jpg", "/PHOTO/799870479.jpg"] },
+    { id: "tente-triple-vue-jardin", min: 1, max: 3, price: 220, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870451.jpg", "/PHOTO/799870467.jpg", "/PHOTO/799870488.jpg"] },
+    { id: "suite-deluxe-baignoire", min: 1, max: 4, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"] },
+    { id: "chambre-royale-familiale", min: 1, max: 4, price: 420, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870530.jpg", "/PHOTO/799870527.jpg", "/PHOTO/799870537.jpg"] },
+    { id: "pass-journee", min: 1, max: 4, price: 400, currency: "MAD", perNight: false, extra: 2, photos: ["/PHOTO/799870495.jpg", "/PHOTO/799870546.jpg", "/PHOTO/799870556.jpg"] },
+    { id: "pass-soiree", min: 1, max: 4, price: 550, currency: "MAD", perNight: false, extra: 2, photos: ["/PHOTO/799870558.jpg", "/PHOTO/799870559.jpg", "/PHOTO/799885023.jpg"] },
   ];
 
-  const months = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
-  const weekdays = ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"];
+  const rooms = baseRooms.map((r) => ({ ...r, ...(T.rooms[r.id] || LOCALE.fr.rooms[r.id]) }));
+  const months = T.months;
+  const weekdays = T.weekdays;
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -182,24 +595,24 @@
   }
   function monthOptions() {
     const list = [];
-    const start = new Date(today.getFullYear(), today.getMonth(), 1);
-    for (let i = 0; i < 18; i++) {
-      list.push(new Date(start.getFullYear(), start.getMonth() + i, 1));
+    for (let i = 0; i < 24; i++) {
+      list.push(new Date(today.getFullYear(), today.getMonth() + i, 1));
     }
     return list;
   }
   function isPast(value) {
     return parse(value) < today;
   }
-  function inRange(date) {
-    return state.arrival && state.departure && date > state.arrival && date < state.departure;
+  function inRange(value) {
+    if (!state.arrival || !state.departure) return false;
+    return value > state.arrival && value < state.departure;
   }
   function totalGuests() {
     return state.rooms.reduce((sum, r) => sum + r.adults, 0);
   }
   function guestsLabel() {
     const t = totalGuests();
-    return `${t} adulte${t > 1 ? "s" : ""}`;
+    return `${t} ${t > 1 ? T.adultMany : T.adultOne}`;
   }
   function stayTotal(room) {
     if (!state.arrival) return null;
@@ -210,12 +623,6 @@
     const nights = nightsBetween(state.arrival, state.departure);
     return `${room.price * nights * state.rooms.length} ${room.currency}`;
   }
-  function generateRef() {
-    const d = new Date();
-    const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-    return `AGF-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${rand}`;
-  }
-
   function updateQuickBar() {
     const qaDay = document.getElementById("qaDay");
     const qaMonth = document.getElementById("qaMonth");
@@ -261,7 +668,7 @@
     }).join("");
     return `
       <div class="month">
-        <select aria-label="Mois et année" data-month>${options}</select>
+        <select aria-label="${T.monthSelectAria}" data-month>${options}</select>
         <div class="weekdays">${weekdays.map((d) => `<span>${d}</span>`).join("")}</div>
         <div class="days">${cells.join("")}</div>
       </div>
@@ -271,10 +678,10 @@
   function statusText() {
     if (state.arrival && state.departure) {
       const nights = nightsBetween(state.arrival, state.departure);
-      return `Du ${state.arrival} au ${state.departure} · ${nights} nuit${nights > 1 ? "s" : ""}`;
+      return T.statusRange(state.arrival, state.departure, nights, nights > 1 ? T.nightMany : T.nightOne);
     }
-    if (state.arrival) return "Sélectionnez votre date de départ";
-    return "Sélectionnez votre date d’arrivée";
+    if (state.arrival) return T.statusPickDep;
+    return T.statusPickArr;
   }
 
   function renderWidget() {
@@ -290,75 +697,75 @@
       const g = state.guestData;
       const tot = stayTotal(pickedRoom) || pickedRoom.priceLabel;
       const summaryTxt =
-        `Demande de réservation Agafay Ecolodge\n` +
-        `Référence : ${state.refCode}\n` +
-        `Prestation : ${pickedRoom.title}\n` +
-        `Dates : ${state.arrival} -> ${state.departure}\n` +
-        `Voyageurs : ${guestsLabel()}\n` +
-        `Total estimé : ${tot}\n` +
-        `Client : ${g.first || ""} ${g.last || ""}\n` +
-        `E-mail : ${g.email || ""}\n` +
-        `Téléphone : ${g.phone || ""}\n` +
-        `Message : ${g.note || "-"}`;
+        `${T.waSummaryHead}\n` +
+        `${T.waRef} : ${state.refCode}\n` +
+        `${T.waService} : ${pickedRoom.title}\n` +
+        `${T.waDates} : ${state.arrival} -> ${state.departure}\n` +
+        `${T.waGuests} : ${guestsLabel()}\n` +
+        `${T.waEstimate} : ${tot}\n` +
+        `${T.waClient} : ${g.first || ""} ${g.last || ""}\n` +
+        `${T.waEmail} : ${g.email || ""}\n` +
+        `${T.waPhone} : ${g.phone || ""}\n` +
+        `${T.waMsg} : ${g.note || "-"}`;
       const waUrl = "https://wa.me/212661616836?text=" + encodeURIComponent(summaryTxt);
       const mailUrl = "mailto:contact@agafayecolodge.com?cc=agafayecolodge@gmail.com&subject=" +
-        encodeURIComponent(`[${state.refCode}] Réservation ${pickedRoom.title}`) +
+        encodeURIComponent(`[${state.refCode}] ${pickedRoom.title}`) +
         "&body=" + encodeURIComponent(summaryTxt);
       doneHtml = `
         <div class="done">
-          <h3>Demande enregistrée · Réf. ${state.refCode}</h3>
-          <p>Merci ${g.first || ""} ! Notre équipe d’Agafay Ecolodge vous répondra sous 24h pour confirmer votre disponibilité. Vous pouvez envoyer directement votre récapitulatif :</p>
+          <h3>${T.doneTitle(state.refCode)}</h3>
+          <p>${T.doneBody(g.first || "")}</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;background:#2d5a3d !important;">Confirmer sur WhatsApp</a>
-            <a href="${mailUrl}" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;">Envoyer par e-mail</a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;background:#2d5a3d !important;">${T.waConfirm}</a>
+            <a href="${mailUrl}" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;">${T.mailSend}</a>
           </div>
         </div>`;
     }
 
     root.innerHTML = `
       <section class="collapse open" data-section="travel">
-        <button class="collapse-head" type="button"><span>▣</span><span>1. Dates &amp; Voyageurs</span><span class="chev">⌄</span></button>
+        <button class="collapse-head" type="button"><span>▣</span><span>${T.step1Title}</span><span class="chev">⌄</span></button>
         <div class="collapse-body">
           <div id="occupancy">
             ${state.rooms.map((room, index) => `
               <div class="occ">
                 <div class="occ-label">
-                  <h3>Chambre ${index + 1}</h3>
-                  <p>${room.adults} adulte${room.adults > 1 ? "s" : ""}</p>
+                  <h3>${T.roomLabel(index)}</h3>
+                  <p>${room.adults} ${room.adults > 1 ? T.adultMany : T.adultOne}</p>
                 </div>
                 <div class="occ-main">
                   <div class="adults">
-                    <span>Voyageurs</span>
+                    <span>${T.guestsLabelShort}</span>
                     <div class="adult-btns">
                       ${[1, 2, 3, 4].map((n) => `<button type="button" data-adults="${n}" data-room="${index}" class="${room.adults === n ? "active" : ""}">${n}</button>`).join("")}
                     </div>
                   </div>
-                  <div class="note">Les familles et enfants sont les bienvenus à l’Agafay Ecolodge.</div>
-                  ${index === 0 ? `<button class="add-room" type="button" id="addRoom">+ Ajouter un hébergement</button>` : `<button class="remove-room" type="button" data-remove="${index}">Retirer</button>`}
+                  <div class="note">${T.familyNote}</div>
+                  ${index === 0 ? `<button class="add-room" type="button" id="addRoom">${T.addRoom}</button>` : `<button class="remove-room" type="button" data-remove="${index}">${T.removeRoom}</button>`}
                 </div>
               </div>
             `).join("")}
           </div>
           <div class="calendar">
-            <button class="nav prev" type="button" id="prevMonth" aria-label="Mois précédent">‹</button>
+            <button class="nav prev" type="button" id="prevMonth" aria-label="${T.prevMonth}">‹</button>
             <div class="months">
               ${renderCalendarMonth(state.view)}
               ${renderCalendarMonth(next)}
             </div>
-            <button class="nav next" type="button" id="nextMonth" aria-label="Mois suivant">›</button>
+            <button class="nav next" type="button" id="nextMonth" aria-label="${T.nextMonth}">›</button>
             <div class="legend">
-              <span><i class="g"></i>Disponible</span>
-              <span><i class="b"></i>Votre sélection</span>
+              <span><i class="g"></i>${T.available}</span>
+              <span><i class="b"></i>${T.yourSelection}</span>
             </div>
           </div>
-          <div class="status">${statusText()}<button type="button" id="goRoom" ${ready ? "" : "disabled"}>Choisir l’hébergement</button></div>
+          <div class="status">${statusText()}<button type="button" id="goRoom" ${ready ? "" : "disabled"}>${T.chooseAccommodation}</button></div>
         </div>
       </section>
 
       <section class="collapse open" id="rooms" data-section="rooms">
-        <button class="collapse-head" type="button"><span>⌂</span><span>2. Hébergements &amp; Pass Agafay</span><span>${guestsLabel()}</span><span class="chev">⌄</span></button>
+        <button class="collapse-head" type="button"><span>⌂</span><span>${T.step2Title}</span><span>${guestsLabel()}</span><span class="chev">⌄</span></button>
         <div class="collapse-body">
-          <div class="offer-info"><span>${guestsLabel()} · 5 lodges &amp; 2 Pass</span></div>
+          <div class="offer-info"><span>${guestsLabel()} · ${T.offersCount}</span></div>
           ${rooms.map((room) => {
             const tot = stayTotal(room);
             return `
@@ -369,14 +776,14 @@
                 </div>
                 <div class="room-copy">
                   <h3>${room.title}</h3>
-                  <div class="meta"><span>Capacité : ${room.occ}</span><span>Tarif : ${room.priceLabel}</span></div>
+                  <div class="meta"><span>${T.capacity} : ${room.occ}</span><span>${T.rate} : ${room.priceLabel}</span></div>
                   <p>${room.text}</p>
-                  <button class="details" type="button" data-details="${room.id}">Équipements &amp; détails</button>
+                  <button class="details" type="button" data-details="${room.id}">${T.featuresBtn}</button>
                   <ul class="features" id="feat-${room.id}">${room.features.map((f) => `<li>${f}</li>`).join("")}</ul>
                 </div>
                 <div class="room-side">
-                  <div class="price">${tot && state.checked ? `Total <strong>${tot}</strong>` : `<strong>${room.priceLabel}</strong>`}</div>
-                  <button type="button" data-pick="${room.id}">${state.checked && ready ? "Sélectionner" : "Vérifier / Choisir"}</button>
+                  <div class="price">${tot && state.checked ? `${T.totalWord} <strong>${tot}</strong>` : `<strong>${room.priceLabel}</strong>`}</div>
+                  <button type="button" data-pick="${room.id}">${state.checked && ready ? T.pickSelect : T.pickVerify}</button>
                 </div>
               </article>
             `;
@@ -385,42 +792,42 @@
       </section>
 
       <section class="collapse ${state.guestOpen ? "open" : "disabled"}" id="guest" data-section="guest">
-        <button class="collapse-head" type="button" ${state.guestOpen ? "" : "disabled"}><span>▤</span><span>3. Vos coordonnées</span><span class="chev">⌄</span></button>
+        <button class="collapse-head" type="button" ${state.guestOpen ? "" : "disabled"}><span>▤</span><span>${T.step3Title}</span><span class="chev">⌄</span></button>
         <div class="collapse-body">
           <form class="guest-form" id="guestForm">
             <div class="fields">
-              <label>Civilité
-                <select name="gender"><option value="">–</option><option>M.</option><option>Mme</option><option>Famille</option></select>
+              <label>${T.civility}
+                <select name="gender">${T.civilityOptions.map((c, idx) => `<option${idx === 0 ? ' value=""' : ''}>${c}</option>`).join("")}</select>
               </label>
-              <label>Prénom *<input name="first" required value="${state.guestData.first || ""}"></label>
-              <label>Nom *<input name="last" required value="${state.guestData.last || ""}"></label>
-              <label>E-mail *<input name="email" type="email" required value="${state.guestData.email || ""}"></label>
-              <label>Téléphone / WhatsApp *<input name="phone" type="tel" required value="${state.guestData.phone || ""}"></label>
-              <label>Pays
-                <select name="country"><option>Maroc</option><option>France</option><option>Espagne</option><option>Allemagne</option><option>Royaume-Uni</option><option>Autre</option></select>
+              <label>${T.firstName}<input name="first" required value="${state.guestData.first || ""}"></label>
+              <label>${T.lastName}<input name="last" required value="${state.guestData.last || ""}"></label>
+              <label>${T.email}<input name="email" type="email" required value="${state.guestData.email || ""}"></label>
+              <label>${T.phone}<input name="phone" type="tel" required value="${state.guestData.phone || ""}"></label>
+              <label>${T.country}
+                <select name="country">${T.countryOptions.map((c) => `<option>${c}</option>`).join("")}</select>
               </label>
-              <label class="wide">Message ou demandes particulières (transfert Marrakech, activités, allergies...)<textarea name="note" rows="3">${state.guestData.note || ""}</textarea></label>
-              <label class="wide"><span><input name="terms" type="checkbox" required> J’accepte la <a href="/politique-de-confidentialite/" style="text-decoration:underline;">politique de confidentialité</a> *</span></label>
+              <label class="wide">${T.noteLabel}<textarea name="note" rows="3">${state.guestData.note || ""}</textarea></label>
+              <label class="wide"><span><input name="terms" type="checkbox" required> ${T.acceptPrefix} <a href="${PREFIX}/politique-de-confidentialite/" style="text-decoration:underline;">${T.privacyText}</a> *</span></label>
             </div>
-            <p class="error" id="guestError" hidden>Veuillez remplir tous les champs obligatoires.</p>
-            <p style="text-align:right;margin-top:16px"><button class="primary" type="submit">Voir le récapitulatif</button></p>
+            <p class="error" id="guestError" hidden>${T.formError}</p>
+            <p style="text-align:right;margin-top:16px"><button class="primary" type="submit">${T.seeSummary}</button></p>
           </form>
         </div>
       </section>
 
       <section class="collapse ${state.summaryOpen ? "open" : "disabled"}" id="summary" data-section="summary">
-        <button class="collapse-head" type="button" ${state.summaryOpen ? "" : "disabled"}><span>☰</span><span>4. Récapitulatif &amp; Confirmation</span><span class="chev">⌄</span></button>
+        <button class="collapse-head" type="button" ${state.summaryOpen ? "" : "disabled"}><span>☰</span><span>${T.step4Title}</span><span class="chev">⌄</span></button>
         <div class="collapse-body">
           ${state.done ? doneHtml : `
             <div class="summary">
               <table>
-                <tr><th>Arrivée</th><td>${state.arrival || "–"}</td></tr>
-                <tr><th>Départ</th><td>${state.departure || "–"}</td></tr>
-                <tr><th>Voyageurs</th><td>${guestsLabel()}</td></tr>
-                <tr><th>Prestation</th><td>${pickedRoom ? pickedRoom.title : "–"}</td></tr>
-                <tr><th>Estimation</th><td>${pickedRoom ? (stayTotal(pickedRoom) || pickedRoom.priceLabel) : "–"}</td></tr>
+                <tr><th>${T.arrival}</th><td>${state.arrival || "–"}</td></tr>
+                <tr><th>${T.departure}</th><td>${state.departure || "–"}</td></tr>
+                <tr><th>${T.guests}</th><td>${guestsLabel()}</td></tr>
+                <tr><th>${T.service}</th><td>${pickedRoom ? pickedRoom.title : "–"}</td></tr>
+                <tr><th>${T.estimate}</th><td>${pickedRoom ? (stayTotal(pickedRoom) || pickedRoom.priceLabel) : "–"}</td></tr>
               </table>
-              <p style="text-align:right"><button class="primary" type="button" id="bookNow">Confirmer ma demande</button></p>
+              <p style="text-align:right"><button class="primary" type="button" id="bookNow">${T.confirmBtn}</button></p>
             </div>
           `}
         </div>
@@ -522,7 +929,7 @@
     });
     document.getElementById("bookNow")?.addEventListener("click", async () => {
       const btn = document.getElementById("bookNow");
-      if (btn) { btn.disabled = true; btn.textContent = "Enregistrement en cours..."; }
+      if (btn) { btn.disabled = true; btn.textContent = T.savingBtn; }
       try {
         const room = rooms.find((r) => r.id === state.selectedRoom) || rooms[0];
         const guest = state.guestData || {};
@@ -530,24 +937,24 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            lang: (document.documentElement.lang || "fr").slice(0, 2).toLowerCase(),
-            serviceType: room ? room.title : "Séjour Agafay Ecolodge",
+            lang: LANG,
+            serviceType: room ? room.title : T.defaultService,
             checkIn: state.arrival || "",
             checkOut: state.departure || "",
-            adults: state.adults || 2,
+            adults: totalGuests(),
             children: state.children || 0,
             guestName: `${guest.first || ""} ${guest.last || ""}`.trim(),
             guestEmail: guest.email || "",
             guestPhone: guest.phone || "",
             country: guest.country || "",
             message: guest.note || "",
-            estimatedTotal: room ? room.priceLabel : ""
+            estimatedTotal: room ? (stayTotal(room) || room.priceLabel) : ""
           })
         });
         const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || "Erreur serveur");
+        if (!resp.ok) throw new Error(data.error || T.serverError);
         state.refCode = data.reference;
-        state.trackingUrl = data.trackingUrl || `/suivi/?ref=${encodeURIComponent(data.reference)}&token=${encodeURIComponent(data.trackingToken || "")}`;
+        state.trackingUrl = (data.trackingUrl || `/suivi/?ref=${encodeURIComponent(data.reference)}&token=${encodeURIComponent(data.trackingToken || "")}`) + `&lang=${LANG}`;
         state.done = true;
         renderWidget();
         if (state.trackingUrl) {
@@ -556,14 +963,14 @@
             const a = document.createElement("a");
             a.id = "agf-track-btn";
             a.href = state.trackingUrl;
-            a.textContent = "Suivre ma demande en ligne (" + state.refCode + ") →";
+            a.textContent = T.trackBtn(state.refCode);
             a.style.cssText = "display:inline-block;margin-top:14px;padding:12px 22px;background:#1f2421;color:#fff;border-radius:999px;text-decoration:none;font-size:14px;";
             doneBox.appendChild(a);
           }
         }
       } catch (err) {
-        alert(err.message || "Erreur lors de l’envoi de votre demande.");
-        if (btn) { btn.disabled = false; btn.textContent = "Confirmer la demande"; }
+        alert(err.message || T.submitError);
+        if (btn) { btn.disabled = false; btn.textContent = T.retryBtn; }
       }
     });
   }
@@ -584,7 +991,6 @@
     renderWidget();
   }
 
-  // Lightbox gallery
   let gallery = { photos: [], index: 0 };
   function openGallery(id) {
     const room = rooms.find((r) => r.id === id);

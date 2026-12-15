@@ -108,17 +108,25 @@ export default function SitePageRenderer({
       if (
         form.id === 'agafay-contact-form' ||
         form.classList.contains('agf-contact-form') ||
-        (window.location.pathname.startsWith('/contact') && form.querySelector('textarea'))
+        (/^\/(?:(?:en|es|de)\/)?contact\b/.test(window.location.pathname) && form.querySelector('textarea'))
       ) {
         e.preventDefault();
         const fd = new FormData(form);
+        const curLang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+        const feedbackCopy: Record<string, { ok: string; err: string }> = {
+          fr: { ok: 'Merci ! Votre message a bien été envoyé à notre équipe.', err: 'Erreur lors de l’envoi du message. Veuillez réessayer.' },
+          en: { ok: 'Thank you! Your message has been sent to our team.', err: 'An error occurred while sending your message. Please try again.' },
+          es: { ok: '¡Gracias! Su mensaje ha sido enviado a nuestro equipo.', err: 'Error al enviar el mensaje. Por favor inténtelo de nuevo.' },
+          de: { ok: 'Vielen Dank! Ihre Nachricht wurde an unser Team gesendet.', err: 'Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut.' },
+        };
+        const fb = feedbackCopy[curLang] || feedbackCopy.fr;
         const payload = {
           name: String(fd.get('name') || fd.get('nom') || fd.get('your-name') || '').trim(),
           email: String(fd.get('email') || fd.get('your-email') || '').trim(),
           phone: String(fd.get('phone') || fd.get('tel') || fd.get('telephone') || '').trim(),
           subject: String(fd.get('subject') || fd.get('sujet') || 'Contact site web').trim(),
           message: String(fd.get('message') || fd.get('your-message') || '').trim(),
-          lang: (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(),
+          lang: curLang,
         };
         if (!payload.name || !payload.email || !payload.message) return;
         const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
@@ -130,7 +138,7 @@ export default function SitePageRenderer({
             body: JSON.stringify(payload),
           });
           const data = await resp.json();
-          if (!resp.ok) throw new Error(data.error || 'Erreur');
+          if (!resp.ok) throw new Error(data.error || 'Error');
           let msgEl = form.querySelector('.agf-contact-feedback') as HTMLElement | null;
           if (!msgEl) {
             msgEl = document.createElement('p');
@@ -139,10 +147,10 @@ export default function SitePageRenderer({
               'margin-top:12px;padding:12px 16px;background:#eef5ee;color:#1f4d2e;border-radius:8px;font-size:14px;';
             form.appendChild(msgEl);
           }
-          msgEl.textContent = 'Merci ! Votre message a bien été envoyé à notre équipe.';
+          msgEl.textContent = fb.ok;
           form.reset();
         } catch {
-          alert('Erreur lors de l’envoi du message. Veuillez réessayer.');
+          alert(fb.err);
         } finally {
           if (btn) btn.disabled = false;
         }
@@ -1380,7 +1388,14 @@ export default function SitePageRenderer({
       {heroBookingSlot
         ? createPortal(<HeroBookingBar lang={heroBookingSlot.lang} />, heroBookingSlot.el)
         : null}
-      {modernHeroSlot ? createPortal(<SmoothScrollHero />, modernHeroSlot) : null}
+      {modernHeroSlot
+        ? createPortal(
+            <SmoothScrollHero
+              lang={((lang || 'fr').slice(0, 2).toLowerCase() as 'fr' | 'en' | 'es' | 'de')}
+            />,
+            modernHeroSlot
+          )
+        : null}
     </>
   );
 }

@@ -4,7 +4,7 @@ import { getAllRoutes } from '@/lib/content';
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com').replace(/\/$/, '');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [...getAllRoutes(), '/blog'];
+  const routes = [...getAllRoutes(), '/blog', '/en/blog', '/es/blog', '/de/blog'];
   const now = new Date();
 
   return routes.map((route) => {

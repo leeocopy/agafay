@@ -289,7 +289,8 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       rooms: String(rooms),
     });
 
-    window.location.assign(`/contact/?${params.toString()}#agf-booking`);
+    const prefix = lang === 'fr' ? '' : `/${lang}`;
+    window.location.assign(`${prefix}/contact/?${params.toString()}#agf-booking`);
   };
 
   const monthTitle = useMemo(() => {

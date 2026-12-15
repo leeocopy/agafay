@@ -20,24 +20,22 @@ export async function generateMetadata(props: {
 
   const canonicalPath = page.route === '/' ? '/' : `${page.route}/`;
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
-  const isHomeRoute = ['/', '/en', '/es', '/de'].includes(page.route);
+  const baseRoute = page.route.replace(/^\/(?:en|es|de)(?:\/|$)/, '/') || '/';
+  const baseSlash = baseRoute === '/' ? '/' : `${baseRoute}/`;
+  const langPath = (l: string) => (baseRoute === '/' ? `/${l}/` : `/${l}${baseSlash}`);
 
   return {
     title: page.title,
     description: page.description,
     alternates: {
       canonical: canonicalUrl,
-      ...(isHomeRoute
-        ? {
-            languages: {
-              fr: `${SITE_URL}/`,
-              en: `${SITE_URL}/en/`,
-              es: `${SITE_URL}/es/`,
-              de: `${SITE_URL}/de/`,
-              'x-default': `${SITE_URL}/`,
-            },
-          }
-        : {}),
+      languages: {
+        fr: `${SITE_URL}${baseSlash}`,
+        en: `${SITE_URL}${langPath('en')}`,
+        es: `${SITE_URL}${langPath('es')}`,
+        de: `${SITE_URL}${langPath('de')}`,
+        'x-default': `${SITE_URL}${baseSlash}`,
+      },
     },
     openGraph: {
       title: page.title,
