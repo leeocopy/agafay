@@ -36,6 +36,7 @@
       available: "Disponible",
       soldOutLegend: "Complet",
       yourSelection: "Votre sélection",
+      clearDates: "Effacer",
       chooseAccommodation: "Choisir l’hébergement",
       step2Title: "2. Hébergements &amp; Pass Agafay",
       offersCount: "5 lodges &amp; 2 Pass",
@@ -166,6 +167,7 @@
       available: "Available",
       soldOutLegend: "Sold out",
       yourSelection: "Your selection",
+      clearDates: "Clear",
       chooseAccommodation: "Choose accommodation",
       step2Title: "2. Accommodations &amp; Agafay Passes",
       offersCount: "5 lodges &amp; 2 Passes",
@@ -296,6 +298,7 @@
       available: "Disponible",
       soldOutLegend: "Completo",
       yourSelection: "Su selección",
+      clearDates: "Borrar",
       chooseAccommodation: "Elegir alojamiento",
       step2Title: "2. Alojamientos &amp; Pases Agafay",
       offersCount: "5 lodges &amp; 2 Pases",
@@ -426,6 +429,7 @@
       available: "Verfügbar",
       soldOutLegend: "Ausgebucht",
       yourSelection: "Ihre Auswahl",
+      clearDates: "Zurücksetzen",
       chooseAccommodation: "Unterkunft wählen",
       step2Title: "2. Unterkünfte &amp; Agafay Pässe",
       offersCount: "5 Lodges &amp; 2 Pässe",
@@ -789,34 +793,28 @@
       const value = iso(new Date(y, m, d));
       const past = isPast(value);
       const isSoldOut = Boolean(state.soldOutDates && state.soldOutDates[value]);
+      const isEndpoint = state.arrival === value || state.departure === value;
+      const isMid = inRange(value);
       const classes = ["day"];
       let disabled = past;
       if (past) {
         classes.push("disabled");
-      } else if (state.arrival && !state.departure) {
-        if (value === state.arrival) {
-          classes.push("selected");
-          if (isSoldOut) classes.push("soldout");
-        } else if (value > state.arrival) {
-          if (hasSoldOutNightBetween(state.arrival, value)) {
-            classes.push(isSoldOut ? "soldout" : "disabled");
-            disabled = true;
-          } else if (isSoldOut) {
-            classes.push("soldout", "bookable");
-          } else {
-            classes.push("bookable");
-          }
-        } else {
-          classes.push(isSoldOut ? "soldout" : "disabled");
-          disabled = true;
-        }
       } else if (isSoldOut) {
         classes.push("soldout");
-        disabled = true;
+        const canCheckoutHere =
+          Boolean(state.arrival && !state.departure) &&
+          value > state.arrival &&
+          !hasSoldOutNightBetween(state.arrival, value);
+        if (canCheckoutHere) {
+          classes.push("bookable");
+        } else {
+          disabled = true;
+        }
       } else {
         classes.push("bookable");
       }
-      if (state.arrival === value || state.departure === value || inRange(value)) classes.push("selected");
+      if (isMid) classes.push("in-range");
+      if (isEndpoint) classes.push("selected");
       cells.push(`<button class="${classes.join(" ")}" type="button" data-date="${value}" ${disabled ? "disabled" : ""}><span>${d}</span></button>`);
     }
     const options = monthOptions().map((item) => {
@@ -916,7 +914,7 @@
               <span><i class="b"></i>${T.yourSelection}</span>
             </div>
           </div>
-          <div class="status">${statusText()}<button type="button" id="goRoom" ${ready ? "" : "disabled"}>${T.chooseAccommodation}</button></div>
+          <div class="status"><span>${statusText()}</span>${state.arrival ? `<button type="button" class="status-clear" id="clearDates">${T.clearDates}</button>` : ""}<button type="button" id="goRoom" ${ready ? "" : "disabled"}>${T.chooseAccommodation}</button></div>
         </div>
       </section>
 
@@ -939,7 +937,7 @@
                   ? T.pickSelect
                   : T.pickVerify;
             return `
-              <article class="room" data-room-id="${room.id}">
+              <article class="room${isUnavailable ? " is-unavailable" : ""}" data-room-id="${room.id}">
                 <div class="room-photo" data-gallery="${room.id}">
                   <img src="${room.photos[0]}" alt="${room.title}">
                   <em>+${room.extra}</em>
@@ -1057,6 +1055,14 @@
     document.querySelectorAll(".day[data-date]").forEach((btn) => {
       btn.addEventListener("click", () => chooseDate(btn.dataset.date));
     });
+    document.getElementById("clearDates")?.addEventListener("click", () => {
+      state.arrival = null;
+      state.departure = null;
+      state.checked = false;
+      state.selectedRoom = null;
+      renderWidget();
+      refreshLiveAvailability();
+    });
     document.getElementById("goRoom")?.addEventListener("click", () => {
       state.checked = true;
       renderWidget();
@@ -1172,14 +1178,18 @@
       state.arrival = value;
       state.departure = null;
       state.checked = false;
-    } else if (value > state.arrival) {
-      if (hasSoldOutNightBetween(state.arrival, value)) return;
+    } else if (value === state.arrival) {
+      state.arrival = null;
+      state.departure = null;
+      state.checked = false;
+    } else if (value > state.arrival && !hasSoldOutNightBetween(state.arrival, value)) {
       state.departure = value;
       state.checked = true;
     } else {
       if (isSoldOut) return;
       state.arrival = value;
       state.departure = null;
+      state.checked = false;
     }
     renderWidget();
     refreshLiveAvailability();

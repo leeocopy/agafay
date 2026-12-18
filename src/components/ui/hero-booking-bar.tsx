@@ -7,6 +7,7 @@ export type BookingLang = 'fr' | 'en' | 'es' | 'de';
 
 interface HeroBookingBarProps {
   lang?: BookingLang;
+  inOverlay?: boolean;
 }
 
 type OpenPanel = 'arrival' | 'departure' | 'room' | 'guests' | null;
@@ -283,7 +284,7 @@ function addDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
-export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
+export function HeroBookingBar({ lang = 'fr', inOverlay = false }: HeroBookingBarProps) {
   const t = COPY[lang] || COPY.fr;
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -305,6 +306,8 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
   const [isHiddenOnScroll, setIsHiddenOnScroll] = useState<boolean>(false);
   const [liveRooms, setLiveRooms] = useState<Record<string, LiveRoomAvail>>({});
   const [soldOutDates, setSoldOutDates] = useState<Record<string, boolean>>({});
+  const openPanelRef = useRef<OpenPanel>(null);
+  openPanelRef.current = openPanel;
 
   // Fetch live calendar red/sold-out dates for visible month (and selected room if picked)
   useEffect(() => {
@@ -370,12 +373,17 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     };
   }, [arrival, departure, adults, childrenCount, rooms]);
 
-  // Hide bar cleanly as soon as the user scrolls past the hero header/title area
+  // Keep bar visible while any popover is open (or when mounted in overlay modal)
   useEffect(() => {
+    if (inOverlay) {
+      setIsHiddenOnScroll(false);
+      return;
+    }
     let raf = 0;
     const updateScrollState = () => {
       raf = 0;
-      const shouldHide = window.scrollY > 140;
+      const isPopoverOpen = Boolean(openPanelRef.current);
+      const shouldHide = isPopoverOpen ? window.scrollY > 900 : window.scrollY > 220;
       setIsHiddenOnScroll((prev) => {
         if (shouldHide && !prev) {
           setOpenPanel(null);
@@ -395,7 +403,7 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       window.removeEventListener('scroll', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [openPanel, inOverlay]);
 
   // Close popovers when clicking outside or pressing Escape
   useEffect(() => {
@@ -434,9 +442,14 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     }
   };
 
-  const guestsSummary = `${adults} ${adults > 1 ? t.adultMany : t.adultOne} · ${childrenCount} ${
-    childrenCount > 1 ? t.childMany : t.childOne
-  } · ${rooms} ${rooms > 1 ? t.roomMany : t.roomOne}`;
+  const guestsSummary =
+    childrenCount > 0
+      ? `${adults} ${adults > 1 ? t.adultMany : t.adultOne} · ${childrenCount} ${
+          childrenCount > 1 ? t.childMany : t.childOne
+        } · ${rooms} ${rooms > 1 ? t.roomMany : t.roomOne}`
+      : `${adults} ${adults > 1 ? t.adultMany : t.adultOne} · ${rooms} ${
+          rooms > 1 ? t.roomMany : t.roomOne
+        }`;
 
   const hasSoldOutGap = (arrIso: string, depIso: string): boolean => {
     const keys = Object.keys(soldOutDates);
@@ -464,13 +477,12 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     }
 
     if (openPanel === 'departure') {
-      if (isoVal <= arrival) {
+      if (isoVal <= arrival || hasSoldOutGap(arrival, isoVal)) {
         if (isSoldOut) return;
         setArrival(isoVal);
         setDeparture('');
         setOpenPanel('departure');
       } else {
-        if (hasSoldOutGap(arrival, isoVal)) return;
         setDeparture(isoVal);
         setOpenPanel(null);
       }
@@ -556,16 +568,10 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       let checkoutOk = false;
 
       if (!past) {
-        if (isDepMode) {
-          if (isoVal <= arrival!) {
-            disabled = true;
-          } else {
-            const blocked = hasSoldOutGap(arrival!, isoVal);
-            disabled = blocked;
-            checkoutOk = isSoldOut && !blocked;
-          }
-        } else if (isSoldOut) {
-          disabled = true;
+        if (isSoldOut) {
+          const canCheckoutHere = isDepMode && isoVal > arrival! && !hasSoldOutGap(arrival!, isoVal);
+          disabled = !canCheckoutHere;
+          checkoutOk = canCheckoutHere;
         }
       }
 
@@ -758,7 +764,11 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       )}
 
       {openPanel === 'room' && (
-        <div className="agf-hb-popover agf-hb-popover--rooms" role="dialog" aria-label={t.roomLabel}>
+        <div
+          className="agf-hb-popover agf-hb-popover--rooms"
+          role="dialog"
+          aria-label={t.roomLabel}
+        >
           <button
             type="button"
             className={`agf-hb-room-opt${selectedRoom === 'all' ? ' is-active' : ''}`}
@@ -819,7 +829,11 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       )}
 
       {openPanel === 'guests' && (
-        <div className="agf-hb-popover agf-hb-popover--guests" role="dialog" aria-label={t.guests}>
+        <div
+          className="agf-hb-popover agf-hb-popover--guests"
+          role="dialog"
+          aria-label={t.guests}
+        >
           <div className="agf-hb-guest-row">
             <div>
               <div className="agf-hb-guest-title">{t.adultsLabel}</div>

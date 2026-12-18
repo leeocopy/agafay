@@ -45,6 +45,32 @@ export default function SitePageRenderer({
     el: HTMLElement;
     lang: BookingLang;
   } | null>(null);
+  const [bookingOverlayOpen, setBookingOverlayOpen] = useState(false);
+
+  const normalizedLang = useMemo<BookingLang>(() => {
+    const raw = (lang || 'fr').slice(0, 2).toLowerCase();
+    return raw === 'en' || raw === 'es' || raw === 'de' ? raw : 'fr';
+  }, [lang]);
+
+  useEffect(() => {
+    const handleGlobalBookingTrigger = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const trigger = target?.closest?.('[data-booking]');
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setBookingOverlayOpen(true);
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBookingOverlayOpen(false);
+    };
+    document.addEventListener('click', handleGlobalBookingTrigger, true);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('click', handleGlobalBookingTrigger, true);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll
@@ -1394,6 +1420,31 @@ export default function SitePageRenderer({
               lang={((lang || 'fr').slice(0, 2).toLowerCase() as 'fr' | 'en' | 'es' | 'de')}
             />,
             modernHeroSlot
+          )
+        : null}
+      {bookingOverlayOpen && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="agf-hb-overlay"
+              role="dialog"
+              aria-modal="true"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setBookingOverlayOpen(false);
+              }}
+            >
+              <button
+                type="button"
+                className="agf-hb-overlay-close"
+                aria-label="Close"
+                onClick={() => setBookingOverlayOpen(false)}
+              >
+                ×
+              </button>
+              <div className="agf-hb-overlay-inner">
+                <HeroBookingBar lang={normalizedLang} inOverlay />
+              </div>
+            </div>,
+            document.body
           )
         : null}
     </>
