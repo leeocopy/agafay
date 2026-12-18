@@ -34,6 +34,7 @@ export interface ReservationRecord {
   country?: string;
   message: string;
   estimatedTotal?: string;
+  beds24BookingIds?: number[];
   adminNote: string;
   createdAt: string;
   updatedAt: string;
@@ -132,12 +133,16 @@ export function createReservation(input: {
   country?: string;
   message?: string;
   estimatedTotal?: string;
+  initialStatus?: ReservationStatus;
+  statusNote?: string;
+  beds24BookingIds?: number[];
 }): ReservationRecord {
   const db = readDb();
   const now = new Date().toISOString();
   const lang = (['fr', 'en', 'es', 'de'].includes((input.lang || '').toLowerCase())
     ? (input.lang || 'fr').toLowerCase()
     : 'fr') as SupportedLang;
+  const status: ReservationStatus = input.initialStatus || 'en_attente';
 
   let reference = generateReference();
   while (db.reservations.some((r) => r.reference === reference)) {
@@ -148,7 +153,7 @@ export function createReservation(input: {
     id: crypto.randomUUID(),
     reference,
     trackingToken: crypto.randomBytes(16).toString('hex'),
-    status: 'en_attente',
+    status,
     lang,
     serviceType: input.serviceType.trim(),
     checkIn: input.checkIn.trim(),
@@ -161,10 +166,17 @@ export function createReservation(input: {
     country: (input.country || '').trim(),
     message: (input.message || '').trim(),
     estimatedTotal: (input.estimatedTotal || '').trim(),
+    ...(input.beds24BookingIds?.length ? { beds24BookingIds: input.beds24BookingIds } : {}),
     adminNote: '',
     createdAt: now,
     updatedAt: now,
-    history: [{ status: 'en_attente', at: now, note: 'Demande créée' }],
+    history: [
+      {
+        status,
+        at: now,
+        note: input.statusNote || (status === 'confirmee' ? 'Confirmée sur Beds24' : 'Demande créée'),
+      },
+    ],
   };
 
   db.reservations.unshift(record);

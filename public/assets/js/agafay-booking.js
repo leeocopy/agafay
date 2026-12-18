@@ -20,8 +20,11 @@
       submit: 'Envoyer ma demande',
       sending: 'Envoi en cours...',
       successTitle: 'Demande enregistrée',
+      confirmedTitle: 'Réservation confirmée',
       refLabel: 'Référence de votre demande :',
       successText: 'Merci ! Notre équipe vous répondra sous 24h pour confirmer la disponibilité. Vous pouvez également envoyer votre demande directement par WhatsApp ou e-mail :',
+      confirmedText: 'Votre hébergement est confirmé et bloqué immédiatement sur notre calendrier. Vous pouvez également retrouver votre récapitulatif via WhatsApp ou e-mail :',
+      soldOutTag: 'Complet',
       whatsapp: 'Confirmer via WhatsApp',
       emailBtn: 'Envoyer par e-mail',
       close: 'Fermer',
@@ -42,8 +45,11 @@
       submit: 'Send Booking Request',
       sending: 'Sending...',
       successTitle: 'Request Registered',
+      confirmedTitle: 'Booking Confirmed',
       refLabel: 'Your booking reference:',
       successText: 'Thank you! Our team will reply within 24 hours to confirm availability. You can also send your request directly via WhatsApp or email:',
+      confirmedText: 'Your accommodation is confirmed and reserved on our live calendar. You can also review your summary via WhatsApp or email:',
+      soldOutTag: 'Sold out',
       whatsapp: 'Confirm via WhatsApp',
       emailBtn: 'Send via Email',
       close: 'Close',
@@ -64,8 +70,11 @@
       submit: 'Enviar solicitud',
       sending: 'Enviando...',
       successTitle: 'Solicitud registrada',
+      confirmedTitle: 'Reserva confirmada',
       refLabel: 'Referencia de su solicitud:',
       successText: '¡Gracias! Nuestro equipo le responderá en menos de 24h para confirmar la disponibilidad. También puede enviarla por WhatsApp o correo:',
+      confirmedText: 'Su alojamiento ha sido confirmado y bloqueado al instante en nuestro calendario. También puede consultar su resumen por WhatsApp o correo:',
+      soldOutTag: 'Completo',
       whatsapp: 'Confirmar por WhatsApp',
       emailBtn: 'Enviar por correo',
       close: 'Cerrar',
@@ -86,8 +95,11 @@
       submit: 'Anfrage senden',
       sending: 'Wird gesendet...',
       successTitle: 'Anfrage registriert',
+      confirmedTitle: 'Buchung bestätigt',
       refLabel: 'Ihre Buchungsreferenz:',
       successText: 'Vielen Dank! Unser Team antwortet innerhalb von 24 Stunden zur Bestätigung der Verfügbarkeit. Sie können Ihre Anfrage auch direkt per WhatsApp oder E-Mail senden:',
+      confirmedText: 'Ihre Unterkunft wurde sofort in unserem Live-Kalender bestätigt. Sie können Ihre Übersicht auch per WhatsApp oder E-Mail abrufen:',
+      soldOutTag: 'Ausgebucht',
       whatsapp: 'Per WhatsApp bestätigen',
       emailBtn: 'Per E-Mail senden',
       close: 'Schließen',
@@ -97,44 +109,44 @@
 
   var OPTIONS_BY_LANG = {
     fr: [
-      { value: 'tente-vue-piscine', label: 'Tente vue piscine · 200 € / nuit' },
-      { value: 'tente-vue-jardin', label: 'Tente vue jardin · 220 € / nuit' },
-      { value: 'tente-triple-vue-jardin', label: 'Tente triple vue jardin · 220 € / nuit' },
-      { value: 'suite-deluxe-baignoire', label: 'Suite Deluxe avec baignoire · 300 € / nuit' },
-      { value: 'chambre-royale-familiale', label: 'Chambre Royale Familiale (Piscine privée) · 420 € / nuit' },
+      { value: 'tente-vue-piscine', baseName: 'Tente vue piscine', label: 'Tente vue piscine · 200 € / nuit' },
+      { value: 'tente-vue-jardin', baseName: 'Tente vue jardin', label: 'Tente vue jardin · 200 € / nuit' },
+      { value: 'tente-triple-vue-jardin', baseName: 'Tente triple vue jardin', label: 'Tente triple vue jardin · 280 € / nuit' },
+      { value: 'suite-deluxe-baignoire', baseName: 'Suite Deluxe avec baignoire', label: 'Suite Deluxe avec baignoire · 300 € / nuit' },
+      { value: 'chambre-royale-familiale', baseName: 'Chambre Royale Familiale (Piscine privée)', label: 'Chambre Royale Familiale (Piscine privée) · 500 € / nuit' },
       { value: 'pass-journee', label: 'Pass Journée · 400 MAD' },
       { value: 'pass-soiree', label: 'Pass Soirée (à partir de 19h) · 550 MAD' },
       { value: 'restaurant', label: 'Table au Restaurant Culinarium' },
       { value: 'experience', label: 'Activité / Expérience dans le désert d’Agafay' }
     ],
     en: [
-      { value: 'tente-vue-piscine', label: 'Pool View Tent · €200 / night' },
-      { value: 'tente-vue-jardin', label: 'Garden View Tent · €220 / night' },
-      { value: 'tente-triple-vue-jardin', label: 'Triple Tent – Garden View · €220 / night' },
-      { value: 'suite-deluxe-baignoire', label: 'Deluxe Suite with Bathtub · €300 / night' },
-      { value: 'chambre-royale-familiale', label: 'Royal Family Suite (Private Pool) · €420 / night' },
+      { value: 'tente-vue-piscine', baseName: 'Pool View Tent', label: 'Pool View Tent · €200 / night' },
+      { value: 'tente-vue-jardin', baseName: 'Garden View Tent', label: 'Garden View Tent · €200 / night' },
+      { value: 'tente-triple-vue-jardin', baseName: 'Triple Tent – Garden View', label: 'Triple Tent – Garden View · €280 / night' },
+      { value: 'suite-deluxe-baignoire', baseName: 'Deluxe Suite with Bathtub', label: 'Deluxe Suite with Bathtub · €300 / night' },
+      { value: 'chambre-royale-familiale', baseName: 'Royal Family Suite (Private Pool)', label: 'Royal Family Suite (Private Pool) · €500 / night' },
       { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
       { value: 'pass-soiree', label: 'Evening Pass (from 7:00 PM) · 550 MAD' },
       { value: 'restaurant', label: 'Table at Culinarium Restaurant' },
       { value: 'experience', label: 'Desert Activity / Experience in Agafay' }
     ],
     es: [
-      { value: 'tente-vue-piscine', label: 'Tienda Vista Piscina · 200 € / noche' },
-      { value: 'tente-vue-jardin', label: 'Tienda Vista Jardín · 220 € / noche' },
-      { value: 'tente-triple-vue-jardin', label: 'Tienda Triple Vista Jardín · 220 € / noche' },
-      { value: 'suite-deluxe-baignoire', label: 'Suite Deluxe con Bañera · 300 € / noche' },
-      { value: 'chambre-royale-familiale', label: 'Habitación Real Familiar (Piscina Privada) · 420 € / noche' },
+      { value: 'tente-vue-piscine', baseName: 'Tienda Vista Piscina', label: 'Tienda Vista Piscina · 200 € / noche' },
+      { value: 'tente-vue-jardin', baseName: 'Tienda Vista Jardín', label: 'Tienda Vista Jardín · 200 € / noche' },
+      { value: 'tente-triple-vue-jardin', baseName: 'Tienda Triple Vista Jardín', label: 'Tienda Triple Vista Jardín · 280 € / noche' },
+      { value: 'suite-deluxe-baignoire', baseName: 'Suite Deluxe con Bañera', label: 'Suite Deluxe con Bañera · 300 € / noche' },
+      { value: 'chambre-royale-familiale', baseName: 'Habitación Real Familiar (Piscina Privada)', label: 'Habitación Real Familiar (Piscina Privada) · 500 € / noche' },
       { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
       { value: 'pass-soiree', label: 'Pase de Noche (desde las 19:00) · 550 MAD' },
       { value: 'restaurant', label: 'Mesa en el Restaurante Culinarium' },
       { value: 'experience', label: 'Actividad / Experiencia en el desierto de Agafay' }
     ],
     de: [
-      { value: 'tente-vue-piscine', label: 'Zelt mit Poolblick · 200 € / Nacht' },
-      { value: 'tente-vue-jardin', label: 'Zelt mit Gartenblick · 220 € / Nacht' },
-      { value: 'tente-triple-vue-jardin', label: 'Dreibett-Zelt mit Gartenblick · 220 € / Nacht' },
-      { value: 'suite-deluxe-baignoire', label: 'Deluxe-Suite mit Badewanne · 300 € / Nacht' },
-      { value: 'chambre-royale-familiale', label: 'Königliches Familienzimmer (Privatpool) · 420 € / Nacht' },
+      { value: 'tente-vue-piscine', baseName: 'Zelt mit Poolblick', label: 'Zelt mit Poolblick · 200 € / Nacht' },
+      { value: 'tente-vue-jardin', baseName: 'Zelt mit Gartenblick', label: 'Zelt mit Gartenblick · 200 € / Nacht' },
+      { value: 'tente-triple-vue-jardin', baseName: 'Dreibett-Zelt mit Gartenblick', label: 'Dreibett-Zelt mit Gartenblick · 280 € / Nacht' },
+      { value: 'suite-deluxe-baignoire', baseName: 'Deluxe-Suite mit Badewanne', label: 'Deluxe-Suite mit Badewanne · 300 € / Nacht' },
+      { value: 'chambre-royale-familiale', baseName: 'Königliches Familienzimmer (Privatpool)', label: 'Königliches Familienzimmer (Privatpool) · 500 € / Nacht' },
       { value: 'pass-journee', label: 'Tagespass (Day Pass) · 400 MAD' },
       { value: 'pass-soiree', label: 'Abendpass (ab 19:00 Uhr) · 550 MAD' },
       { value: 'restaurant', label: 'Tisch im Restaurant Culinarium' },
@@ -219,10 +231,10 @@
       '    <button type="submit" class="abm-btn">' + t.submit + '</button>' +
       '  </form>' +
       '  <div id="abm-success" style="display:none;">' +
-      '    <h4 style="margin:0 0 8px;font-size:20px;">' + t.successTitle + '</h4>' +
+      '    <h4 id="abm-success-title" style="margin:0 0 8px;font-size:20px;">' + t.successTitle + '</h4>' +
       '    <p style="margin:0;font-size:14px;">' + t.refLabel + '</p>' +
       '    <div class="abm-ref" id="abm-ref-code"></div>' +
-      '    <p style="font-size:14px;line-height:1.5;margin-bottom:16px;">' + t.successText + '</p>' +
+      '    <p id="abm-success-text" style="font-size:14px;line-height:1.5;margin-bottom:16px;">' + t.successText + '</p>' +
       '    <a id="abm-wa-link" class="abm-btn abm-btn--alt" target="_blank" rel="noopener noreferrer">' + t.whatsapp + '</a>' +
       '    <a id="abm-mail-link" class="abm-btn">' + t.emailBtn + '</a>' +
       '  </div>' +
@@ -290,9 +302,11 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           lang: LANG,
+          roomId: sel.value,
+          roomsCount: 1,
           serviceType: typeLabel,
           checkIn: checkin,
-          checkOut: checkout,
+          checkOut: checkout === '-' ? '' : checkout,
           adults: Number(adults) || 2,
           children: Number(children) || 0,
           guestName: name,
@@ -305,19 +319,23 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.data && res.data.error || 'Erreur');
         var realRef = res.data.reference || ref;
+        var isConfirmed = Boolean(res.data.beds24Confirmed || res.data.status === 'confirmee');
         var trackingUrl = res.data.trackingUrl || ('/suivi/?ref=' + encodeURIComponent(realRef) + '&token=' + encodeURIComponent(res.data.trackingToken || '') + '&lang=' + LANG);
         var summary =
-          'Demande de réservation Agafay Ecolodge\n' +
+          (isConfirmed ? 'Réservation confirmée Agafay Ecolodge\n' : 'Demande de réservation Agafay Ecolodge\n') +
           'Référence : ' + realRef + '\n' +
           'Prestation : ' + typeLabel + '\n' +
           'Arrivée : ' + checkin + ' | Départ : ' + checkout + '\n' +
           'Voyageurs : ' + adults + ' adulte(s), ' + children + ' enfant(s)\n' +
+          (res.data.reservation && res.data.reservation.estimatedTotal ? 'Total : ' + res.data.reservation.estimatedTotal + '\n' : '') +
           'Nom : ' + name + '\n' +
           'E-mail : ' + email + '\n' +
           'Téléphone : ' + phone + '\n' +
           'Suivi en ligne : ' + trackingUrl + '\n' +
           'Message : ' + msg;
 
+        modal.querySelector('#abm-success-title').textContent = isConfirmed ? t.confirmedTitle : t.successTitle;
+        modal.querySelector('#abm-success-text').textContent = isConfirmed ? t.confirmedText : t.successText;
         modal.querySelector('#abm-ref-code').textContent = realRef;
         var trackEl = modal.querySelector('#abm-track-link');
         if (!trackEl) {
@@ -346,6 +364,38 @@
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = t.submit; }
       });
     });
+    function syncModalAvailability() {
+      var ci = form.checkin.value;
+      var co = form.checkout.value;
+      var ad = form.adults.value || '2';
+      var ch = form.children.value || '0';
+      var url = '/api/availability/?rooms=1&adults=' + encodeURIComponent(ad) + '&children=' + encodeURIComponent(ch);
+      if (ci && co && co > ci) url += '&checkin=' + encodeURIComponent(ci) + '&checkout=' + encodeURIComponent(co);
+      fetch(url, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.rooms) return;
+          var sel = form.type;
+          for (var i = 0; i < sel.options.length; i++) {
+            var optEl = sel.options[i];
+            var meta = OPTIONS[i];
+            var live = data.rooms[optEl.value];
+            if (!meta || !meta.baseName || !live) continue;
+            var priceText = live.totalPriceEur != null && ci && co && co > ci
+              ? (LANG === 'en' ? 'Total €' + live.totalPriceEur : 'Total ' + live.totalPriceEur + ' €')
+              : (LANG === 'en' ? '€' + live.nightlyRateEur + ' / night' : LANG === 'es' ? live.nightlyRateEur + ' € / noche' : LANG === 'de' ? live.nightlyRateEur + ' € / Nacht' : live.nightlyRateEur + ' € / nuit');
+            var statusTag = ci && co && co > ci && !live.available ? ' (' + t.soldOutTag + ')' : '';
+            optEl.textContent = meta.baseName + ' · ' + priceText + statusTag;
+          }
+        })
+        .catch(function () {});
+    }
+
+    form.checkin.addEventListener('change', syncModalAvailability);
+    form.checkout.addEventListener('change', syncModalAvailability);
+    form.adults.addEventListener('change', syncModalAvailability);
+    form.children.addEventListener('change', syncModalAvailability);
+    modal._syncAvailability = syncModalAvailability;
   }
 
   window.openAgafayBooking = function (preset) {
@@ -359,6 +409,7 @@
     var sel = modal.querySelector('#abm-type');
     sel.value = preset || detectDefaultOption();
     modal.classList.add('is-open');
+    if (typeof modal._syncAvailability === 'function') modal._syncAvailability();
   };
 
   document.addEventListener('click', function (e) {

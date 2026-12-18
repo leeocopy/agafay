@@ -72,6 +72,12 @@
       trackBtn: (ref) => `Suivre ma demande en ligne (${ref}) →`,
       doneTitle: (ref) => `Demande enregistrée · Réf. ${ref}`,
       doneBody: (first) => `Merci ${first} ! Notre équipe d’Agafay Ecolodge vous répondra sous 24h pour confirmer votre disponibilité. Vous pouvez envoyer directement votre récapitulatif :`,
+      doneTitleConfirmed: (ref) => `Réservation confirmée · Réf. ${ref}`,
+      doneBodyConfirmed: (first) => `Merci ${first} ! Votre hébergement est immédiatement confirmé et bloqué sur notre calendrier. Vous pouvez retrouver ou partager votre récapitulatif :`,
+      soldOut: "Complet sur ces dates",
+      minStayLabel: (n) => `Min. ${n} nuits`,
+      maxGuestsLabel: (n) => `Max. ${n} pers.`,
+      checkingAvail: "Vérification...",
       waConfirm: "Confirmer sur WhatsApp",
       mailSend: "Envoyer par e-mail",
       waSummaryHead: "Demande de réservation Agafay Ecolodge",
@@ -96,14 +102,14 @@
         "tente-vue-jardin": {
           title: "Tente vue jardin – Salle de bain privée",
           occ: "2 personnes",
-          priceLabel: "220 € / nuit",
+          priceLabel: "200 € / nuit",
           text: "Niché dans un écrin de verdure au calme absolu, ce lodge-tente offre une terrasse ombragée vue jardin, une salle de bain privée et tout le confort éco-luxe de l’oasis.",
           features: ["Salle de bain privée", "Terrasse ombragée vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale", "Blanchisserie"],
         },
         "tente-triple-vue-jardin": {
           title: "Tente triple – Vue jardin & salle de bain privée",
           occ: "2 à 3 personnes",
-          priceLabel: "220 € / nuit",
+          priceLabel: "280 € / nuit",
           text: "Spacieuse tente triple idéale entre amis ou en petite famille, avec vue apaisante sur nos jardins écologiques, salle de bain privée et accès complet à la piscine.",
           features: ["Capacité 3 personnes", "Salle de bain privée", "Terrasse vue jardin", "Climatisation", "Wi-Fi gratuit", "Accès piscine principale"],
         },
@@ -117,7 +123,7 @@
         "chambre-royale-familiale": {
           title: "Chambre Royale Familiale – Piscine privée",
           occ: "2 à 4 personnes",
-          priceLabel: "420 € / nuit",
+          priceLabel: "500 € / nuit",
           text: "Notre hébergement signature : suite familiale spacieuse dotée de sa propre piscine privée, terrasse intime face aux sommets de l’Atlas et service attentionné.",
           features: ["Piscine privée", "Suite familiale spacieuse", "Terrasse face à l’Atlas", "Salle de bain privée", "Climatisation", "Smart TV", "Wi-Fi gratuit"],
         },
@@ -195,6 +201,12 @@
       trackBtn: (ref) => `Track my request online (${ref}) →`,
       doneTitle: (ref) => `Request registered · Ref. ${ref}`,
       doneBody: (first) => `Thank you ${first}! Our Agafay Ecolodge team will reply within 24 hours to confirm availability. You can also send your summary directly:`,
+      doneTitleConfirmed: (ref) => `Booking confirmed · Ref. ${ref}`,
+      doneBodyConfirmed: (first) => `Thank you ${first}! Your accommodation is confirmed and reserved on our live calendar. You can review or share your summary:`,
+      soldOut: "Sold out on these dates",
+      minStayLabel: (n) => `Min. ${n} nights`,
+      maxGuestsLabel: (n) => `Max. ${n} guests`,
+      checkingAvail: "Checking...",
       waConfirm: "Confirm on WhatsApp",
       mailSend: "Send by email",
       waSummaryHead: "Booking Request Agafay Ecolodge",
@@ -219,14 +231,14 @@
         "tente-vue-jardin": {
           title: "Garden View Tent – Private Bathroom",
           occ: "2 guests",
-          priceLabel: "€220 / night",
+          priceLabel: "€200 / night",
           text: "Nestled in a peaceful green oasis, this lodge tent offers a shaded garden-view terrace, private bathroom, and understated eco-luxury comfort.",
           features: ["Private bathroom", "Shaded garden terrace", "Air conditioning", "Free Wi-Fi", "Main pool access", "Laundry service"],
         },
         "tente-triple-vue-jardin": {
           title: "Triple Tent – Garden View & Private Bathroom",
           occ: "2 to 3 guests",
-          priceLabel: "€220 / night",
+          priceLabel: "€280 / night",
           text: "Spacious triple tent ideal for friends or small families, overlooking our organic gardens with a private bathroom and full pool access.",
           features: ["Sleeps up to 3", "Private bathroom", "Garden-view terrace", "Air conditioning", "Free Wi-Fi", "Main pool access"],
         },
@@ -240,7 +252,7 @@
         "chambre-royale-familiale": {
           title: "Royal Family Suite – Private Pool",
           occ: "2 to 4 guests",
-          priceLabel: "€420 / night",
+          priceLabel: "€500 / night",
           text: "Our signature accommodation: spacious family suite with its own private swimming pool, intimate terrace facing the Atlas peaks, and dedicated service.",
           features: ["Private pool", "Spacious family suite", "Atlas mountain terrace", "Private bathroom", "Air conditioning", "Smart TV", "Free Wi-Fi"],
         },
@@ -318,6 +330,12 @@
       trackBtn: (ref) => `Seguir mi solicitud en línea (${ref}) →`,
       doneTitle: (ref) => `Solicitud registrada · Ref. ${ref}`,
       doneBody: (first) => `¡Gracias ${first}! Nuestro equipo de Agafay Ecolodge le responderá en menos de 24h para confirmar disponibilidad. También puede enviar su resumen directamente:`,
+      doneTitleConfirmed: (ref) => `Reserva confirmada · Ref. ${ref}`,
+      doneBodyConfirmed: (first) => `¡Gracias ${first}! Su alojamiento ha sido confirmado y reservado al instante en nuestro calendario. Puede consultar o compartir su resumen:`,
+      soldOut: "Completo en estas fechas",
+      minStayLabel: (n) => `Mín. ${n} noches`,
+      maxGuestsLabel: (n) => `Máx. ${n} pers.`,
+      checkingAvail: "Comprobando...",
       waConfirm: "Confirmar por WhatsApp",
       mailSend: "Enviar por correo",
       waSummaryHead: "Solicitud de reserva Agafay Ecolodge",
@@ -342,14 +360,14 @@
         "tente-vue-jardin": {
           title: "Tienda Vista Jardín – Baño privado",
           occ: "2 personas",
-          priceLabel: "220 € / noche",
+          priceLabel: "200 € / noche",
           text: "Rodeada de calma en nuestro oasis verde, esta tienda lodge ofrece terraza sombreada al jardín, baño privado y todo el confort eco-lujo.",
           features: ["Baño privado", "Terraza sombreada al jardín", "Aire acondicionado", "Wi-Fi gratuito", "Acceso piscina principal", "Lavandería"],
         },
         "tente-triple-vue-jardin": {
           title: "Tienda Triple – Vista jardín y baño privado",
           occ: "2 a 3 personas",
-          priceLabel: "220 € / noche",
+          priceLabel: "280 € / noche",
           text: "Amplia tienda triple ideal para amigos o familias pequeñas, con vistas serenas a nuestros jardines ecológicos, baño privado y acceso completo a la piscina.",
           features: ["Capacidad 3 personas", "Baño privado", "Terraza vista jardín", "Aire acondicionado", "Wi-Fi gratuito", "Acceso piscina principal"],
         },
@@ -363,7 +381,7 @@
         "chambre-royale-familiale": {
           title: "Habitación Real Familiar – Piscina privada",
           occ: "2 a 4 personas",
-          priceLabel: "420 € / noche",
+          priceLabel: "500 € / noche",
           text: "Nuestro alojamiento insignia: amplia suite familiar con piscina privada propia, terraza íntima frente a las cumbres del Atlas y servicio atento.",
           features: ["Piscina privada", "Suite familiar espaciosa", "Terraza frente al Atlas", "Baño privado", "Aire acondicionado", "Smart TV", "Wi-Fi gratuito"],
         },
@@ -441,6 +459,12 @@
       trackBtn: (ref) => `Anfrage online verfolgen (${ref}) →`,
       doneTitle: (ref) => `Anfrage registriert · Ref. ${ref}`,
       doneBody: (first) => `Vielen Dank ${first}! Unser Team der Agafay Ecolodge antwortet innerhalb von 24 Stunden, um die Verfügbarkeit zu bestätigen. Sie können Ihre Zusammenfassung auch direkt senden:`,
+      doneTitleConfirmed: (ref) => `Buchung bestätigt · Ref. ${ref}`,
+      doneBodyConfirmed: (first) => `Vielen Dank ${first}! Ihre Unterkunft wurde sofort in unserem Live-Kalender bestätigt und reserviert. Hier ist Ihre Übersicht:`,
+      soldOut: "Für diese Daten ausgebucht",
+      minStayLabel: (n) => `Mind. ${n} Nächte`,
+      maxGuestsLabel: (n) => `Max. ${n} Pers.`,
+      checkingAvail: "Wird geprüft...",
       waConfirm: "Per WhatsApp bestätigen",
       mailSend: "Per E-Mail senden",
       waSummaryHead: "Buchungsanfrage Agafay Ecolodge",
@@ -465,14 +489,14 @@
         "tente-vue-jardin": {
           title: "Zelt mit Gartenblick – Privates Bad",
           occ: "2 Personen",
-          priceLabel: "220 € / Nacht",
+          priceLabel: "200 € / Nacht",
           text: "Eingebettet in absolute Ruhe inmitten grüner Oasengärten bietet dieses Zelt eine schattige Gartenterrasse, ein privates Bad und diskreten Öko-Luxus.",
           features: ["Privates Bad", "Schattige Gartenterrasse", "Klimaanlage", "Kostenloses WLAN", "Zugang zum Hauptpool", "Wäscheservice"],
         },
         "tente-triple-vue-jardin": {
           title: "Dreibett-Zelt – Gartenblick & privates Bad",
           occ: "2 bis 3 Personen",
-          priceLabel: "220 € / Nacht",
+          priceLabel: "280 € / Nacht",
           text: "Geräumiges Dreibett-Zelt ideal für Freunde oder kleine Familien, mit ruhigem Blick auf unsere ökologischen Gärten, privatem Bad und vollem Poolzugang.",
           features: ["Für bis zu 3 Personen", "Privates Bad", "Terrasse mit Gartenblick", "Klimaanlage", "Kostenloses WLAN", "Zugang zum Hauptpool"],
         },
@@ -486,7 +510,7 @@
         "chambre-royale-familiale": {
           title: "Königliches Familienzimmer – Privatpool",
           occ: "2 bis 4 Personen",
-          priceLabel: "420 € / Nacht",
+          priceLabel: "500 € / Nacht",
           text: "Unsere Signatur-Unterkunft: großzügige Familiensuite mit eigenem Privatpool, intimer Terrasse mit Blick auf das Atlasgebirge und persönlichem Service.",
           features: ["Privatpool", "Großzügige Familiensuite", "Terrasse mit Atlasblick", "Privates Bad", "Klimaanlage", "Smart-TV", "Kostenloses WLAN"],
         },
@@ -512,11 +536,11 @@
   const CURR_UNIT = LANG === 'fr' ? { nuit: '€', mad: 'MAD' } : LANG === 'en' ? { nuit: '€', mad: 'MAD' } : LANG === 'es' ? { nuit: '€', mad: 'MAD' } : { nuit: '€', mad: 'MAD' };
 
   const baseRooms = [
-    { id: "tente-vue-piscine", min: 1, max: 2, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870323.jpg", "/PHOTO/799870468.jpg", "/PHOTO/799870476.jpg"] },
-    { id: "tente-vue-jardin", min: 1, max: 2, price: 220, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870401.jpg", "/PHOTO/799870425.jpg", "/PHOTO/799870479.jpg"] },
-    { id: "tente-triple-vue-jardin", min: 1, max: 3, price: 220, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870451.jpg", "/PHOTO/799870467.jpg", "/PHOTO/799870488.jpg"] },
-    { id: "suite-deluxe-baignoire", min: 1, max: 4, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"] },
-    { id: "chambre-royale-familiale", min: 1, max: 4, price: 420, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870530.jpg", "/PHOTO/799870527.jpg", "/PHOTO/799870537.jpg"] },
+    { id: "tente-vue-piscine", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870323.jpg", "/PHOTO/799870468.jpg", "/PHOTO/799870476.jpg"] },
+    { id: "tente-vue-jardin", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870401.jpg", "/PHOTO/799870425.jpg", "/PHOTO/799870479.jpg"] },
+    { id: "tente-triple-vue-jardin", min: 1, max: 4, price: 280, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870451.jpg", "/PHOTO/799870467.jpg", "/PHOTO/799870488.jpg"] },
+    { id: "suite-deluxe-baignoire", min: 1, max: 2, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"] },
+    { id: "chambre-royale-familiale", min: 1, max: 3, price: 500, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870530.jpg", "/PHOTO/799870527.jpg", "/PHOTO/799870537.jpg"] },
     { id: "pass-journee", min: 1, max: 4, price: 400, currency: "MAD", perNight: false, extra: 2, photos: ["/PHOTO/799870495.jpg", "/PHOTO/799870546.jpg", "/PHOTO/799870556.jpg"] },
     { id: "pass-soiree", min: 1, max: 4, price: 550, currency: "MAD", perNight: false, extra: 2, photos: ["/PHOTO/799870558.jpg", "/PHOTO/799870559.jpg", "/PHOTO/799885023.jpg"] },
   ];
@@ -539,8 +563,12 @@
     guestOpen: false,
     summaryOpen: false,
     done: false,
+    doneConfirmed: false,
     refCode: "",
     guestData: {},
+    liveAvail: {},
+    availLoading: false,
+    availSeq: 0,
   };
 
   let prefilledFromQuery = false;
@@ -614,14 +642,68 @@
     const t = totalGuests();
     return `${t} ${t > 1 ? T.adultMany : T.adultOne}`;
   }
+  function formatNightlyRate(rate) {
+    if (LANG === "en") return `€${rate} / ${T.nightOne}`;
+    return `${rate} € / ${T.nightOne}`;
+  }
+  function liveInfoFor(room) {
+    return room && room.perNight && state.liveAvail ? state.liveAvail[room.id] || null : null;
+  }
+  function effectiveRateLabel(room) {
+    if (!room.perNight) return room.priceLabel;
+    const live = liveInfoFor(room);
+    if (live && live.nightlyRateEur) return formatNightlyRate(live.nightlyRateEur);
+    return room.priceLabel;
+  }
   function stayTotal(room) {
     if (!state.arrival) return null;
     if (!room.perNight) {
       return `${room.price * totalGuests()} ${room.currency}`;
     }
     if (!state.departure) return null;
+    const live = liveInfoFor(room);
+    if (live && typeof live.totalPriceEur === "number") {
+      return `${live.totalPriceEur} ${room.currency}`;
+    }
     const nights = nightsBetween(state.arrival, state.departure);
-    return `${room.price * nights * state.rooms.length} ${room.currency}`;
+    const rate = live && live.nightlyRateEur ? live.nightlyRateEur : room.price;
+    return `${rate * nights * state.rooms.length} ${room.currency}`;
+  }
+  function unavailTextFor(live) {
+    if (!live || live.available) return "";
+    if (live.reason === "min_stay") return T.minStayLabel(live.minStay || 2);
+    if (live.reason === "max_guests") return T.maxGuestsLabel(live.maxPeople || 2);
+    return T.soldOut;
+  }
+  async function refreshLiveAvailability() {
+    const seq = ++state.availSeq;
+    state.availLoading = true;
+    try {
+      const qs = new URLSearchParams();
+      if (state.arrival && state.departure && state.departure > state.arrival) {
+        qs.set("checkin", state.arrival);
+        qs.set("checkout", state.departure);
+      }
+      qs.set("rooms", String(state.rooms.length));
+      qs.set("adults", String(totalGuests()));
+      qs.set("children", String(state.children || 0));
+      const resp = await fetch(`/api/availability/?${qs.toString()}`, { cache: "no-store" });
+      const data = await resp.json();
+      if (seq !== state.availSeq) return;
+      if (data && data.rooms) {
+        state.liveAvail = data.rooms;
+        if (state.selectedRoom) {
+          const pickedLive = state.liveAvail[state.selectedRoom];
+          if (pickedLive && !pickedLive.available && state.checked && state.arrival && state.departure) {
+            state.selectedRoom = null;
+          }
+        }
+      }
+    } catch {}
+    if (seq === state.availSeq) {
+      state.availLoading = false;
+      renderWidget();
+    }
   }
   function updateQuickBar() {
     const qaDay = document.getElementById("qaDay");
@@ -695,7 +777,7 @@
     let doneHtml = "";
     if (state.done && pickedRoom) {
       const g = state.guestData;
-      const tot = stayTotal(pickedRoom) || pickedRoom.priceLabel;
+      const tot = stayTotal(pickedRoom) || effectiveRateLabel(pickedRoom);
       const summaryTxt =
         `${T.waSummaryHead}\n` +
         `${T.waRef} : ${state.refCode}\n` +
@@ -713,8 +795,8 @@
         "&body=" + encodeURIComponent(summaryTxt);
       doneHtml = `
         <div class="done">
-          <h3>${T.doneTitle(state.refCode)}</h3>
-          <p>${T.doneBody(g.first || "")}</p>
+          <h3>${state.doneConfirmed ? T.doneTitleConfirmed(state.refCode) : T.doneTitle(state.refCode)}</h3>
+          <p>${state.doneConfirmed ? T.doneBodyConfirmed(g.first || "") : T.doneBody(g.first || "")}</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;background:#2d5a3d !important;">${T.waConfirm}</a>
             <a href="${mailUrl}" class="primary" style="display:inline-block;padding:12px 22px;text-decoration:none;">${T.mailSend}</a>
@@ -767,7 +849,19 @@
         <div class="collapse-body">
           <div class="offer-info"><span>${guestsLabel()} · ${T.offersCount}</span></div>
           ${rooms.map((room) => {
+            const live = liveInfoFor(room);
+            const rateLabel = effectiveRateLabel(room);
             const tot = stayTotal(room);
+            const hasLiveStatus = Boolean(room.perNight && ready && state.checked && live);
+            const isUnavailable = Boolean(hasLiveStatus && !live.available);
+            const unavailMsg = isUnavailable ? unavailTextFor(live) : "";
+            const btnLabel = isUnavailable
+              ? unavailMsg
+              : state.availLoading && room.perNight && ready && state.checked
+                ? T.checkingAvail
+                : state.checked && ready
+                  ? T.pickSelect
+                  : T.pickVerify;
             return `
               <article class="room" data-room-id="${room.id}">
                 <div class="room-photo" data-gallery="${room.id}">
@@ -776,14 +870,14 @@
                 </div>
                 <div class="room-copy">
                   <h3>${room.title}</h3>
-                  <div class="meta"><span>${T.capacity} : ${room.occ}</span><span>${T.rate} : ${room.priceLabel}</span></div>
+                  <div class="meta"><span>${T.capacity} : ${room.occ}</span><span>${T.rate} : ${rateLabel}</span>${unavailMsg ? `<span style="color:#9e2a2b;font-weight:600">${unavailMsg}</span>` : ""}</div>
                   <p>${room.text}</p>
                   <button class="details" type="button" data-details="${room.id}">${T.featuresBtn}</button>
                   <ul class="features" id="feat-${room.id}">${room.features.map((f) => `<li>${f}</li>`).join("")}</ul>
                 </div>
                 <div class="room-side">
-                  <div class="price">${tot && state.checked ? `${T.totalWord} <strong>${tot}</strong>` : `<strong>${room.priceLabel}</strong>`}</div>
-                  <button type="button" data-pick="${room.id}">${state.checked && ready ? T.pickSelect : T.pickVerify}</button>
+                  <div class="price">${tot && state.checked ? `${T.totalWord} <strong>${tot}</strong>` : `<strong>${rateLabel}</strong>`}</div>
+                  <button type="button" data-pick="${room.id}" ${isUnavailable ? "disabled" : ""}>${btnLabel}</button>
                 </div>
               </article>
             `;
@@ -825,7 +919,7 @@
                 <tr><th>${T.departure}</th><td>${state.departure || "–"}</td></tr>
                 <tr><th>${T.guests}</th><td>${guestsLabel()}</td></tr>
                 <tr><th>${T.service}</th><td>${pickedRoom ? pickedRoom.title : "–"}</td></tr>
-                <tr><th>${T.estimate}</th><td>${pickedRoom ? (stayTotal(pickedRoom) || pickedRoom.priceLabel) : "–"}</td></tr>
+                <tr><th>${T.estimate}</th><td>${pickedRoom ? (stayTotal(pickedRoom) || effectiveRateLabel(pickedRoom)) : "–"}</td></tr>
               </table>
               <p style="text-align:right"><button class="primary" type="button" id="bookNow">${T.confirmBtn}</button></p>
             </div>
@@ -848,16 +942,19 @@
         e.stopPropagation();
         state.rooms[Number(btn.dataset.room)].adults = Number(btn.dataset.adults);
         renderWidget();
+        refreshLiveAvailability();
       });
     });
     document.getElementById("addRoom")?.addEventListener("click", () => {
       if (state.rooms.length < 3) state.rooms.push({ adults: 2 });
       renderWidget();
+      refreshLiveAvailability();
     });
     document.querySelectorAll("[data-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.rooms.splice(Number(btn.dataset.remove), 1);
         renderWidget();
+        refreshLiveAvailability();
       });
     });
     document.getElementById("prevMonth")?.addEventListener("click", () => {
@@ -882,6 +979,7 @@
     document.getElementById("goRoom")?.addEventListener("click", () => {
       state.checked = true;
       renderWidget();
+      refreshLiveAvailability();
       document.getElementById("rooms").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     document.querySelectorAll("[data-details]").forEach((btn) => {
@@ -938,6 +1036,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             lang: LANG,
+            roomId: room ? room.id : "",
+            roomsCount: state.rooms.length || 1,
             serviceType: room ? room.title : T.defaultService,
             checkIn: state.arrival || "",
             checkOut: state.departure || "",
@@ -948,12 +1048,20 @@
             guestPhone: guest.phone || "",
             country: guest.country || "",
             message: guest.note || "",
-            estimatedTotal: room ? (stayTotal(room) || room.priceLabel) : ""
+            estimatedTotal: room ? (stayTotal(room) || effectiveRateLabel(room)) : ""
           })
         });
         const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || T.serverError);
+        if (!resp.ok) {
+          if (resp.status === 409) {
+            state.selectedRoom = null;
+            state.summaryOpen = false;
+            refreshLiveAvailability();
+          }
+          throw new Error(data.error || T.serverError);
+        }
         state.refCode = data.reference;
+        state.doneConfirmed = Boolean(data.beds24Confirmed || data.status === "confirmee");
         state.trackingUrl = (data.trackingUrl || `/suivi/?ref=${encodeURIComponent(data.reference)}&token=${encodeURIComponent(data.trackingToken || "")}`) + `&lang=${LANG}`;
         state.done = true;
         renderWidget();
@@ -989,6 +1097,7 @@
       state.departure = null;
     }
     renderWidget();
+    refreshLiveAvailability();
   }
 
   let gallery = { photos: [], index: 0 };
@@ -1021,6 +1130,7 @@
   });
 
   renderWidget();
+  refreshLiveAvailability();
   if (prefilledFromQuery) {
     setTimeout(() => {
       document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });

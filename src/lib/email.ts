@@ -46,9 +46,11 @@ const GUEST_COPY: Record<
   SupportedLang,
   {
     subjectNew: (ref: string) => string;
+    subjectConfirmed: (ref: string) => string;
     subjectStatus: (ref: string, status: string) => string;
     greeting: (name: string) => string;
     introNew: string;
+    introConfirmed: string;
     introStatus: (status: string) => string;
     trackCta: string;
     footer: string;
@@ -56,40 +58,52 @@ const GUEST_COPY: Record<
 > = {
   fr: {
     subjectNew: (ref) => `Votre demande de réservation ${ref} — Agafay Ecolodge`,
+    subjectConfirmed: (ref) => `Confirmation de votre réservation ${ref} — Agafay Ecolodge`,
     subjectStatus: (ref, st) => `Mise à jour de votre demande ${ref} : ${st} — Agafay Ecolodge`,
     greeting: (n) => `Bonjour ${n},`,
     introNew:
       'Nous avons bien enregistré votre demande de réservation à Agafay Ecolodge. Notre équipe vérifie la disponibilité et vous répondra sous 24 heures.',
+    introConfirmed:
+      'Votre réservation à Agafay Ecolodge est confirmée immédiatement. Vous trouverez ci-dessous le récapitulatif de votre séjour.',
     introStatus: (st) => `Le statut de votre demande de réservation est désormais : ${st}.`,
     trackCta: 'Suivre ma demande en ligne',
     footer: 'Agafay Ecolodge · Désert d’Agafay, Marrakech · +212 666 56 38 71',
   },
   en: {
     subjectNew: (ref) => `Your booking request ${ref} — Agafay Ecolodge`,
+    subjectConfirmed: (ref) => `Booking confirmed ${ref} — Agafay Ecolodge`,
     subjectStatus: (ref, st) => `Update on your booking request ${ref}: ${st} — Agafay Ecolodge`,
     greeting: (n) => `Hello ${n},`,
     introNew:
       'We have received your booking request at Agafay Ecolodge. Our team is checking availability and will reply within 24 hours.',
+    introConfirmed:
+      'Your booking at Agafay Ecolodge is confirmed. Here is the summary of your stay.',
     introStatus: (st) => `Your booking request status has been updated to: ${st}.`,
     trackCta: 'Track my request online',
     footer: 'Agafay Ecolodge · Agafay Desert, Marrakech · +212 666 56 38 71',
   },
   es: {
     subjectNew: (ref) => `Su solicitud de reserva ${ref} — Agafay Ecolodge`,
+    subjectConfirmed: (ref) => `Reserva confirmada ${ref} — Agafay Ecolodge`,
     subjectStatus: (ref, st) => `Actualización de su solicitud ${ref}: ${st} — Agafay Ecolodge`,
     greeting: (n) => `Hola ${n},`,
     introNew:
       'Hemos registrado su solicitud de reserva en Agafay Ecolodge. Nuestro equipo comprobará la disponibilidad y le responderá en menos de 24 horas.',
+    introConfirmed:
+      'Su reserva en Agafay Ecolodge ha sido confirmada al instante. A continuación encontrará el resumen de su estancia.',
     introStatus: (st) => `El estado de su solicitud de reserva es ahora: ${st}.`,
     trackCta: 'Seguir mi solicitud en línea',
     footer: 'Agafay Ecolodge · Desierto de Agafay, Marrakech · +212 666 56 38 71',
   },
   de: {
     subjectNew: (ref) => `Ihre Buchungsanfrage ${ref} — Agafay Ecolodge`,
+    subjectConfirmed: (ref) => `Buchungsbestätigung ${ref} — Agafay Ecolodge`,
     subjectStatus: (ref, st) => `Status-Update zu Ihrer Anfrage ${ref}: ${st} — Agafay Ecolodge`,
     greeting: (n) => `Hallo ${n},`,
     introNew:
       'Wir haben Ihre Buchungsanfrage bei Agafay Ecolodge erhalten. Unser Team prüft die Verfügbarkeit und meldet sich innerhalb von 24 Stunden.',
+    introConfirmed:
+      'Ihre Buchung im Agafay Ecolodge wurde sofort bestätigt. Unten finden Sie Ihre Aufenthaltsübersicht.',
     introStatus: (st) => `Der Status Ihrer Buchungsanfrage lautet jetzt: ${st}.`,
     trackCta: 'Meine Anfrage online verfolgen',
     footer: 'Agafay Ecolodge · Agafay-Wüste, Marrakesch · +212 666 56 38 71',
@@ -208,12 +222,14 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
   const copy = GUEST_COPY[rec.lang] || GUEST_COPY.fr;
   const trackingUrl = buildTrackingUrl(rec);
   const statusLabel = (STATUS_LABELS[rec.lang] || STATUS_LABELS.fr)[rec.status];
+  const isConfirmed = rec.status === 'confirmee';
+  const introText = isConfirmed ? copy.introConfirmed : copy.introNew;
 
   const guestHtml = `
     <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#1f2421;background:#f7f5f0;padding:32px;border-radius:12px;">
       <p style="letter-spacing:0.18em;font-size:12px;text-transform:uppercase;color:#8c7355;margin:0 0 8px;">Agafay Ecolodge</p>
       <h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">${copy.greeting(rec.guestName)}</h1>
-      <p style="font-family:sans-serif;font-size:15px;line-height:1.6;">${copy.introNew}</p>
+      <p style="font-family:sans-serif;font-size:15px;line-height:1.6;">${introText}</p>
       <div style="background:#ffffff;border:1px solid #e6dfd3;border-radius:8px;padding:18px;margin:20px 0;font-family:sans-serif;font-size:14px;line-height:1.7;">
         <strong>Référence :</strong> ${rec.reference}<br/>
         <strong>Statut :</strong> ${statusLabel}<br/>
@@ -229,37 +245,42 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
     </div>
   `;
 
-  const guestText = `${copy.greeting(rec.guestName)}\n\n${copy.introNew}\n\nRef: ${rec.reference}\nPrestation: ${rec.serviceType}\nDates: ${rec.checkIn}${rec.checkOut ? ' -> ' + rec.checkOut : ''}\nSuivi: ${trackingUrl}\n\n${copy.footer}`;
+  const guestText = `${copy.greeting(rec.guestName)}\n\n${introText}\n\nRef: ${rec.reference}\nStatut: ${statusLabel}\nPrestation: ${rec.serviceType}\nDates: ${rec.checkIn}${rec.checkOut ? ' -> ' + rec.checkOut : ''}\nSuivi: ${trackingUrl}\n\n${copy.footer}`;
+
+  const beds24Badge = rec.beds24BookingIds?.length
+    ? `<li><strong>Beds24 Confirmed ID :</strong> ${rec.beds24BookingIds.join(', ')}</li>`
+    : '';
 
   const teamHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#1f2421;">
-      <h2>Nouvelle demande de réservation — ${rec.reference}</h2>
+      <h2>${isConfirmed ? 'Réservation confirmée (Beds24)' : 'Nouvelle demande de réservation'} — ${rec.reference}</h2>
       <ul>
         <li><strong>Client :</strong> ${rec.guestName} (${rec.guestEmail} / ${rec.guestPhone})</li>
         <li><strong>Langue :</strong> ${rec.lang.toUpperCase()}</li>
         <li><strong>Prestation :</strong> ${rec.serviceType}</li>
         <li><strong>Dates :</strong> ${rec.checkIn}${rec.checkOut ? ` au ${rec.checkOut}` : ''}</li>
         <li><strong>Voyageurs :</strong> ${rec.adults} adulte(s), ${rec.children} enfant(s)</li>
-        ${rec.estimatedTotal ? `<li><strong>Estimation :</strong> ${rec.estimatedTotal}</li>` : ''}
+        ${rec.estimatedTotal ? `<li><strong>Montant :</strong> ${rec.estimatedTotal}</li>` : ''}
+        ${beds24Badge}
         ${rec.message ? `<li><strong>Message :</strong> ${rec.message}</li>` : ''}
       </ul>
       <p><a href="${SITE_URL}/admin/">Ouvrir le tableau de bord Admin</a></p>
     </div>
   `;
 
-  const teamText = `Nouvelle demande ${rec.reference} | ${rec.guestName} (${rec.guestEmail}, ${rec.guestPhone}) | ${rec.serviceType} | ${rec.checkIn} ${rec.checkOut} | Admin: ${SITE_URL}/admin/`;
+  const teamText = `${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'} ${rec.reference} | ${rec.guestName} (${rec.guestEmail}, ${rec.guestPhone}) | ${rec.serviceType} | ${rec.checkIn} ${rec.checkOut} | Admin: ${SITE_URL}/admin/`;
 
   await Promise.all([
     sendRawEmail({
       to: rec.guestEmail,
-      subject: copy.subjectNew(rec.reference),
+      subject: isConfirmed ? copy.subjectConfirmed(rec.reference) : copy.subjectNew(rec.reference),
       html: guestHtml,
       text: guestText,
       reference: rec.reference,
     }),
     sendRawEmail({
       to: TEAM_EMAIL,
-      subject: `[Nouvelle demande] ${rec.reference} — ${rec.guestName} (${rec.serviceType})`,
+      subject: `[${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'}] ${rec.reference} — ${rec.guestName} (${rec.serviceType})`,
       html: teamHtml,
       text: teamText,
       reference: rec.reference,
@@ -277,7 +298,7 @@ export async function sendReservationStatusEmail(rec: ReservationRecord): Promis
       <p style="letter-spacing:0.18em;font-size:12px;text-transform:uppercase;color:#8c7355;margin:0 0 8px;">Agafay Ecolodge</p>
       <h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">${copy.greeting(rec.guestName)}</h1>
       <p style="font-family:sans-serif;font-size:15px;line-height:1.6;">${copy.introStatus(statusLabel)}</p>
-      ${rec.adminNote ? `<p style="font-family:sans-serif;font-size:14px;background:#fff;padding:14px;border-left:3px solid #c6a87c;border-radius:4px;">${rec.adminNote}</p>` : ''}
+      ${rec.adminNote ? `<p style="font-family:sans-serif;font-size:14px;background:#fff;padding:14px;border:1px solid #e6dfd3;border-radius:8px;">${rec.adminNote}</p>` : ''}
       <p style="text-align:center;margin:24px 0;">
         <a href="${trackingUrl}" style="display:inline-block;background:#1f2421;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:999px;font-family:sans-serif;font-size:14px;">${copy.trackCta}</a>
       </p>
