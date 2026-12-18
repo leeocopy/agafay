@@ -489,6 +489,68 @@ export async function getLiveAvailability(params: {
   };
 }
 
+export async function getCalendarSoldOutDates(params: {
+  startDate: string;
+  endDate: string;
+  roomsCount?: number;
+  lodgeId?: LodgeSlug | null;
+}): Promise<{ source: 'beds24' | 'fallback'; soldOutDates: string[] }> {
+  if (!isBeds24Configured() || !isValidIsoDate(params.startDate) || !isValidIsoDate(params.endDate) || params.endDate < params.startDate) {
+    return { source: 'fallback', soldOutDates: [] };
+  }
+
+  const roomsCount = Math.max(1, Number(params.roomsCount) || 1);
+  const lodgesToCheck = params.lodgeId && LODGE_ROOM_MAP[params.lodgeId]
+    ? [LODGE_ROOM_MAP[params.lodgeId]]
+    : ALL_LODGES;
+  const qs = new URLSearchParams();
+  for (const meta of lodgesToCheck) {
+    qs.append('roomId', String(meta.beds24RoomId));
+  }
+  qs.set('startDate', params.startDate);
+  qs.set('endDate', params.endDate);
+  qs.set('includeNumAvail', 'true');
+
+  const res = await beds24Fetch(`/inventory/rooms/calendar?${qs.toString()}`);
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`Beds24 calendar dates failed (${res.status}): ${text.slice(0, 200)}`);
+  }
+
+  const payload = (await res.json()) as { success?: boolean; data?: CalendarRoomData[] };
+  if (!Array.isArray(payload.data)) {
+    throw new Error('Beds24 calendar dates returned invalid payload');
+  }
+
+  const dayMaps = new Map<number, Map<string, CalendarSpan>>();
+  for (const item of payload.data) {
+    dayMaps.set(Number(item.roomId), expandCalendarToDayMap(item.calendar || []));
+  }
+
+  const soldOutDates: string[] = [];
+  let cursor = params.startDate;
+  let guard = 0;
+  while (cursor <= params.endDate && guard < 100) {
+    let anyAvailable = false;
+    for (const meta of lodgesToCheck) {
+      const span = dayMaps.get(meta.beds24RoomId)?.get(cursor);
+      const isBlackout = span?.override === 'blackout' || span?.override === 'closed';
+      const avail = span && typeof span.numAvail === 'number' ? Math.max(0, span.numAvail) : 0;
+      if (!isBlackout && avail >= roomsCount) {
+        anyAvailable = true;
+        break;
+      }
+    }
+    if (!anyAvailable) {
+      soldOutDates.push(cursor);
+    }
+    cursor = addDaysIso(cursor, 1);
+    guard += 1;
+  }
+
+  return { source: 'beds24', soldOutDates };
+}
+
 function splitGuestName(fullName: string): { firstName: string; lastName: string } {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return { firstName: 'Client', lastName: 'Agafay' };

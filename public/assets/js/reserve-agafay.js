@@ -34,6 +34,7 @@
       addRoom: "+ Ajouter un hébergement",
       removeRoom: "Retirer",
       available: "Disponible",
+      soldOutLegend: "Complet",
       yourSelection: "Votre sélection",
       chooseAccommodation: "Choisir l’hébergement",
       step2Title: "2. Hébergements &amp; Pass Agafay",
@@ -163,6 +164,7 @@
       addRoom: "+ Add an accommodation",
       removeRoom: "Remove",
       available: "Available",
+      soldOutLegend: "Sold out",
       yourSelection: "Your selection",
       chooseAccommodation: "Choose accommodation",
       step2Title: "2. Accommodations &amp; Agafay Passes",
@@ -292,6 +294,7 @@
       addRoom: "+ Añadir un alojamiento",
       removeRoom: "Eliminar",
       available: "Disponible",
+      soldOutLegend: "Completo",
       yourSelection: "Su selección",
       chooseAccommodation: "Elegir alojamiento",
       step2Title: "2. Alojamientos &amp; Pases Agafay",
@@ -421,6 +424,7 @@
       addRoom: "+ Unterkunft hinzufügen",
       removeRoom: "Entfernen",
       available: "Verfügbar",
+      soldOutLegend: "Ausgebucht",
       yourSelection: "Ihre Auswahl",
       chooseAccommodation: "Unterkunft wählen",
       step2Title: "2. Unterkünfte &amp; Agafay Pässe",
@@ -569,6 +573,9 @@
     liveAvail: {},
     availLoading: false,
     availSeq: 0,
+    soldOutDates: {},
+    calSeq: 0,
+    calLoadedKey: "",
   };
 
   let prefilledFromQuery = false;
@@ -576,9 +583,14 @@
     const qp = new URLSearchParams(window.location.search);
     const qpIn = qp.get("checkin");
     const qpOut = qp.get("checkout");
+    const qpRoom = qp.get("room");
     const qpRooms = Math.min(3, Math.max(1, parseInt(qp.get("rooms") || "1", 10) || 1));
     const qpAdults = Math.min(12, Math.max(1, parseInt(qp.get("adults") || "2", 10) || 2));
     const qpChildren = Math.min(8, Math.max(0, parseInt(qp.get("children") || "0", 10) || 0));
+
+    if (qpRoom && baseRooms.some((r) => r.id === qpRoom)) {
+      state.selectedRoom = qpRoom;
+    }
 
     if (qp.has("adults") || qp.has("rooms") || qp.has("children")) {
       const nextRooms = [];
@@ -705,6 +717,52 @@
       renderWidget();
     }
   }
+  function visibleRange() {
+    const startDt = new Date(state.view.getFullYear(), state.view.getMonth(), 1);
+    const nextEnd = new Date(state.view.getFullYear(), state.view.getMonth() + 2, 0);
+    const todayStr = iso(today);
+    const startIso = iso(startDt);
+    return {
+      startDate: startIso < todayStr ? todayStr : startIso,
+      endDate: iso(nextEnd),
+    };
+  }
+  function hasSoldOutNightBetween(arrivalIso, depIso) {
+    if (!arrivalIso || !depIso || depIso <= arrivalIso) return false;
+    const keys = Object.keys(state.soldOutDates || {});
+    for (let i = 0; i < keys.length; i++) {
+      const d = keys[i];
+      if (state.soldOutDates[d] && d >= arrivalIso && d < depIso) {
+        return true;
+      }
+    }
+    return false;
+  }
+  async function refreshCalendarSoldOut(force) {
+    const range = visibleRange();
+    const roomsCount = state.rooms.length || 1;
+    const key = `${range.startDate}|${range.endDate}|${roomsCount}`;
+    if (!force && state.calLoadedKey === key) return;
+    const seq = ++state.calSeq;
+    try {
+      const qs = new URLSearchParams({
+        mode: "calendar",
+        startDate: range.startDate,
+        endDate: range.endDate,
+        rooms: String(roomsCount),
+      });
+      const resp = await fetch(`/api/availability/?${qs.toString()}`, { cache: "no-store" });
+      const data = await resp.json();
+      if (seq !== state.calSeq) return;
+      if (data && Array.isArray(data.soldOutDates)) {
+        const nextMap = {};
+        data.soldOutDates.forEach((d) => { nextMap[d] = true; });
+        state.soldOutDates = nextMap;
+        state.calLoadedKey = key;
+        renderWidget();
+      }
+    } catch {}
+  }
   function updateQuickBar() {
     const qaDay = document.getElementById("qaDay");
     const qaMonth = document.getElementById("qaMonth");
@@ -730,14 +788,31 @@
     for (let d = 1; d <= count; d++) {
       const value = iso(new Date(y, m, d));
       const past = isPast(value);
+      const isSoldOut = Boolean(state.soldOutDates && state.soldOutDates[value]);
       const classes = ["day"];
       let disabled = past;
       if (past) {
         classes.push("disabled");
       } else if (state.arrival && !state.departure) {
-        if (value === state.arrival) classes.push("selected");
-        else if (value > state.arrival) classes.push("bookable");
-        else { classes.push("disabled"); disabled = true; }
+        if (value === state.arrival) {
+          classes.push("selected");
+          if (isSoldOut) classes.push("soldout");
+        } else if (value > state.arrival) {
+          if (hasSoldOutNightBetween(state.arrival, value)) {
+            classes.push(isSoldOut ? "soldout" : "disabled");
+            disabled = true;
+          } else if (isSoldOut) {
+            classes.push("soldout", "bookable");
+          } else {
+            classes.push("bookable");
+          }
+        } else {
+          classes.push(isSoldOut ? "soldout" : "disabled");
+          disabled = true;
+        }
+      } else if (isSoldOut) {
+        classes.push("soldout");
+        disabled = true;
       } else {
         classes.push("bookable");
       }
@@ -837,6 +912,7 @@
             <button class="nav next" type="button" id="nextMonth" aria-label="${T.nextMonth}">›</button>
             <div class="legend">
               <span><i class="g"></i>${T.available}</span>
+              <span><i class="r"></i>${T.soldOutLegend}</span>
               <span><i class="b"></i>${T.yourSelection}</span>
             </div>
           </div>
@@ -949,12 +1025,14 @@
       if (state.rooms.length < 3) state.rooms.push({ adults: 2 });
       renderWidget();
       refreshLiveAvailability();
+      refreshCalendarSoldOut();
     });
     document.querySelectorAll("[data-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.rooms.splice(Number(btn.dataset.remove), 1);
         renderWidget();
         refreshLiveAvailability();
+        refreshCalendarSoldOut();
       });
     });
     document.getElementById("prevMonth")?.addEventListener("click", () => {
@@ -962,15 +1040,18 @@
       const min = new Date(today.getFullYear(), today.getMonth(), 1);
       state.view = prev < min ? min : prev;
       renderWidget();
+      refreshCalendarSoldOut();
     });
     document.getElementById("nextMonth")?.addEventListener("click", () => {
       state.view = new Date(state.view.getFullYear(), state.view.getMonth() + 1, 1);
       renderWidget();
+      refreshCalendarSoldOut();
     });
     document.querySelectorAll("[data-month]").forEach((sel) => {
       sel.addEventListener("change", () => {
         state.view = parse(sel.value);
         renderWidget();
+        refreshCalendarSoldOut();
       });
     });
     document.querySelectorAll(".day[data-date]").forEach((btn) => {
@@ -1085,14 +1166,18 @@
 
   function chooseDate(value) {
     if (isPast(value)) return;
+    const isSoldOut = Boolean(state.soldOutDates && state.soldOutDates[value]);
     if (!state.arrival || state.departure) {
+      if (isSoldOut) return;
       state.arrival = value;
       state.departure = null;
       state.checked = false;
     } else if (value > state.arrival) {
+      if (hasSoldOutNightBetween(state.arrival, value)) return;
       state.departure = value;
       state.checked = true;
     } else {
+      if (isSoldOut) return;
       state.arrival = value;
       state.departure = null;
     }
@@ -1131,9 +1216,13 @@
 
   renderWidget();
   refreshLiveAvailability();
+  refreshCalendarSoldOut();
   if (prefilledFromQuery) {
     setTimeout(() => {
-      document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 200);
+      const targetId = state.selectedRoom
+        ? `[data-room-id="${state.selectedRoom}"]`
+        : "#rooms";
+      document.querySelector(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 250);
   }
 })();

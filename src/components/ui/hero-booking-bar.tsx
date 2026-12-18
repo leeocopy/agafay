@@ -9,13 +9,103 @@ interface HeroBookingBarProps {
   lang?: BookingLang;
 }
 
-type OpenPanel = 'arrival' | 'departure' | 'guests' | null;
+type OpenPanel = 'arrival' | 'departure' | 'room' | 'guests' | null;
+
+type HeroRoomSlug =
+  | 'tente-vue-piscine'
+  | 'tente-vue-jardin'
+  | 'tente-triple-vue-jardin'
+  | 'suite-deluxe-baignoire'
+  | 'chambre-royale-familiale';
+
+interface HeroRoomInfo {
+  id: HeroRoomSlug;
+  defaultRateEur: number;
+  maxPeople: number;
+  names: Record<BookingLang, string>;
+}
+
+const HERO_ROOMS: HeroRoomInfo[] = [
+  {
+    id: 'tente-vue-piscine',
+    defaultRateEur: 200,
+    maxPeople: 3,
+    names: {
+      fr: 'Tente vue piscine',
+      en: 'Pool View Tent',
+      es: 'Tienda Vista Piscina',
+      de: 'Zelt mit Poolblick',
+    },
+  },
+  {
+    id: 'tente-vue-jardin',
+    defaultRateEur: 200,
+    maxPeople: 3,
+    names: {
+      fr: 'Tente vue jardin',
+      en: 'Garden View Tent',
+      es: 'Tienda Vista Jardín',
+      de: 'Zelt mit Gartenblick',
+    },
+  },
+  {
+    id: 'tente-triple-vue-jardin',
+    defaultRateEur: 280,
+    maxPeople: 4,
+    names: {
+      fr: 'Tente triple vue jardin',
+      en: 'Triple Tent – Garden View',
+      es: 'Tienda Triple Jardín',
+      de: 'Dreibett-Zelt Gartenblick',
+    },
+  },
+  {
+    id: 'suite-deluxe-baignoire',
+    defaultRateEur: 300,
+    maxPeople: 2,
+    names: {
+      fr: 'Suite Deluxe baignoire',
+      en: 'Deluxe Suite Bathtub',
+      es: 'Suite Deluxe Bañera',
+      de: 'Deluxe-Suite Badewanne',
+    },
+  },
+  {
+    id: 'chambre-royale-familiale',
+    defaultRateEur: 500,
+    maxPeople: 3,
+    names: {
+      fr: 'Chambre Royale Familiale',
+      en: 'Royal Family Suite',
+      es: 'Habitación Real Familiar',
+      de: 'Königliches Familienzimmer',
+    },
+  },
+];
+
+interface LiveRoomAvail {
+  available: boolean;
+  nightlyRateEur: number;
+  totalPriceEur: number | null;
+  minStay: number;
+  maxPeople: number;
+  reason: 'sold_out' | 'insufficient_units' | 'min_stay' | 'max_guests' | null;
+}
 
 const COPY: Record<
   BookingLang,
   {
     arrival: string;
     departure: string;
+    roomLabel: string;
+    allRooms: string;
+    fromPrice: (price: number) => string;
+    perNight: (price: number) => string;
+    totalStay: (price: number) => string;
+    availableTag: string;
+    soldOutTag: string;
+    minStayTag: (n: number) => string;
+    maxGuestsTag: (n: number) => string;
     guests: string;
     chooseDate: string;
     cta: string;
@@ -42,6 +132,15 @@ const COPY: Record<
   fr: {
     arrival: 'ARRIVÉE',
     departure: 'DÉPART',
+    roomLabel: 'HÉBERGEMENT',
+    allRooms: 'Tous les hébergements',
+    fromPrice: (p) => `Dès ${p} € / nuit`,
+    perNight: (p) => `${p} € / nuit`,
+    totalStay: (p) => `${p} €`,
+    availableTag: 'Disponible',
+    soldOutTag: 'Complet',
+    minStayTag: (n) => `Min. ${n} nuits`,
+    maxGuestsTag: (n) => `Max. ${n} pers.`,
     guests: 'VOYAGEURS',
     chooseDate: 'Choisir une date',
     cta: 'Vérifier les disponibilités',
@@ -67,6 +166,15 @@ const COPY: Record<
   en: {
     arrival: 'CHECK-IN',
     departure: 'CHECK-OUT',
+    roomLabel: 'ACCOMMODATION',
+    allRooms: 'All accommodations',
+    fromPrice: (p) => `From €${p} / night`,
+    perNight: (p) => `€${p} / night`,
+    totalStay: (p) => `€${p}`,
+    availableTag: 'Available',
+    soldOutTag: 'Sold out',
+    minStayTag: (n) => `Min. ${n} nights`,
+    maxGuestsTag: (n) => `Max. ${n} guests`,
     guests: 'GUESTS',
     chooseDate: 'Select a date',
     cta: 'Check availability',
@@ -92,6 +200,15 @@ const COPY: Record<
   es: {
     arrival: 'LLEGADA',
     departure: 'SALIDA',
+    roomLabel: 'ALOJAMIENTO',
+    allRooms: 'Todos los alojamientos',
+    fromPrice: (p) => `Desde ${p} € / noche`,
+    perNight: (p) => `${p} € / noche`,
+    totalStay: (p) => `${p} €`,
+    availableTag: 'Disponible',
+    soldOutTag: 'Completo',
+    minStayTag: (n) => `Mín. ${n} noches`,
+    maxGuestsTag: (n) => `Máx. ${n} pers.`,
     guests: 'HUÉSPEDES',
     chooseDate: 'Elegir fecha',
     cta: 'Ver disponibilidad',
@@ -117,6 +234,15 @@ const COPY: Record<
   de: {
     arrival: 'ANREISE',
     departure: 'ABREISE',
+    roomLabel: 'UNTERKUNFT',
+    allRooms: 'Alle Unterkünfte',
+    fromPrice: (p) => `Ab ${p} € / Nacht`,
+    perNight: (p) => `${p} € / Nacht`,
+    totalStay: (p) => `${p} €`,
+    availableTag: 'Verfügbar',
+    soldOutTag: 'Ausgebucht',
+    minStayTag: (n) => `Mind. ${n} Nächte`,
+    maxGuestsTag: (n) => `Max. ${n} Pers.`,
     guests: 'GÄSTE',
     chooseDate: 'Datum wählen',
     cta: 'Verfügbarkeit prüfen',
@@ -170,12 +296,79 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
 
   const [arrival, setArrival] = useState<string>('');
   const [departure, setDeparture] = useState<string>('');
+  const [selectedRoom, setSelectedRoom] = useState<'all' | HeroRoomSlug>('all');
   const [adults, setAdults] = useState<number>(2);
   const [childrenCount, setChildrenCount] = useState<number>(0);
   const [rooms, setRooms] = useState<number>(1);
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [viewMonth, setViewMonth] = useState<Date>(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [isHiddenOnScroll, setIsHiddenOnScroll] = useState<boolean>(false);
+  const [liveRooms, setLiveRooms] = useState<Record<string, LiveRoomAvail>>({});
+  const [soldOutDates, setSoldOutDates] = useState<Record<string, boolean>>({});
+
+  // Fetch live calendar red/sold-out dates for visible month (and selected room if picked)
+  useEffect(() => {
+    let active = true;
+    const monthStartIso = toIsoDate(new Date(viewMonth.getFullYear(), viewMonth.getMonth(), 1));
+    const monthEndIso = toIsoDate(new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 0));
+    const startDate = monthStartIso < todayIso ? todayIso : monthStartIso;
+    if (monthEndIso < startDate) {
+      setSoldOutDates({});
+      return;
+    }
+
+    const qs = new URLSearchParams({
+      mode: 'calendar',
+      startDate,
+      endDate: monthEndIso,
+      rooms: String(rooms),
+    });
+    if (selectedRoom !== 'all') {
+      qs.set('room', selectedRoom);
+    }
+
+    fetch(`/api/availability/?${qs.toString()}`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.soldOutDates)) return;
+        const map: Record<string, boolean> = {};
+        data.soldOutDates.forEach((d: string) => {
+          map[d] = true;
+        });
+        setSoldOutDates(map);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [viewMonth, todayIso, rooms, selectedRoom]);
+
+  // Fetch live Beds24 rates & room availability whenever dates or guest count changes
+  useEffect(() => {
+    let active = true;
+    const qs = new URLSearchParams({
+      rooms: String(rooms),
+      adults: String(adults),
+      children: String(childrenCount),
+    });
+    if (arrival && departure && departure > arrival) {
+      qs.set('checkin', arrival);
+      qs.set('checkout', departure);
+    }
+
+    fetch(`/api/availability/?${qs.toString()}`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data || !data.rooms) return;
+        setLiveRooms(data.rooms);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [arrival, departure, adults, childrenCount, rooms]);
 
   // Hide bar cleanly as soon as the user scrolls past the hero header/title area
   useEffect(() => {
@@ -245,10 +438,21 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     childrenCount > 1 ? t.childMany : t.childOne
   } · ${rooms} ${rooms > 1 ? t.roomMany : t.roomOne}`;
 
+  const hasSoldOutGap = (arrIso: string, depIso: string): boolean => {
+    const keys = Object.keys(soldOutDates);
+    for (let i = 0; i < keys.length; i++) {
+      const d = keys[i];
+      if (soldOutDates[d] && d >= arrIso && d < depIso) return true;
+    }
+    return false;
+  };
+
   const handleDaySelect = (isoVal: string) => {
     if (isoVal < todayIso) return;
+    const isSoldOut = Boolean(soldOutDates[isoVal]);
 
     if (openPanel === 'arrival' || !arrival || (arrival && departure)) {
+      if (isSoldOut) return;
       setArrival(isoVal);
       if (departure && departure <= isoVal) {
         setDeparture('');
@@ -261,10 +465,12 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
 
     if (openPanel === 'departure') {
       if (isoVal <= arrival) {
+        if (isSoldOut) return;
         setArrival(isoVal);
         setDeparture('');
         setOpenPanel('departure');
       } else {
+        if (hasSoldOutGap(arrival, isoVal)) return;
         setDeparture(isoVal);
         setOpenPanel(null);
       }
@@ -288,6 +494,9 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
       children: String(childrenCount),
       rooms: String(rooms),
     });
+    if (selectedRoom !== 'all') {
+      params.set('room', selectedRoom);
+    }
 
     const prefix = lang === 'fr' ? '' : `/${lang}`;
     window.location.assign(`${prefix}/contact/?${params.toString()}#agf-booking`);
@@ -305,6 +514,28 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     viewMonth.getFullYear() > today.getFullYear() ||
     (viewMonth.getFullYear() === today.getFullYear() && viewMonth.getMonth() > today.getMonth());
 
+  const hasStayRange = Boolean(arrival && departure && departure > arrival);
+
+  const minLiveRateEur = useMemo(() => {
+    const vals = HERO_ROOMS.map((r) => liveRooms[r.id]?.nightlyRateEur ?? r.defaultRateEur);
+    return Math.min(...vals);
+  }, [liveRooms]);
+
+  const roomFieldSummary = useMemo(() => {
+    if (selectedRoom === 'all') {
+      return `${t.allRooms} · ${t.fromPrice(minLiveRateEur)}`;
+    }
+    const info = HERO_ROOMS.find((r) => r.id === selectedRoom);
+    if (!info) return t.allRooms;
+    const live = liveRooms[selectedRoom];
+    const priceStr =
+      hasStayRange && live?.totalPriceEur != null
+        ? t.totalStay(live.totalPriceEur)
+        : t.perNight(live?.nightlyRateEur ?? info.defaultRateEur);
+    const statusSuffix = hasStayRange && live && !live.available ? ` (${t.soldOutTag})` : '';
+    return `${info.names[lang] || info.names.fr} · ${priceStr}${statusSuffix}`;
+  }, [selectedRoom, minLiveRateEur, liveRooms, hasStayRange, lang, t]);
+
   const calendarCells = useMemo(() => {
     const year = viewMonth.getFullYear();
     const month = viewMonth.getMonth();
@@ -312,18 +543,36 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
     const offset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    const items: Array<{ day: number; iso: string; disabled: boolean } | null> = [];
+    const items: Array<{ day: number; iso: string; disabled: boolean; soldOut: boolean; checkoutOk: boolean } | null> = [];
     for (let i = 0; i < offset; i++) {
       items.push(null);
     }
     for (let d = 1; d <= daysInMonth; d++) {
       const isoVal = toIsoDate(new Date(year, month, d));
-      const disabled =
-        isoVal < todayIso || (openPanel === 'departure' && Boolean(arrival) && isoVal < arrival);
-      items.push({ day: d, iso: isoVal, disabled });
+      const past = isoVal < todayIso;
+      const isSoldOut = !past && Boolean(soldOutDates[isoVal]);
+      const isDepMode = openPanel === 'departure' && Boolean(arrival);
+      let disabled = past;
+      let checkoutOk = false;
+
+      if (!past) {
+        if (isDepMode) {
+          if (isoVal <= arrival!) {
+            disabled = true;
+          } else {
+            const blocked = hasSoldOutGap(arrival!, isoVal);
+            disabled = blocked;
+            checkoutOk = isSoldOut && !blocked;
+          }
+        } else if (isSoldOut) {
+          disabled = true;
+        }
+      }
+
+      items.push({ day: d, iso: isoVal, disabled, soldOut: isSoldOut, checkoutOk });
     }
     return items;
-  }, [viewMonth, todayIso, openPanel, arrival]);
+  }, [viewMonth, todayIso, openPanel, arrival, soldOutDates]);
 
   return (
     <div
@@ -364,6 +613,27 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
             </span>
           </span>
           <Calendar className="agf-hb-icon" size={17} strokeWidth={1.7} aria-hidden="true" />
+        </button>
+
+        <span className="agf-hb-divider" aria-hidden="true" />
+
+        <button
+          type="button"
+          className={`agf-hb-field agf-hb-field--room${openPanel === 'room' ? ' is-open' : ''}`}
+          aria-expanded={openPanel === 'room'}
+          aria-label={`${t.roomLabel}: ${roomFieldSummary}`}
+          onClick={() => setOpenPanel((prev) => (prev === 'room' ? null : 'room'))}
+        >
+          <span className="agf-hb-copy">
+            <span className="agf-hb-label">{t.roomLabel}</span>
+            <span className="agf-hb-value has-value">{roomFieldSummary}</span>
+          </span>
+          <ChevronDown
+            className={`agf-hb-chev${openPanel === 'room' ? ' is-rotated' : ''}`}
+            size={16}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
         </button>
 
         <span className="agf-hb-divider" aria-hidden="true" />
@@ -447,14 +717,25 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
                   onClick={() => handleDaySelect(cell.iso)}
                   aria-label={formatDisplayDate(cell.iso)}
                   aria-pressed={isStart || isEnd}
-                  className={`agf-hb-day${isStart || isEnd ? ' is-selected' : ''}${
-                    inRange ? ' is-in-range' : ''
-                  }`}
+                  className={`agf-hb-day${cell.soldOut ? ' is-soldout' : ''}${
+                    cell.checkoutOk ? ' is-checkout-ok' : ''
+                  }${isStart || isEnd ? ' is-selected' : ''}${inRange ? ' is-in-range' : ''}`}
                 >
                   {cell.day}
                 </button>
               );
             })}
+          </div>
+
+          <div className="agf-hb-cal-legend" aria-hidden="true">
+            <span>
+              <i className="agf-hb-dot agf-hb-dot--avail" />
+              {t.availableTag}
+            </span>
+            <span>
+              <i className="agf-hb-dot agf-hb-dot--sold" />
+              {t.soldOutTag}
+            </span>
           </div>
 
           <div className="agf-hb-popover-foot">
@@ -473,6 +754,67 @@ export function HeroBookingBar({ lang = 'fr' }: HeroBookingBarProps) {
               {t.done}
             </button>
           </div>
+        </div>
+      )}
+
+      {openPanel === 'room' && (
+        <div className="agf-hb-popover agf-hb-popover--rooms" role="dialog" aria-label={t.roomLabel}>
+          <button
+            type="button"
+            className={`agf-hb-room-opt${selectedRoom === 'all' ? ' is-active' : ''}`}
+            onClick={() => {
+              setSelectedRoom('all');
+              setOpenPanel(null);
+            }}
+          >
+            <div className="agf-hb-room-info">
+              <span className="agf-hb-room-name">{t.allRooms}</span>
+              <span className="agf-hb-room-meta">{t.availableTag}</span>
+            </div>
+            <span className="agf-hb-room-price">{t.fromPrice(minLiveRateEur)}</span>
+          </button>
+
+          {HERO_ROOMS.map((room) => {
+            const live = liveRooms[room.id];
+            const nightly = live?.nightlyRateEur ?? room.defaultRateEur;
+            const totalEur = hasStayRange && live?.totalPriceEur != null ? live.totalPriceEur : null;
+            const isUnavail = Boolean(hasStayRange && live && !live.available);
+            const statusText = !hasStayRange || !live
+              ? `max. ${room.maxPeople}`
+              : live.available
+                ? t.availableTag
+                : live.reason === 'min_stay'
+                  ? t.minStayTag(live.minStay)
+                  : live.reason === 'max_guests'
+                    ? t.maxGuestsTag(live.maxPeople)
+                    : t.soldOutTag;
+            return (
+              <button
+                key={room.id}
+                type="button"
+                className={`agf-hb-room-opt${selectedRoom === room.id ? ' is-active' : ''}${
+                  isUnavail ? ' is-unavailable' : ''
+                }`}
+                onClick={() => {
+                  setSelectedRoom(room.id);
+                  setOpenPanel(null);
+                }}
+              >
+                <div className="agf-hb-room-info">
+                  <span className="agf-hb-room-name">{room.names[lang] || room.names.fr}</span>
+                  <span className="agf-hb-room-meta">
+                    <span className={`agf-hb-room-badge${isUnavail ? ' is-red' : ' is-green'}`}>
+                      {statusText}
+                    </span>
+                    {hasStayRange && live ? <span>· {t.perNight(nightly)}</span> : null}
+                  </span>
+                </div>
+                <span className="agf-hb-room-price">
+                  {totalEur != null ? t.totalStay(totalEur) : t.perNight(nightly)}
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 

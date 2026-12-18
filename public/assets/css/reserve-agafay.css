@@ -226,6 +226,10 @@
 .agf-reserve-page .day.bookable span { background: #5c6350; color: #1c2126; }
 .agf-reserve-page .day.warning span { background: #c8a97e; color: #1c2126; }
 .agf-reserve-page .day.selected span { background: #5c6350; color: #292929; }
+.agf-reserve-page .day.soldout { cursor: not-allowed; }
+.agf-reserve-page .day.soldout span { background: #c0392b; color: #ffffff; }
+.agf-reserve-page .day.soldout.bookable { cursor: pointer; }
+.agf-reserve-page .day.soldout.selected span { outline: 2px solid #1c2126; outline-offset: -3px; }
 .agf-reserve-page .day.disabled { color: #dce0e0; cursor: default; }
 .agf-reserve-page .day.empty { cursor: default; }
 .agf-reserve-page .nav {
@@ -256,6 +260,7 @@
   vertical-align: -1px;
 }
 .agf-reserve-page .legend .g { background: #5c6350; }
+.agf-reserve-page .legend .r { background: #c0392b; }
 .agf-reserve-page .legend .o { background: #c8a97e; }
 .agf-reserve-page .legend .b { background: #5c6350; }
 .agf-reserve-page .status {
