@@ -1883,36 +1883,75 @@ body {
   /* 1. Force S2 ("Un havre de paix à Agafay") title & mission text visible on mobile */
   .slider-v5-variant-1 .headline,
   .slider-v5-variant-1 .headline .title[data-mobile],
-  .slider-v5-variant-1 .headline .title[data-mobile] *,
   .slider-v5-variant-1 .wysiwyg,
-  .slider-v5-variant-1 .wysiwyg p,
-  .slider-v5-variant-1 .wysiwyg .reading-reveal-word {
-    display: block;
+  .slider-v5-variant-1 .wysiwyg p {
+    display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
     color: #ffffff !important;
   }
-  .slider-v5-variant-1 .headline .title[data-mobile] {
+  .slider-v5-variant-1 .headline .title[data-mobile] *,
+  .slider-v5-variant-1 .wysiwyg .reading-reveal-word {
+    display: inline !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: inherit !important;
+  }
+  .slider-v5-variant-1 .headline .title[data-mobile] br {
     display: block !important;
+    content: "" !important;
+  }
+  .slider-v5-variant-1 .headline .title[data-mobile] {
     font-size: clamp(32px, 9vw, 48px) !important;
-    line-height: 1.08 !important;
+    line-height: 1.12 !important;
     margin-bottom: 24px !important;
     text-align: center !important;
   }
   .slider-v5-variant-1 .headline .title[data-mobile] em {
-    display: inline !important;
     font-style: italic !important;
   }
   .slider-v5-variant-1 .wysiwyg p {
-    display: block !important;
     color: rgba(255, 255, 255, 0.92) !important;
   }
   .slider-v5-variant-1 .sliders {
     min-height: 0 !important;
+    width: 100% !important;
+  }
+  .slider-v5-variant-1 .slider[data-mobile] {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  .slider-v5-variant-1 .slider[data-mobile] .slider__inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 4px 16px 8px !important;
+    box-sizing: border-box !important;
+  }
+  .slider-v5-variant-1 .slider[data-mobile] .slider__item {
+    flex: 0 0 78vw !important;
+    max-width: 320px !important;
+    aspect-ratio: 9 / 14 !important;
+    position: relative !important;
+    scroll-snap-align: center !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   .slider-v5-variant-1 .slider__item,
+  .slider-v5-variant-1 .video.--cover,
   .slider-v5-variant-1 video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
