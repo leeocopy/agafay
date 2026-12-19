@@ -74,6 +74,9 @@ export default function SitePageRenderer({
         e.stopImmediatePropagation();
         const mobileMenu = document.getElementById('menu-mobile');
         if (mobileMenu) {
+          if (mobileMenu.parentElement !== document.body) {
+            document.body.appendChild(mobileMenu);
+          }
           const isOpen = mobileMenu.classList.toggle('agf-mobile-open');
           mobileTrigger.classList.toggle('--active', isOpen);
           document.body.classList.toggle('menu-mobile-open', isOpen);
