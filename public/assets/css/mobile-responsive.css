@@ -2187,44 +2187,36 @@ body {
     overflow: visible !important;
   }
   .carousel-draggable-v1 .draggable .agf-drag-arrow {
-    display: inline-flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    top: 40% !important;
-    width: 40px !important;
-    height: 40px !important;
-    z-index: 30 !important;
+    display: none !important;
   }
   .carousel-draggable-v1 .draggable__inner {
     display: flex !important;
-    flex-direction: row !important;
+    flex-direction: column !important;
     flex-wrap: nowrap !important;
-    gap: 16px !important;
-    overflow-x: auto !important;
-    overflow-y: visible !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 8px 20px 24px !important;
+    align-items: center !important;
+    gap: 28px !important;
+    overflow: visible !important;
+    padding: 8px 20px 32px !important;
     transform: none !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 340px !important;
+    min-height: 0 !important;
     box-sizing: border-box !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
   .carousel-draggable-v1 .draggable__item {
-    flex: 0 0 78vw !important;
-    max-width: 320px !important;
-    min-height: 320px !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    min-height: 0 !important;
     height: auto !important;
-    scroll-snap-align: center !important;
     display: block !important;
     position: relative !important;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
-    padding-bottom: 16px !important;
+    padding-bottom: 12px !important;
   }
   .carousel-draggable-v1 .card-rounded,
   .carousel-draggable-v1 .card-rounded .image {
