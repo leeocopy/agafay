@@ -2276,4 +2276,22 @@ body {
   .carousel-draggable-v1 .draggable__dots {
     display: none !important;
   }
+
+  /* Fix mobile footer email overlapping Instagram column */
+  #footer .columns {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px 20px !important;
+  }
+  #footer .columns__item {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #footer .columns__item:has(a[href^="mailto:"]) {
+    grid-column: 1 / -1 !important;
+  }
+  #footer .columns__item a {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
 }
