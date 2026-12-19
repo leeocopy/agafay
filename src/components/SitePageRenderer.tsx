@@ -1342,6 +1342,13 @@ export default function SitePageRenderer({
         Array.from(dragRoot.querySelectorAll<HTMLElement>('.draggable__dots > *'));
 
       const step = (delta: number) => {
+        const inner = dragRoot.querySelector<HTMLElement>('.draggable__inner');
+        if (window.innerWidth <= 820 && inner && inner.scrollWidth > inner.clientWidth + 10) {
+          const card = inner.querySelector<HTMLElement>('.draggable__item');
+          const dist = (card?.offsetWidth || inner.clientWidth * 0.8) + 16;
+          inner.scrollBy({ left: delta * dist, behavior: 'smooth' });
+          return;
+        }
         const dots = getDots();
         if (dots.length < 2) return;
         const foundIdx = dots.findIndex((d) =>

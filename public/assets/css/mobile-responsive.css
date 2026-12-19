@@ -2062,14 +2062,52 @@ body {
     color: #ffffff !important;
   }
 
-  /* 3. Force S4 (Activities carousel cards below diamond dots) visible & scrollable on mobile */
+  /* 3. Force S4 (Activities carousel heading, card titles, arrows & swipe cards) visible on mobile */
+  .carousel-draggable-v1 .text-center .title[data-mobile] {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: #1c2126 !important;
+    font-size: clamp(28px, 8vw, 42px) !important;
+    line-height: 1.1 !important;
+    margin: 0 auto 12px !important;
+    text-align: center !important;
+  }
+  .carousel-draggable-v1 .text-center .title[data-mobile] * {
+    display: inline !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: inherit !important;
+  }
+  .carousel-draggable-v1 .text-center .title[data-mobile] em {
+    font-style: italic !important;
+  }
+  .carousel-draggable-v1 .text-center .wysiwyg,
+  .carousel-draggable-v1 .text-center .wysiwyg p,
+  .carousel-draggable-v1 .text-center .wysiwyg .reading-reveal-word {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #1c2126 !important;
+  }
   .carousel-draggable-v1 .draggable {
     display: block !important;
+    position: relative !important;
     opacity: 1 !important;
     visibility: visible !important;
     min-height: 360px !important;
     padding-bottom: 24px !important;
     overflow: visible !important;
+  }
+  .carousel-draggable-v1 .draggable .agf-drag-arrow {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    top: 40% !important;
+    width: 40px !important;
+    height: 40px !important;
+    z-index: 30 !important;
   }
   .carousel-draggable-v1 .draggable__inner {
     display: flex !important;
@@ -2100,6 +2138,7 @@ body {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
+    padding-bottom: 16px !important;
   }
   .carousel-draggable-v1 .card-rounded,
   .carousel-draggable-v1 .card-rounded .image {
@@ -2128,8 +2167,25 @@ body {
     opacity: 1 !important;
     visibility: visible !important;
     text-align: center !important;
-    margin-top: 12px !important;
+    margin-top: 14px !important;
+    padding: 0 8px !important;
     color: #1c2126 !important;
+  }
+  .carousel-draggable-v1 .text-group[data-mobile] .title {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #1c2126 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+  }
+  .carousel-draggable-v1 .text-group[data-mobile] .title * {
+    display: inline !important;
+    opacity: 1 !important;
+    color: inherit !important;
   }
   .carousel-draggable-v1 .draggable__dots {
     display: none !important;
