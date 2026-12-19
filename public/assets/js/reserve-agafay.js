@@ -30,7 +30,7 @@
       step1Title: "1. Dates &amp; Voyageurs",
       roomLabel: (i) => `Chambre ${i + 1}`,
       guestsLabelShort: "Voyageurs",
-      familyNote: "Les familles et enfants sont les bienvenus à l’Agafay Ecolodge.",
+      familyNote: "Les familles et enfants sont les bienvenus à Agafay Ecolodge.",
       addRoom: "+ Ajouter un hébergement",
       removeRoom: "Retirer",
       available: "Disponible",

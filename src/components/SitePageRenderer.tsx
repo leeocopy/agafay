@@ -5,6 +5,15 @@ import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import InkHeadline from './ui/ink-headline';
 import { HeroBookingBar, type BookingLang } from './ui/hero-booking-bar';
+import { LodgeDetailShowcase, type LodgeDetailSlug } from './ui/lodge-detail-showcase';
+
+const LODGE_DETAIL_SLUGS: LodgeDetailSlug[] = [
+  'tente-vue-piscine',
+  'tente-vue-jardin',
+  'tente-triple-vue-jardin',
+  'suite-deluxe-baignoire',
+  'chambre-royale-familiale',
+];
 
 const SmoothScrollHero = dynamic(
   () => import('./ui/modern-hero').then((m) => m.SmoothScrollHero),
@@ -44,6 +53,10 @@ export default function SitePageRenderer({
   const [heroBookingSlot, setHeroBookingSlot] = useState<{
     el: HTMLElement;
     lang: BookingLang;
+  } | null>(null);
+  const [lodgeDetailSlot, setLodgeDetailSlot] = useState<{
+    el: HTMLElement;
+    slug: LodgeDetailSlug;
   } | null>(null);
   const [bookingOverlayOpen, setBookingOverlayOpen] = useState(false);
 
@@ -939,14 +952,17 @@ export default function SitePageRenderer({
       playObserver.observe(sec);
       localCleanups.push(() => playObserver.disconnect());
 
+      const isMobileViewport = () => window.innerWidth <= 820;
+
       const syncScrub = () => {
         rafId = 0;
         if (!frameReady || !frame.contentWindow) return;
         const rect = sec.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
         const scrollable = Math.max(1, rect.height - vh);
         const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-        if (Math.abs(progress - lastProgress) < 0.0002) return;
+        const eps = isMobileViewport() ? 0.0018 : 0.0004;
+        if (Math.abs(progress - lastProgress) < eps) return;
         lastProgress = progress;
         frame.contentWindow.postMessage({ type: 'anim1-scrub', progress }, '*');
       };
@@ -968,8 +984,13 @@ export default function SitePageRenderer({
         if (!e.data || typeof e.data !== 'object') return;
         if (e.data.type === 'anim1-ready') {
           frameReady = true;
-          if (typeof e.data.scrollHeight === 'number' && e.data.scrollHeight > window.innerHeight) {
-            sec.style.height = `${Math.round(e.data.scrollHeight)}px`;
+          const vh = document.documentElement.clientHeight || window.innerHeight;
+          if (typeof e.data.scrollHeight === 'number' && e.data.scrollHeight > vh) {
+            // Cap mobile scroll runway so scrolling through anim1 & Vivez l'expérience stays snappy & smooth
+            const targetHeight = isMobileViewport()
+              ? Math.min(Math.round(e.data.scrollHeight * 0.48), Math.round(vh * 5.2))
+              : Math.round(e.data.scrollHeight);
+            sec.style.height = `${targetHeight}px`;
           }
           tryPlay();
           lastProgress = -1;
@@ -1285,6 +1306,111 @@ export default function SitePageRenderer({
       };
     };
 
+    let activeDragCleanup: (() => void) | null = null;
+    const initDraggableCarouselEnhancer = () => {
+      if (activeDragCleanup) {
+        activeDragCleanup();
+        activeDragCleanup = null;
+      }
+      const dragRoot = document.querySelector<HTMLElement>('.carousel-draggable-v1 .draggable, .draggable');
+      if (!dragRoot) return;
+      if (!dragRoot.style.position) dragRoot.style.position = 'relative';
+
+      let prevBtn = dragRoot.querySelector<HTMLButtonElement>('.agf-drag-arrow--prev');
+      let nextBtn = dragRoot.querySelector<HTMLButtonElement>('.agf-drag-arrow--next');
+      if (!prevBtn) {
+        prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'agf-drag-arrow agf-drag-arrow--prev';
+        prevBtn.setAttribute('aria-label', 'Previous');
+        prevBtn.innerHTML = '&#8592;';
+        dragRoot.appendChild(prevBtn);
+      }
+      if (!nextBtn) {
+        nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'agf-drag-arrow agf-drag-arrow--next';
+        nextBtn.setAttribute('aria-label', 'Next');
+        nextBtn.innerHTML = '&#8594;';
+        dragRoot.appendChild(nextBtn);
+      }
+
+      let currentIdx = 0;
+      let paused = false;
+
+      const getDots = () =>
+        Array.from(dragRoot.querySelectorAll<HTMLElement>('.draggable__dots > *'));
+
+      const step = (delta: number) => {
+        const dots = getDots();
+        if (dots.length < 2) return;
+        const foundIdx = dots.findIndex((d) =>
+          /(^|\s)(--active|is-active|active)(\s|$)/i.test(d.className)
+        );
+        const baseIdx = foundIdx >= 0 ? foundIdx : currentIdx;
+        const nextIdx = (baseIdx + delta + dots.length) % dots.length;
+        currentIdx = nextIdx;
+        dots[nextIdx].click();
+      };
+
+      const onPrev = (e: MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        step(-1);
+      };
+      const onNext = (e: MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        step(1);
+      };
+      const onEnter = () => { paused = true; };
+      const onLeave = () => { paused = false; };
+
+      prevBtn.addEventListener('click', onPrev);
+      nextBtn.addEventListener('click', onNext);
+      dragRoot.addEventListener('mouseenter', onEnter);
+      dragRoot.addEventListener('mouseleave', onLeave);
+      dragRoot.addEventListener('touchstart', onEnter, { passive: true });
+
+      const timer = window.setInterval(() => {
+        if (!paused && document.visibilityState === 'visible') {
+          step(1);
+        }
+      }, 4500);
+
+      activeDragCleanup = () => {
+        window.clearInterval(timer);
+        prevBtn?.removeEventListener('click', onPrev);
+        nextBtn?.removeEventListener('click', onNext);
+        dragRoot.removeEventListener('mouseenter', onEnter);
+        dragRoot.removeEventListener('mouseleave', onLeave);
+        dragRoot.removeEventListener('touchstart', onEnter);
+      };
+    };
+
+    const syncLodgeDetailSlot = () => {
+      const path = window.location.pathname.toLowerCase();
+      const matched = LODGE_DETAIL_SLUGS.find((s) => path.includes(`/lodges/${s}`));
+      const mainEl = document.querySelector<HTMLElement>('main#main');
+      if (!matched || !mainEl) {
+        setLodgeDetailSlot(null);
+        return;
+      }
+      let mount = mainEl.querySelector<HTMLElement>('#agafay-lodge-detail-slot');
+      if (!mount) {
+        mainEl.innerHTML = '';
+        mount = document.createElement('div');
+        mount.id = 'agafay-lodge-detail-slot';
+        mainEl.appendChild(mount);
+      }
+      setLodgeDetailSlot((prev) =>
+        prev && prev.el === mount && prev.slug === matched ? prev : { el: mount!, slug: matched }
+      );
+    };
+
+    initDraggableCarouselEnhancer();
+    syncLodgeDetailSlot();
+
     // Single debounced MutationObserver for Taxi.js DOM swaps (replaces 5 separate observers)
     let domSyncRaf = 0;
     const syncAllOnDomChange = () => {
@@ -1321,6 +1447,12 @@ export default function SitePageRenderer({
           lastProcessRoot = currProcess;
           initProcessMap();
         }
+        const currDrag = document.querySelector('.draggable');
+        if (currDrag !== lastDragRoot) {
+          lastDragRoot = currDrag;
+          initDraggableCarouselEnhancer();
+        }
+        syncLodgeDetailSlot();
         const currModernHero = document.getElementById('agafay-modern-hero-slot');
         if (currModernHero !== lastModernHeroSlot) {
           lastModernHeroSlot = currModernHero;
@@ -1342,6 +1474,7 @@ export default function SitePageRenderer({
       });
     };
 
+    let lastDragRoot = document.querySelector('.draggable');
     let lastModernHeroSlot = document.getElementById('agafay-modern-hero-slot');
     if (lastModernHeroSlot) {
       setModernHeroSlot(lastModernHeroSlot);
@@ -1360,9 +1493,14 @@ export default function SitePageRenderer({
     cleanups.push(() => {
       unifiedDomObserver.disconnect();
       if (domSyncRaf) window.cancelAnimationFrame(domSyncRaf);
+      if (activeDragCleanup) {
+        activeDragCleanup();
+        activeDragCleanup = null;
+      }
       setHeroInkSlot(null);
       setModernHeroSlot(null);
       setHeroBookingSlot(null);
+      setLodgeDetailSlot(null);
     });
 
     return () => {
@@ -1413,6 +1551,12 @@ export default function SitePageRenderer({
         : null}
       {heroBookingSlot
         ? createPortal(<HeroBookingBar lang={heroBookingSlot.lang} />, heroBookingSlot.el)
+        : null}
+      {lodgeDetailSlot
+        ? createPortal(
+            <LodgeDetailShowcase slug={lodgeDetailSlot.slug} lang={normalizedLang} />,
+            lodgeDetailSlot.el
+          )
         : null}
       {modernHeroSlot
         ? createPortal(

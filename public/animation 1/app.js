@@ -1049,6 +1049,6 @@ document.getElementById("copyLink").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(location.href); } catch {}
   sharePop.hidden = true;
 });
-document.querySelector(".gallup").addEventListener("click", () => {
+document.querySelector(".gallup")?.addEventListener("click", () => {
   window.top.location.href = "/pass-journee/";
 });

@@ -80,7 +80,7 @@
         <div class="chapter-one" id="chapter-01">
           <div class="caption">[01]</div>
           <h2>Propulsés par la nature au cœur du désert d’Agafay.</h2>
-          <p>À seulement 20 minutes de Marrakech, l’Agafay Ecolodge est né d’une profonde passion pour la nature, le désert d’Agafay et l’art de vivre marocain. Alimenté principalement à l’énergie solaire, notre oasis verte allie luxe discret, sérénité absolue et respect de l’environnement.</p>
+          <p>À seulement 20 minutes de Marrakech, Agafay Ecolodge est né d’une profonde passion pour la nature, le désert d’Agafay et l’art de vivre marocain. Alimenté principalement à l’énergie solaire, notre oasis verte allie luxe discret, sérénité absolue et respect de l’environnement.</p>
         </div>
       </div>
       <div class="phase-three" id="phaseThree">
@@ -105,7 +105,7 @@
 
     <section class="cta" id="cta">
       <div class="cta-copy">
-        <p>De la détente au soleil avec notre <button class="gallup" type="button"><span>Pass Journée</span><i>+</i></button> aux soirées magiques sous les étoiles avec notre Pass Soirée, chaque expérience est pensée pour vous.<br /><em>Une parenthèse hors du temps.</em></p>
+        <p>De la détente au soleil avec notre Pass Journée aux soirées magiques sous les étoiles avec notre Pass Soirée, chaque expérience est pensée pour vous.<br /><em>Une parenthèse hors du temps.</em></p>
       </div>
     </section>
 
@@ -156,9 +156,7 @@
       </div>
     </section>
 
-    <section class="end" id="deeperEnd">
-      <p>Vivez l’expérience Agafay...</p>
-    </section>
+    <section class="end" id="deeperEnd" aria-hidden="true"></section>
   </main>
 
   <div class="share-pop" id="sharePop" hidden>
@@ -166,6 +164,114 @@
     <button type="button" id="copyLink">Copier le lien</button>
     <button type="button" id="closeShare">Fermer</button>
   </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var lang = (params.get('lang') || '').slice(0, 2).toLowerCase();
+      if (!lang) {
+        try {
+          lang = (window.parent.document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+        } catch (e) {}
+      }
+      if (['fr', 'en', 'es', 'de'].indexOf(lang) === -1) lang = 'fr';
+      document.documentElement.lang = lang;
+      if (lang === 'fr') return;
+
+      var I18N = {
+        en: {
+          title: 'Agafay Ecolodge — A new dimension of well-being',
+          heroLines: [
+            { text: 'A', italic: false },
+            { text: 'new', italic: true },
+            { text: 'dimension', italic: false },
+            { text: 'of well-being', italic: false }
+          ],
+          ch1H2: 'Powered by nature in the heart of the Agafay Desert.',
+          ch1P: 'Just 20 minutes from Marrakech, Agafay Ecolodge was born from a deep passion for nature, the Agafay Desert, and Moroccan art of living. Powered primarily by solar energy, our green oasis blends understated luxury, absolute serenity, and respect for the environment.',
+          condP: 'Between rocky dunes, lush gardens, and the Atlas peaks, every moment invites you to slow down.',
+          ch2H2: 'What does <em>well-being</em><br />mean in Agafay?',
+          ctaP: 'From sunlit relaxation with our Day Pass to magical evenings under the stars with our Evening Pass, every experience is crafted for you.<br /><em>A timeless escape.</em>',
+          deeper: 'Live the Agafay experience...',
+          share: 'Share',
+          shareTitle: 'Share Agafay Ecolodge',
+          copyLink: 'Copy link',
+          close: 'Close'
+        },
+        es: {
+          title: 'Agafay Ecolodge — Una nueva dimensión de bienestar',
+          heroLines: [
+            { text: 'Una', italic: false },
+            { text: 'nueva', italic: true },
+            { text: 'dimensión', italic: false },
+            { text: 'de bienestar', italic: false }
+          ],
+          ch1H2: 'Impulsados por la naturaleza en el corazón del desierto de Agafay.',
+          ch1P: 'A solo 20 minutos de Marrakech, Agafay Ecolodge nació de una profunda pasión por la naturaleza, el desierto de Agafay y el arte de vivir marroquí. Alimentado principalmente por energía solar, nuestro oasis verde combina lujo discreto, serenidad absoluta y respeto por el medio ambiente.',
+          condP: 'Entre dunas minerales, jardines exuberantes y las cumbres del Atlas, cada instante invita a bajar el ritmo.',
+          ch2H2: '¿Qué significa el <em>bienestar</em><br />en Agafay?',
+          ctaP: 'Desde el descanso al sol con nuestro Pase de Día hasta veladas mágicas bajo las estrellas con nuestro Pase de Noche, cada experiencia está pensada para usted.<br /><em>Un paréntesis fuera del tiempo.</em>',
+          deeper: 'Viva la experiencia Agafay...',
+          share: 'Compartir',
+          shareTitle: 'Compartir Agafay Ecolodge',
+          copyLink: 'Copiar enlace',
+          close: 'Cerrar'
+        },
+        de: {
+          title: 'Agafay Ecolodge — Eine neue Dimension des Wohlbefindens',
+          heroLines: [
+            { text: 'Eine', italic: false },
+            { text: 'neue', italic: true },
+            { text: 'Dimension', italic: false },
+            { text: 'des Wohlbefindens', italic: false }
+          ],
+          ch1H2: 'Angetrieben von der Natur im Herzen der Agafay-Wüste.',
+          ch1P: 'Nur 20 Minuten von Marrakesch entfernt entstand Agafay Ecolodge aus einer tiefen Leidenschaft für die Natur, die Agafay-Wüste und die marokkanische Lebenskunst. Überwiegend mit Solarenergie betrieben, verbindet unsere grüne Oase dezenten Luxus, absolute Ruhe und Umweltbewusstsein.',
+          condP: 'Zwischen mineralischen Dünen, grünen Gärten und den Gipfeln des Atlas lädt jeder Augenblick zum Entschleunigen ein.',
+          ch2H2: 'Was bedeutet <em>Wohlbefinden</em><br />in Agafay?',
+          ctaP: 'Von sonniger Entspannung mit unserem Tagespass bis zu magischen Abenden unter den Sternen mit unserem Abendpass – jedes Erlebnis ist für Sie gemacht.<br /><em>Eine Auszeit jenseits der Zeit.</em>',
+          deeper: 'Erleben Sie Agafay...',
+          share: 'Teilen',
+          shareTitle: 'Agafay Ecolodge teilen',
+          copyLink: 'Link kopieren',
+          close: 'Schließen'
+        }
+      };
+
+      var t = I18N[lang];
+      if (!t) return;
+      document.title = t.title;
+      var ht = document.getElementById('heroTitle');
+      if (ht) {
+        ht.innerHTML = t.heroLines.map(function (l) {
+          return '<span class="line"><span' + (l.italic ? ' class="italic"' : '') + '>' + l.text + '</span></span>';
+        }).join('');
+      }
+      var ch1H2 = document.querySelector('#chapter-01 h2');
+      var ch1P = document.querySelector('#chapter-01 p');
+      if (ch1H2) ch1H2.textContent = t.ch1H2;
+      if (ch1P) ch1P.textContent = t.ch1P;
+      var condP = document.querySelector('#conditions p');
+      if (condP) condP.textContent = t.condP;
+      var ch2H2 = document.querySelector('#circleCopy h2');
+      if (ch2H2) ch2H2.innerHTML = t.ch2H2;
+      var ctaP = document.querySelector('#cta .cta-copy p');
+      if (ctaP) ctaP.innerHTML = t.ctaP;
+      var deeper = document.getElementById('deeper');
+      if (deeper) deeper.textContent = t.deeper;
+      document.querySelectorAll('.share').forEach(function (btn) {
+        var svg = btn.querySelector('svg');
+        btn.textContent = t.share + ' ';
+        if (svg) btn.appendChild(svg);
+      });
+      var spP = document.querySelector('#sharePop p');
+      var cpBtn = document.getElementById('copyLink');
+      var clBtn = document.getElementById('closeShare');
+      if (spP) spP.textContent = t.shareTitle;
+      if (cpBtn) cpBtn.textContent = t.copyLink;
+      if (clBtn) clBtn.textContent = t.close;
+    })();
+  </script>
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>

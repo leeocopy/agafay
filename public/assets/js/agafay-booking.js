@@ -180,22 +180,23 @@
 
     var style = document.createElement('style');
     style.textContent =
-      '#agafay-booking-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(18,16,14,.78);backdrop-filter:blur(4px);padding:20px;font-family:inherit;}' +
+      '#agafay-booking-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(18,16,14,.78);backdrop-filter:blur(4px);padding:20px;font-family:inherit;overflow-y:auto;}' +
       '#agafay-booking-modal.is-open{display:flex;}' +
-      '#agafay-booking-modal .abm-card{background:#f7f4ee;color:#1e1b18;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;padding:32px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.35);border:1px solid rgba(30,27,24,.12);}' +
-      '#agafay-booking-modal .abm-close{position:absolute;top:16px;right:18px;background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:#1e1b18;padding:4px 8px;}' +
-      '#agafay-booking-modal h3{margin:0 0 4px;font-size:26px;font-weight:400;letter-spacing:.01em;}' +
-      '#agafay-booking-modal .abm-sub{margin:0 0 22px;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.08em;}' +
+      '#agafay-booking-modal .abm-card{background:#f7f4ee;color:#1e1b18;width:100%;max-width:580px;max-height:92dvh;overflow-y:auto;padding:30px 32px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.35);border:1px solid rgba(30,27,24,.12);box-sizing:border-box;}' +
+      '#agafay-booking-modal .abm-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:9999px;background:rgba(30,27,24,.08);border:none;font-size:22px;line-height:1;cursor:pointer;color:#1e1b18;display:flex;align-items:center;justify-content:center;padding:0;}' +
+      '#agafay-booking-modal .abm-close:hover{background:rgba(30,27,24,.16);}' +
+      '#agafay-booking-modal h3{margin:0 0 6px;padding-right:44px;font-size:clamp(20px,5.2vw,26px);line-height:1.22;font-weight:400;letter-spacing:.01em;}' +
+      '#agafay-booking-modal .abm-sub{margin:0 0 20px;padding-right:40px;font-size:12px;line-height:1.45;opacity:.7;text-transform:uppercase;letter-spacing:.07em;}' +
       '#agafay-booking-modal .abm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}' +
-      '#agafay-booking-modal .abm-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}' +
-      '#agafay-booking-modal .abm-field label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.8;}' +
-      '#agafay-booking-modal input,#agafay-booking-modal select,#agafay-booking-modal textarea{width:100%;padding:10px 12px;border:1px solid rgba(30,27,24,.25);background:#fff;color:#1e1b18;font-size:14px;font-family:inherit;box-sizing:border-box;}' +
-      '#agafay-booking-modal .abm-btn{width:100%;padding:14px 20px;background:#1e1b18;color:#f7f4ee;border:none;font-size:13px;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;margin-top:6px;display:inline-block;text-align:center;text-decoration:none;box-sizing:border-box;}' +
+      '#agafay-booking-modal .abm-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}' +
+      '#agafay-booking-modal .abm-field label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.82;line-height:1.35;}' +
+      '#agafay-booking-modal input,#agafay-booking-modal select,#agafay-booking-modal textarea{width:100%;padding:11px 12px;border:1px solid rgba(30,27,24,.25);background:#fff;color:#1e1b18;font-size:15px;font-family:inherit;box-sizing:border-box;}' +
+      '#agafay-booking-modal .abm-btn{width:100%;padding:14px 20px;background:#1e1b18;color:#f7f4ee;border:none;font-size:13px;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;margin-top:8px;display:inline-block;text-align:center;text-decoration:none;box-sizing:border-box;}' +
       '#agafay-booking-modal .abm-btn:hover{opacity:.9;}' +
       '#agafay-booking-modal .abm-btn--alt{background:#2d5a3d;margin-bottom:10px;}' +
       '#agafay-booking-modal .abm-err{color:#b02a2a;font-size:13px;margin-bottom:10px;display:none;}' +
       '#agafay-booking-modal .abm-ref{font-size:20px;font-weight:600;letter-spacing:.08em;padding:12px;background:#fff;border:1px dashed #1e1b18;text-align:center;margin:14px 0;}' +
-      '@media(max-width:600px){#agafay-booking-modal .abm-grid{grid-template-columns:1fr;}#agafay-booking-modal .abm-card{padding:22px;}}';
+      '@media(max-width:600px){#agafay-booking-modal{padding:14px 12px;align-items:flex-start;}#agafay-booking-modal .abm-grid{grid-template-columns:1fr;gap:0;}#agafay-booking-modal .abm-card{padding:24px 18px 26px;margin:auto 0;max-height:calc(100dvh - 28px);}#agafay-booking-modal input,#agafay-booking-modal select,#agafay-booking-modal textarea{font-size:16px;padding:12px;}}';
     document.head.appendChild(style);
 
     var optsHtml = OPTIONS.map(function (o) {
