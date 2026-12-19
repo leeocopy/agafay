@@ -1879,4 +1879,165 @@ body {
     will-change: transform;
     transform: translateZ(0);
   }
+
+  /* 1. Force S2 ("Un havre de paix à Agafay") title & mission text visible on mobile */
+  .slider-v5-variant-1 .headline,
+  .slider-v5-variant-1 .headline .title[data-mobile],
+  .slider-v5-variant-1 .headline .title[data-mobile] *,
+  .slider-v5-variant-1 .wysiwyg,
+  .slider-v5-variant-1 .wysiwyg p,
+  .slider-v5-variant-1 .wysiwyg .reading-reveal-word {
+    display: block;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: #ffffff !important;
+  }
+  .slider-v5-variant-1 .headline .title[data-mobile] {
+    display: block !important;
+    font-size: clamp(32px, 9vw, 48px) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 24px !important;
+    text-align: center !important;
+  }
+  .slider-v5-variant-1 .headline .title[data-mobile] em {
+    display: inline !important;
+    font-style: italic !important;
+  }
+  .slider-v5-variant-1 .wysiwyg p {
+    display: block !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+  .slider-v5-variant-1 .sliders {
+    min-height: 0 !important;
+  }
+  .slider-v5-variant-1 .slider__item,
+  .slider-v5-variant-1 video {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 2. Force S3 (Culinarium "Gastronomie d'excellence") title & video visible on mobile */
+  .composition-video-v2 {
+    position: relative !important;
+    min-height: 76svh !important;
+    background: #1c2126 !important;
+    overflow: hidden !important;
+  }
+  .composition-video-v2 .video[data-mobile],
+  .composition-video-v2 .video[data-mobile] video {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 76svh !important;
+    object-fit: cover !important;
+  }
+  .composition-video-v2 .floating.--center {
+    position: absolute !important;
+    inset: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 32px 20px !important;
+    z-index: 5 !important;
+  }
+  .composition-video-v2 .title[data-mobile] {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: #ffffff !important;
+    font-size: clamp(32px, 9.5vw, 48px) !important;
+    line-height: 1.08 !important;
+    margin: 0 auto 16px !important;
+    text-align: center !important;
+  }
+  .composition-video-v2 .title[data-mobile] em {
+    display: inline !important;
+    font-style: italic !important;
+  }
+  .composition-video-v2 .label,
+  .composition-video-v2 .wysiwyg,
+  .composition-video-v2 .wysiwyg p,
+  .composition-video-v2 .button {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+  }
+
+  /* 3. Force S4 (Activities carousel cards below diamond dots) visible & scrollable on mobile */
+  .carousel-draggable-v1 .draggable {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 360px !important;
+    padding-bottom: 24px !important;
+    overflow: visible !important;
+  }
+  .carousel-draggable-v1 .draggable__inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 8px 20px 24px !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 340px !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .carousel-draggable-v1 .draggable__item {
+    flex: 0 0 78vw !important;
+    max-width: 320px !important;
+    min-height: 320px !important;
+    height: auto !important;
+    scroll-snap-align: center !important;
+    display: block !important;
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .carousel-draggable-v1 .card-rounded,
+  .carousel-draggable-v1 .card-rounded .image {
+    display: block !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .carousel-draggable-v1 .card-rounded .image {
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    background: #efeae0 !important;
+  }
+  .carousel-draggable-v1 .card-rounded .image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .carousel-draggable-v1 .text-group[data-mobile] {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-align: center !important;
+    margin-top: 12px !important;
+    color: #1c2126 !important;
+  }
+  .carousel-draggable-v1 .draggable__dots {
+    display: none !important;
+  }
 }
