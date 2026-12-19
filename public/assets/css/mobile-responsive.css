@@ -1759,7 +1759,8 @@ body {
    MOBILE 3D GALLERY HUD & PHOTO DETAIL MODAL POLISH
    ================================================================ */
 @media (max-width: 820px) {
-  /* Ensure mobile header & Menu button stay above #sb-gallery-root and clickable */
+  /* Ensure mobile header & Menu button stay above overlays & work cleanly on ALL pages */
+  #header-mobile,
   body.sb-gallery-lock #header-mobile,
   body.sb-gallery-lock #header[data-mobile],
   body.sb-gallery-lock #trigger-mobile,
@@ -1767,8 +1768,17 @@ body {
     z-index: 99985 !important;
     pointer-events: auto !important;
   }
-  body.sb-gallery-lock #menu-mobile {
-    z-index: 99980 !important;
+  body.menu-mobile-open #header-mobile {
+    background: #fffcf8 !important;
+    color: #1c2126 !important;
+    box-shadow: 0 1px 0 rgba(28, 33, 38, 0.08);
+  }
+  body.menu-mobile-open #header-mobile #trigger-mobile,
+  body.menu-mobile-open #header-mobile .text {
+    color: #1c2126 !important;
+  }
+  body.menu-mobile-open #header-mobile .bars span {
+    background: #1c2126 !important;
   }
   #menu-mobile.agf-mobile-open {
     display: block !important;
@@ -1777,24 +1787,42 @@ body {
     pointer-events: auto !important;
     position: fixed !important;
     inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
     z-index: 99980 !important;
   }
   #menu-mobile.agf-mobile-open .mask {
+    display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
-    background: rgba(24, 26, 23, 0.92) !important;
+    pointer-events: auto !important;
+    background: rgba(255, 252, 248, 0.98) !important;
   }
-  #menu-mobile.agf-mobile-open .inner,
-  #menu-mobile.agf-mobile-open .content {
+  #menu-mobile.agf-mobile-open .inner {
+    display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+    background: #fffcf8 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #menu-mobile.agf-mobile-open .content {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
     transform: none !important;
-    color: #fffcf8 !important;
   }
   #menu-mobile.agf-mobile-open a {
-    color: #fffcf8 !important;
+    color: #1c2126 !important;
     opacity: 1 !important;
     visibility: visible !important;
+  }
+  #menu-mobile.agf-mobile-open .menu__mobile li a[data-agafay-booking] {
+    color: #ffffff !important;
+    background: #5f6754 !important;
   }
 
   /* Fix LIST view spacing so GALERIE|LISTE switch never overlaps INDEX PHOTOGRAPHIQUE */
