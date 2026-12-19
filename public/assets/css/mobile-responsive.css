@@ -1824,6 +1824,31 @@ body {
     color: #ffffff !important;
     background: #5f6754 !important;
   }
+  #agf-mobile-menu-close {
+    display: none;
+  }
+  #menu-mobile.agf-mobile-open #agf-mobile-menu-close {
+    appearance: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid rgba(28, 33, 38, 0.22);
+    background: #ffffff;
+    color: #1c2126;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99992;
+    box-shadow: 0 6px 20px rgba(28, 33, 38, 0.12);
+    padding: 0;
+  }
 
   /* Fix LIST view spacing so GALERIE|LISTE switch never overlaps INDEX PHOTOGRAPHIQUE */
   #sb-gallery-root[data-view="list"] .sb-switches {

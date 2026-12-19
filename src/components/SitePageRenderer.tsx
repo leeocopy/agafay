@@ -77,13 +77,21 @@ export default function SitePageRenderer({
           if (mobileMenu.parentElement !== document.body) {
             document.body.appendChild(mobileMenu);
           }
+          if (!mobileMenu.querySelector('#agf-mobile-menu-close')) {
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.id = 'agf-mobile-menu-close';
+            closeBtn.setAttribute('aria-label', 'Fermer le menu');
+            closeBtn.innerHTML = '&times;';
+            mobileMenu.appendChild(closeBtn);
+          }
           const isOpen = mobileMenu.classList.toggle('agf-mobile-open');
           mobileTrigger.classList.toggle('--active', isOpen);
           document.body.classList.toggle('menu-mobile-open', isOpen);
         }
         return;
       }
-      const mobileClose = target?.closest?.('#menu-mobile .mask, #menu-mobile a');
+      const mobileClose = target?.closest?.('#agf-mobile-menu-close, #menu-mobile .mask, #menu-mobile a');
       if (mobileClose) {
         const mobileMenu = document.getElementById('menu-mobile');
         const trig = document.getElementById('trigger-mobile');
@@ -91,6 +99,11 @@ export default function SitePageRenderer({
           mobileMenu.classList.remove('agf-mobile-open');
           trig?.classList.remove('--active');
           document.body.classList.remove('menu-mobile-open');
+        }
+        if (mobileClose.id === 'agf-mobile-menu-close') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
         }
       }
       const trigger = target?.closest?.('[data-booking]');
