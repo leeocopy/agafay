@@ -68,6 +68,28 @@ export default function SitePageRenderer({
   useEffect(() => {
     const handleGlobalBookingTrigger = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
+      const mobileTrigger = target?.closest?.('#trigger-mobile');
+      if (mobileTrigger) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const mobileMenu = document.getElementById('menu-mobile');
+        if (mobileMenu) {
+          const isOpen = mobileMenu.classList.toggle('agf-mobile-open');
+          mobileTrigger.classList.toggle('--active', isOpen);
+          document.body.classList.toggle('menu-mobile-open', isOpen);
+        }
+        return;
+      }
+      const mobileClose = target?.closest?.('#menu-mobile .mask, #menu-mobile a');
+      if (mobileClose) {
+        const mobileMenu = document.getElementById('menu-mobile');
+        const trig = document.getElementById('trigger-mobile');
+        if (mobileMenu?.classList.contains('agf-mobile-open')) {
+          mobileMenu.classList.remove('agf-mobile-open');
+          trig?.classList.remove('--active');
+          document.body.classList.remove('menu-mobile-open');
+        }
+      }
       const trigger = target?.closest?.('[data-booking]');
       if (!trigger) return;
       e.preventDefault();
