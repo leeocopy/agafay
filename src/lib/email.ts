@@ -141,23 +141,28 @@ async function sendRawEmail(params: {
   html: string;
   text: string;
   reference?: string;
+  replyTo?: string;
 }): Promise<void> {
   // 1. Try Resend API if configured
   if (process.env.RESEND_API_KEY) {
     try {
+      const payload: Record<string, unknown> = {
+        from: EMAIL_FROM,
+        to: [params.to],
+        subject: params.subject,
+        html: params.html,
+        text: params.text,
+      };
+      if (params.replyTo) {
+        payload.reply_to = params.replyTo;
+      }
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          from: EMAIL_FROM,
-          to: [params.to],
-          subject: params.subject,
-          html: params.html,
-          text: params.text,
-        }),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) {
         const errBody = await res.text();
@@ -201,6 +206,7 @@ async function sendRawEmail(params: {
       await transporter.sendMail({
         from: EMAIL_FROM,
         to: params.to,
+        replyTo: params.replyTo,
         subject: params.subject,
         html: params.html,
         text: params.text,
@@ -278,9 +284,12 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
 
   const teamHtml = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#1f2421;">
-      <h2>${isConfirmed ? 'Réservation confirmée (Beds24)' : 'Nouvelle demande de réservation'} — ${rec.reference}</h2>
+      <h2>${isConfirmed ? 'Réservation reçue &amp; enregistrée sur Beds24' : 'Nouvelle demande de réservation'} — ${rec.reference}</h2>
+      <p><strong>${rec.guestName}</strong> a effectué une demande de réservation sur le site et attend votre confirmation.</p>
       <ul>
-        <li><strong>Client :</strong> ${rec.guestName} (${rec.guestEmail} / ${rec.guestPhone})</li>
+        <li><strong>Client :</strong> ${rec.guestName}</li>
+        <li><strong>E-mail client :</strong> <a href="mailto:${rec.guestEmail}">${rec.guestEmail}</a></li>
+        <li><strong>Téléphone / WhatsApp :</strong> ${rec.guestPhone}</li>
         <li><strong>Langue :</strong> ${rec.lang.toUpperCase()}</li>
         <li><strong>Prestation :</strong> ${rec.serviceType}</li>
         <li><strong>Dates :</strong> ${rec.checkIn}${rec.checkOut ? ` au ${rec.checkOut}` : ''}</li>
@@ -289,11 +298,12 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
         ${beds24Badge}
         ${rec.message ? `<li><strong>Message :</strong> ${rec.message}</li>` : ''}
       </ul>
+      <p style="font-size:13px;color:#5c5850;">Astuce : cliquez simplement sur <strong>Répondre</strong> pour écrire directement à ${rec.guestName} (${rec.guestEmail}).</p>
       <p><a href="${SITE_URL}/admin/">Ouvrir le tableau de bord Admin</a></p>
     </div>
   `;
 
-  const teamText = `${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'} ${rec.reference} | ${rec.guestName} (${rec.guestEmail}, ${rec.guestPhone}) | ${rec.serviceType} | ${rec.checkIn} ${rec.checkOut} | Admin: ${SITE_URL}/admin/`;
+  const teamText = `${rec.guestName} (${rec.guestEmail} / ${rec.guestPhone}) — ${isConfirmed ? 'Confirmée Beds24' : 'En attente de confirmation'} | ${rec.reference} | ${rec.serviceType} | ${rec.checkIn}${rec.checkOut ? ' -> ' + rec.checkOut : ''} | ${rec.adults} ad., ${rec.children} enf. | Admin: ${SITE_URL}/admin/`;
 
   await Promise.all([
     sendRawEmail({
@@ -306,7 +316,8 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
     ...TEAM_EMAILS.map((teamEmail) =>
       sendRawEmail({
         to: teamEmail,
-        subject: `[${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'}] ${rec.reference} — ${rec.guestName} (${rec.serviceType})`,
+        replyTo: rec.guestEmail,
+        subject: `[${rec.guestName}] ${isConfirmed ? 'Réservation Beds24' : 'Demande de réservation'} ${rec.reference} — ${rec.checkIn}${rec.checkOut ? ` → ${rec.checkOut}` : ''}`,
         html: teamHtml,
         text: teamText,
         reference: rec.reference,
@@ -359,6 +370,7 @@ export async function sendContactNotificationEmail(rec: ContactRecord): Promise<
     TEAM_EMAILS.map((teamEmail) =>
       sendRawEmail({
         to: teamEmail,
+        replyTo: rec.email,
         subject: `[Contact] ${rec.name} — ${rec.subject}`,
         html,
         text: `Contact de ${rec.name} (${rec.email} / ${rec.phone}): ${rec.message}`,
