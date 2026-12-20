@@ -62,7 +62,7 @@ export default function SitePageRenderer({
 
   const normalizedLang = useMemo<BookingLang>(() => {
     const raw = (lang || 'fr').slice(0, 2).toLowerCase();
-    return raw === 'en' || raw === 'es' || raw === 'de' ? raw : 'fr';
+    return raw === 'en' || raw === 'es' || raw === 'de' || raw === 'it' ? raw : 'fr';
   }, [lang]);
 
   useEffect(() => {
@@ -185,7 +185,7 @@ export default function SitePageRenderer({
       if (
         form.id === 'agafay-contact-form' ||
         form.classList.contains('agf-contact-form') ||
-        (/^\/(?:(?:en|es|de)\/)?contact\b/.test(window.location.pathname) && form.querySelector('textarea'))
+        (/^\/(?:(?:en|es|de|it)\/)?contact\b/.test(window.location.pathname) && form.querySelector('textarea'))
       ) {
         e.preventDefault();
         const fd = new FormData(form);
@@ -1509,7 +1509,7 @@ export default function SitePageRenderer({
           if (currHeroBooking) {
             const rawLang = (currHeroBooking.getAttribute('data-booking-lang') || 'fr').slice(0, 2).toLowerCase();
             const safeLang: BookingLang =
-              rawLang === 'en' || rawLang === 'es' || rawLang === 'de' ? rawLang : 'fr';
+              rawLang === 'en' || rawLang === 'es' || rawLang === 'de' || rawLang === 'it' ? rawLang : 'fr';
             setHeroBookingSlot({ el: currHeroBooking, lang: safeLang });
           } else {
             setHeroBookingSlot(null);
@@ -1528,7 +1528,7 @@ export default function SitePageRenderer({
     if (lastHeroBookingSlot) {
       const rawLang = (lastHeroBookingSlot.getAttribute('data-booking-lang') || 'fr').slice(0, 2).toLowerCase();
       const safeLang: BookingLang =
-        rawLang === 'en' || rawLang === 'es' || rawLang === 'de' ? rawLang : 'fr';
+        rawLang === 'en' || rawLang === 'es' || rawLang === 'de' || rawLang === 'it' ? rawLang : 'fr';
       setHeroBookingSlot({ el: lastHeroBookingSlot, lang: safeLang });
     }
 
@@ -1606,7 +1606,7 @@ export default function SitePageRenderer({
       {modernHeroSlot
         ? createPortal(
             <SmoothScrollHero
-              lang={((lang || 'fr').slice(0, 2).toLowerCase() as 'fr' | 'en' | 'es' | 'de')}
+              lang={normalizedLang}
             />,
             modernHeroSlot
           )

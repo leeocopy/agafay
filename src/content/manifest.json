@@ -499,6 +499,146 @@
     "lang": "fr-FR",
     "title": "Galerie - Agafay Ecolodge"
   },
+  "/it": {
+    "slugKey": "it",
+    "lang": "it-IT",
+    "title": "Home - Agafay Ecolodge | L'oasi verde del deserto a Marrakech"
+  },
+  "/it/a-propos": {
+    "slugKey": "it__a-propos",
+    "lang": "it-IT",
+    "title": "Chi siamo - Agafay Ecolodge"
+  },
+  "/it/contact": {
+    "slugKey": "it__contact",
+    "lang": "it-IT",
+    "title": "Contatti - Agafay Ecolodge"
+  },
+  "/it/experiences": {
+    "slugKey": "it__experiences",
+    "lang": "it-IT",
+    "title": "Attività ed Esperienze - Agafay Ecolodge"
+  },
+  "/it/experiences/aventure-desert-et-diner": {
+    "slugKey": "it__experiences__aventure-desert-et-diner",
+    "lang": "it-IT",
+    "title": "Avventura nel deserto e cena - Agafay Ecolodge"
+  },
+  "/it/experiences/aventure-en-quad": {
+    "slugKey": "it__experiences__aventure-en-quad",
+    "lang": "it-IT",
+    "title": "Avventura in quad nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/aventure-vtt": {
+    "slugKey": "it__experiences__aventure-vtt",
+    "lang": "it-IT",
+    "title": "Avventura in MTB nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/balade-a-dos-dane": {
+    "slugKey": "it__experiences__balade-a-dos-dane",
+    "lang": "it-IT",
+    "title": "Passeggiata a dorso d'asino nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/balade-a-dos-de-chameau": {
+    "slugKey": "it__experiences__balade-a-dos-de-chameau",
+    "lang": "it-IT",
+    "title": "Passeggiata a dorso di cammello nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/cours-de-cuisine-marocaine": {
+    "slugKey": "it__experiences__cours-de-cuisine-marocaine",
+    "lang": "it-IT",
+    "title": "Corso di cucina marocchina - Agafay Ecolodge"
+  },
+  "/it/experiences/experience-buggy": {
+    "slugKey": "it__experiences__experience-buggy",
+    "lang": "it-IT",
+    "title": "Esperienza in buggy nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/pilates-et-bien-etre": {
+    "slugKey": "it__experiences__pilates-et-bien-etre",
+    "lang": "it-IT",
+    "title": "Pilates e benessere nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/vol-en-montgolfiere": {
+    "slugKey": "it__experiences__vol-en-montgolfiere",
+    "lang": "it-IT",
+    "title": "Volo in mongolfiera sul deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/experiences/yoga-et-bien-etre": {
+    "slugKey": "it__experiences__yoga-et-bien-etre",
+    "lang": "it-IT",
+    "title": "Yoga e benessere nel deserto di Agafay - Agafay Ecolodge"
+  },
+  "/it/faq": {
+    "slugKey": "it__faq",
+    "lang": "it-IT",
+    "title": "FAQ e Domande frequenti - Agafay Ecolodge"
+  },
+  "/it/galerie": {
+    "slugKey": "it__galerie",
+    "lang": "it-IT",
+    "title": "Galleria - Agafay Ecolodge"
+  },
+  "/it/lodges": {
+    "slugKey": "it__lodges",
+    "lang": "it-IT",
+    "title": "Lodges e Tende - Agafay Ecolodge"
+  },
+  "/it/lodges/chambre-royale-familiale": {
+    "slugKey": "it__lodges__chambre-royale-familiale",
+    "lang": "it-IT",
+    "title": "Camera Reale Familiare – Piscina privata - Agafay Ecolodge"
+  },
+  "/it/lodges/suite-deluxe-baignoire": {
+    "slugKey": "it__lodges__suite-deluxe-baignoire",
+    "lang": "it-IT",
+    "title": "Suite Deluxe con vasca (opzione comunicante) - Agafay Ecolodge"
+  },
+  "/it/lodges/tente-triple-vue-jardin": {
+    "slugKey": "it__lodges__tente-triple-vue-jardin",
+    "lang": "it-IT",
+    "title": "Tenda tripla – Vista giardino e bagno privato - Agafay Ecolodge"
+  },
+  "/it/lodges/tente-vue-jardin": {
+    "slugKey": "it__lodges__tente-vue-jardin",
+    "lang": "it-IT",
+    "title": "Tenda vista giardino – Bagno privato - Agafay Ecolodge"
+  },
+  "/it/lodges/tente-vue-piscine": {
+    "slugKey": "it__lodges__tente-vue-piscine",
+    "lang": "it-IT",
+    "title": "Tenda vista piscina – Bagno privato - Agafay Ecolodge"
+  },
+  "/it/mentions-legales": {
+    "slugKey": "it__mentions-legales",
+    "lang": "it-IT",
+    "title": "Note legali - Agafay Ecolodge"
+  },
+  "/it/pass-journee": {
+    "slugKey": "it__pass-journee",
+    "lang": "it-IT",
+    "title": "Day Pass - Agafay Ecolodge"
+  },
+  "/it/pass-soiree": {
+    "slugKey": "it__pass-soiree",
+    "lang": "it-IT",
+    "title": "Pass Serata - Agafay Ecolodge"
+  },
+  "/it/politique-de-confidentialite": {
+    "slugKey": "it__politique-de-confidentialite",
+    "lang": "it-IT",
+    "title": "Informativa sulla privacy - Agafay Ecolodge"
+  },
+  "/it/politique-de-cookies": {
+    "slugKey": "it__politique-de-cookies",
+    "lang": "it-IT",
+    "title": "Politica sui cookie - Agafay Ecolodge"
+  },
+  "/it/restaurant": {
+    "slugKey": "it__restaurant",
+    "lang": "it-IT",
+    "title": "Ristorante Culinarium - Agafay Ecolodge"
+  },
   "/lodges": {
     "slugKey": "lodges",
     "lang": "fr-FR",

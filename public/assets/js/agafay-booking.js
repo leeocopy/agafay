@@ -2,7 +2,7 @@
   'use strict';
 
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
-  if (['fr', 'en', 'es', 'de'].indexOf(LANG) === -1) LANG = 'fr';
+  if (['fr', 'en', 'es', 'de', 'it'].indexOf(LANG) === -1) LANG = 'fr';
 
   var I18N = {
     fr: {
@@ -104,6 +104,31 @@
       emailBtn: 'Per E-Mail senden',
       close: 'Schließen',
       required: 'Bitte füllen Sie die Pflichtfelder aus (Name, E-Mail, Telefon und Anreisedatum).'
+    },
+    it: {
+      title: 'Richiesta di prenotazione',
+      subtitle: 'Agafay Ecolodge · Deserto di Agafay, Marrakech',
+      type: 'Soggiorno o esperienza desiderata',
+      checkin: 'Data di arrivo',
+      checkout: 'Data di partenza (opzionale per Pass / Attività)',
+      adults: 'Adulti',
+      children: 'Bambini',
+      name: 'Nome completo',
+      email: 'Indirizzo e-mail',
+      phone: 'Telefono / WhatsApp',
+      message: 'Messaggio o richieste particolari',
+      submit: 'Invia richiesta',
+      sending: 'Invio in corso...',
+      successTitle: 'Richiesta registrata',
+      confirmedTitle: 'Prenotazione confermata',
+      refLabel: 'Riferimento della tua richiesta:',
+      successText: 'Grazie! Il nostro team ti risponderà entro 24 ore per confermare la disponibilità. Puoi anche inviare la richiesta direttamente tramite WhatsApp o e-mail:',
+      confirmedText: 'Il tuo alloggio è confermato e bloccato immediatamente sul nostro calendario. Puoi anche consultare il riepilogo tramite WhatsApp o e-mail:',
+      soldOutTag: 'Completo',
+      whatsapp: 'Conferma tramite WhatsApp',
+      emailBtn: 'Invia tramite e-mail',
+      close: 'Chiudi',
+      required: 'Compila tutti i campi obbligatori (nome, e-mail, telefono e data di arrivo).'
     }
   };
 
@@ -114,8 +139,8 @@
       { value: 'tente-triple-vue-jardin', baseName: 'Tente triple vue jardin', label: 'Tente triple vue jardin · 280 € / nuit' },
       { value: 'suite-deluxe-baignoire', baseName: 'Suite Deluxe avec baignoire', label: 'Suite Deluxe avec baignoire · 300 € / nuit' },
       { value: 'chambre-royale-familiale', baseName: 'Chambre Royale Familiale (Piscine privée)', label: 'Chambre Royale Familiale (Piscine privée) · 500 € / nuit' },
-      { value: 'pass-journee', label: 'Pass Journée · 400 MAD' },
-      { value: 'pass-soiree', label: 'Pass Soirée (à partir de 19h) · 550 MAD' },
+      { value: 'pass-journee', label: 'Pass Journée · 45 €' },
+      { value: 'pass-soiree', label: 'Pass Soirée (à partir de 19h) · 55 €' },
       { value: 'restaurant', label: 'Table au Restaurant Culinarium' },
       { value: 'experience', label: 'Activité / Expérience dans le désert d’Agafay' }
     ],
@@ -125,8 +150,8 @@
       { value: 'tente-triple-vue-jardin', baseName: 'Triple Tent – Garden View', label: 'Triple Tent – Garden View · €280 / night' },
       { value: 'suite-deluxe-baignoire', baseName: 'Deluxe Suite with Bathtub', label: 'Deluxe Suite with Bathtub · €300 / night' },
       { value: 'chambre-royale-familiale', baseName: 'Royal Family Suite (Private Pool)', label: 'Royal Family Suite (Private Pool) · €500 / night' },
-      { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
-      { value: 'pass-soiree', label: 'Evening Pass (from 7:00 PM) · 550 MAD' },
+      { value: 'pass-journee', label: 'Day Pass · €45' },
+      { value: 'pass-soiree', label: 'Evening Pass (from 7:00 PM) · €55' },
       { value: 'restaurant', label: 'Table at Culinarium Restaurant' },
       { value: 'experience', label: 'Desert Activity / Experience in Agafay' }
     ],
@@ -136,8 +161,8 @@
       { value: 'tente-triple-vue-jardin', baseName: 'Tienda Triple Vista Jardín', label: 'Tienda Triple Vista Jardín · 280 € / noche' },
       { value: 'suite-deluxe-baignoire', baseName: 'Suite Deluxe con Bañera', label: 'Suite Deluxe con Bañera · 300 € / noche' },
       { value: 'chambre-royale-familiale', baseName: 'Habitación Real Familiar (Piscina Privada)', label: 'Habitación Real Familiar (Piscina Privada) · 500 € / noche' },
-      { value: 'pass-journee', label: 'Day Pass · 400 MAD' },
-      { value: 'pass-soiree', label: 'Pase de Noche (desde las 19:00) · 550 MAD' },
+      { value: 'pass-journee', label: 'Day Pass · 45 €' },
+      { value: 'pass-soiree', label: 'Pase de Noche (desde las 19:00) · 55 €' },
       { value: 'restaurant', label: 'Mesa en el Restaurante Culinarium' },
       { value: 'experience', label: 'Actividad / Experiencia en el desierto de Agafay' }
     ],
@@ -147,10 +172,21 @@
       { value: 'tente-triple-vue-jardin', baseName: 'Dreibett-Zelt mit Gartenblick', label: 'Dreibett-Zelt mit Gartenblick · 280 € / Nacht' },
       { value: 'suite-deluxe-baignoire', baseName: 'Deluxe-Suite mit Badewanne', label: 'Deluxe-Suite mit Badewanne · 300 € / Nacht' },
       { value: 'chambre-royale-familiale', baseName: 'Königliches Familienzimmer (Privatpool)', label: 'Königliches Familienzimmer (Privatpool) · 500 € / Nacht' },
-      { value: 'pass-journee', label: 'Tagespass (Day Pass) · 400 MAD' },
-      { value: 'pass-soiree', label: 'Abendpass (ab 19:00 Uhr) · 550 MAD' },
+      { value: 'pass-journee', label: 'Tagespass (Day Pass) · 45 €' },
+      { value: 'pass-soiree', label: 'Abendpass (ab 19:00 Uhr) · 55 €' },
       { value: 'restaurant', label: 'Tisch im Restaurant Culinarium' },
       { value: 'experience', label: 'Aktivität / Erlebnis in der Agafay-Wüste' }
+    ],
+    it: [
+      { value: 'tente-vue-piscine', baseName: 'Tenda vista piscina', label: 'Tenda vista piscina · 200 € / notte' },
+      { value: 'tente-vue-jardin', baseName: 'Tenda vista giardino', label: 'Tenda vista giardino · 200 € / notte' },
+      { value: 'tente-triple-vue-jardin', baseName: 'Tenda tripla vista giardino', label: 'Tenda tripla vista giardino · 280 € / notte' },
+      { value: 'suite-deluxe-baignoire', baseName: 'Suite Deluxe con vasca', label: 'Suite Deluxe con vasca · 300 € / notte' },
+      { value: 'chambre-royale-familiale', baseName: 'Camera Reale Familiare (Piscina privata)', label: 'Camera Reale Familiare (Piscina privata) · 500 € / notte' },
+      { value: 'pass-journee', label: 'Day Pass · 45 €' },
+      { value: 'pass-soiree', label: 'Pass Serata (dalle 19:00) · 55 €' },
+      { value: 'restaurant', label: 'Tavolo al Ristorante Culinarium' },
+      { value: 'experience', label: 'Attività / Esperienza nel deserto di Agafay' }
     ]
   };
   var OPTIONS = OPTIONS_BY_LANG[LANG] || OPTIONS_BY_LANG.fr;
@@ -346,7 +382,7 @@
           modal.querySelector('#abm-ref-code').insertAdjacentElement('afterend', trackEl);
         }
         trackEl.href = trackingUrl;
-        trackEl.textContent = LANG === 'en' ? 'Track my request online →' : LANG === 'es' ? 'Seguir mi solicitud en línea →' : LANG === 'de' ? 'Anfrage online verfolgen →' : 'Suivre ma demande en ligne →';
+        trackEl.textContent = LANG === 'en' ? 'Track my request online →' : LANG === 'es' ? 'Seguir mi solicitud en línea →' : LANG === 'de' ? 'Anfrage online verfolgen →' : LANG === 'it' ? 'Segui la mia richiesta online →' : 'Suivre ma demande en ligne →';
 
         modal.querySelector('#abm-wa-link').href = 'https://wa.me/212661616836?text=' + encodeURIComponent(summary);
         modal.querySelector('#abm-mail-link').href =
@@ -383,8 +419,8 @@
             var live = data.rooms[optEl.value];
             if (!meta || !meta.baseName || !live) continue;
             var priceText = live.totalPriceEur != null && ci && co && co > ci
-              ? (LANG === 'en' ? 'Total €' + live.totalPriceEur : 'Total ' + live.totalPriceEur + ' €')
-              : (LANG === 'en' ? '€' + live.nightlyRateEur + ' / night' : LANG === 'es' ? live.nightlyRateEur + ' € / noche' : LANG === 'de' ? live.nightlyRateEur + ' € / Nacht' : live.nightlyRateEur + ' € / nuit');
+              ? (LANG === 'en' ? 'Total €' + live.totalPriceEur : LANG === 'it' ? 'Totale ' + live.totalPriceEur + ' €' : 'Total ' + live.totalPriceEur + ' €')
+              : (LANG === 'en' ? '€' + live.nightlyRateEur + ' / night' : LANG === 'es' ? live.nightlyRateEur + ' € / noche' : LANG === 'de' ? live.nightlyRateEur + ' € / Nacht' : LANG === 'it' ? live.nightlyRateEur + ' € / notte' : live.nightlyRateEur + ' € / nuit');
             var statusTag = ci && co && co > ci && !live.available ? ' (' + t.soldOutTag + ')' : '';
             optEl.textContent = meta.baseName + ' · ' + priceText + statusTag;
           }

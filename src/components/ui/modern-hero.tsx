@@ -23,12 +23,12 @@ export interface SmoothScrollHeroProps {
   centerImage?: string;
   photos?: ParallaxPhotoItem[];
   backgroundColor?: string;
-  lang?: 'fr' | 'en' | 'es' | 'de';
+  lang?: 'fr' | 'en' | 'es' | 'de' | 'it';
 }
 
 const DEFAULT_CENTER_IMAGE = '/PHOTO/799870323.webp';
 
-const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de', string[]> = {
+const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de' | 'it', string[]> = {
   fr: [
     'Piscine panoramique et oasis d’Agafay Ecolodge',
     'Vue panoramique sur le désert d’Agafay et les tentes',
@@ -52,6 +52,12 @@ const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de', string[]> = {
     'Panoramablick auf die Agafay-Wüste und die Zelte',
     'Königliche Suite und marokkanische Lebenskunst',
     'Entspannung und dezenter Luxus im Herzen der Wüste',
+  ],
+  it: [
+    'Piscina panoramica e oasi di Agafay Ecolodge',
+    'Vista panoramica sul deserto di Agafay e le tende',
+    'Suite Reale e autentica ospitalità marocchina',
+    'Relax e lusso discreto nel cuore del deserto',
   ],
 };
 

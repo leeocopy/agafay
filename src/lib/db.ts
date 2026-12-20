@@ -9,7 +9,7 @@ export type ReservationStatus =
   | 'refusee'
   | 'annulee';
 
-export type SupportedLang = 'fr' | 'en' | 'es' | 'de';
+export type SupportedLang = 'fr' | 'en' | 'es' | 'de' | 'it';
 
 export interface StatusHistoryEntry {
   status: ReservationStatus;
@@ -139,7 +139,7 @@ export function createReservation(input: {
 }): ReservationRecord {
   const db = readDb();
   const now = new Date().toISOString();
-  const lang = (['fr', 'en', 'es', 'de'].includes((input.lang || '').toLowerCase())
+  const lang = (['fr', 'en', 'es', 'de', 'it'].includes((input.lang || '').toLowerCase())
     ? (input.lang || 'fr').toLowerCase()
     : 'fr') as SupportedLang;
   const status: ReservationStatus = input.initialStatus || 'en_attente';
@@ -273,7 +273,7 @@ export function createContact(input: {
   lang?: string;
 }): ContactRecord {
   const db = readDb();
-  const lang = (['fr', 'en', 'es', 'de'].includes((input.lang || '').toLowerCase())
+  const lang = (['fr', 'en', 'es', 'de', 'it'].includes((input.lang || '').toLowerCase())
     ? (input.lang || 'fr').toLowerCase()
     : 'fr') as SupportedLang;
 

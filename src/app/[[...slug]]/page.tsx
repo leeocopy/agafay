@@ -20,7 +20,7 @@ export async function generateMetadata(props: {
 
   const canonicalPath = page.route === '/' ? '/' : `${page.route}/`;
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
-  const baseRoute = page.route.replace(/^\/(?:en|es|de)(?:\/|$)/, '/') || '/';
+  const baseRoute = page.route.replace(/^\/(?:en|es|de|it)(?:\/|$)/, '/') || '/';
   const baseSlash = baseRoute === '/' ? '/' : `${baseRoute}/`;
   const langPath = (l: string) => (baseRoute === '/' ? `/${l}/` : `/${l}${baseSlash}`);
 
@@ -34,6 +34,7 @@ export async function generateMetadata(props: {
         en: `${SITE_URL}${langPath('en')}`,
         es: `${SITE_URL}${langPath('es')}`,
         de: `${SITE_URL}${langPath('de')}`,
+        it: `${SITE_URL}${langPath('it')}`,
         'x-default': `${SITE_URL}${baseSlash}`,
       },
     },

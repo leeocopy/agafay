@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       en: `${SITE_URL}/en/blog/`,
       es: `${SITE_URL}/es/blog/`,
       de: `${SITE_URL}/de/blog/`,
+      it: `${SITE_URL}/it/blog/`,
       'x-default': `${SITE_URL}/blog/`,
     },
   },

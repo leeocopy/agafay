@@ -8,8 +8,13 @@ import {
 } from './db';
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:8080').replace(/\/$/, '');
-const TEAM_EMAIL = process.env.TEAM_NOTIFICATION_EMAIL || 'reservation@agafayecolodge.com';
-const EMAIL_FROM = process.env.EMAIL_FROM || 'Agafay Ecolodge <reservation@agafayecolodge.com>';
+const DEFAULT_TEAM_EMAILS = ['contact@agafayecolodge.com', 'agafayecolodge@gmail.com'];
+const TEAM_EMAILS = (
+  process.env.TEAM_NOTIFICATION_EMAIL
+    ? process.env.TEAM_NOTIFICATION_EMAIL.split(',').map((s) => s.trim()).filter(Boolean)
+    : DEFAULT_TEAM_EMAILS
+);
+const EMAIL_FROM = process.env.EMAIL_FROM || 'Agafay Ecolodge <contact@agafayecolodge.com>';
 
 const STATUS_LABELS: Record<SupportedLang, Record<ReservationStatus, string>> = {
   fr: {
@@ -39,6 +44,13 @@ const STATUS_LABELS: Record<SupportedLang, Record<ReservationStatus, string>> = 
     confirmee: 'Bestätigt',
     refusee: 'Nicht verfügbar',
     annulee: 'Storniert',
+  },
+  it: {
+    en_attente: 'In attesa di verifica',
+    en_cours: 'In lavorazione',
+    confirmee: 'Confermata',
+    refusee: 'Non disponibile',
+    annulee: 'Annullata',
   },
 };
 
@@ -107,6 +119,19 @@ const GUEST_COPY: Record<
     introStatus: (st) => `Der Status Ihrer Buchungsanfrage lautet jetzt: ${st}.`,
     trackCta: 'Meine Anfrage online verfolgen',
     footer: 'Agafay Ecolodge · Agafay-Wüste, Marrakesch · +212 666 56 38 71',
+  },
+  it: {
+    subjectNew: (ref) => `La tua richiesta di prenotazione ${ref} — Agafay Ecolodge`,
+    subjectConfirmed: (ref) => `Prenotazione confermata ${ref} — Agafay Ecolodge`,
+    subjectStatus: (ref, st) => `Aggiornamento sulla richiesta ${ref}: ${st} — Agafay Ecolodge`,
+    greeting: (n) => `Ciao ${n},`,
+    introNew:
+      'Abbiamo ricevuto la tua richiesta di prenotazione presso Agafay Ecolodge. Il nostro team verificherà la disponibilità e risponderà entro 24 ore.',
+    introConfirmed:
+      'La tua prenotazione presso Agafay Ecolodge è confermata. Qui sotto trovi il riepilogo del tuo soggiorno.',
+    introStatus: (st) => `Lo stato della tua richiesta di prenotazione è ora: ${st}.`,
+    trackCta: 'Segui la mia richiesta online',
+    footer: 'Agafay Ecolodge · Deserto di Agafay, Marrakech · +212 666 56 38 71',
   },
 };
 
@@ -278,13 +303,15 @@ export async function sendReservationCreatedEmails(rec: ReservationRecord): Prom
       text: guestText,
       reference: rec.reference,
     }),
-    sendRawEmail({
-      to: TEAM_EMAIL,
-      subject: `[${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'}] ${rec.reference} — ${rec.guestName} (${rec.serviceType})`,
-      html: teamHtml,
-      text: teamText,
-      reference: rec.reference,
-    }),
+    ...TEAM_EMAILS.map((teamEmail) =>
+      sendRawEmail({
+        to: teamEmail,
+        subject: `[${isConfirmed ? 'Confirmée Beds24' : 'Nouvelle demande'}] ${rec.reference} — ${rec.guestName} (${rec.serviceType})`,
+        html: teamHtml,
+        text: teamText,
+        reference: rec.reference,
+      })
+    ),
   ]);
 }
 
@@ -328,11 +355,15 @@ export async function sendContactNotificationEmail(rec: ContactRecord): Promise<
       <p style="background:#f7f5f0;padding:16px;border-radius:8px;">${rec.message}</p>
     </div>
   `;
-  await sendRawEmail({
-    to: TEAM_EMAIL,
-    subject: `[Contact] ${rec.name} — ${rec.subject}`,
-    html,
-    text: `Contact de ${rec.name} (${rec.email} / ${rec.phone}): ${rec.message}`,
-  });
+  await Promise.all(
+    TEAM_EMAILS.map((teamEmail) =>
+      sendRawEmail({
+        to: teamEmail,
+        subject: `[Contact] ${rec.name} — ${rec.subject}`,
+        html,
+        text: `Contact de ${rec.name} (${rec.email} / ${rec.phone}): ${rec.message}`,
+      })
+    )
+  );
 }
 

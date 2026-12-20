@@ -1,4 +1,4 @@
-export type BlogLang = 'fr' | 'en' | 'es' | 'de';
+export type BlogLang = 'fr' | 'en' | 'es' | 'de' | 'it';
 
 interface Article {
   slug: string;
@@ -56,7 +56,7 @@ const BLOG_COPY: Record<
         date: 'Octobre 2026',
         readTime: '3 min',
         image: '/PHOTO/799870468.webp',
-        title: 'Pass Journée (400 MAD) ou Pass Soirée (550 MAD) : quelle formule choisir ?',
+        title: 'Pass Journée (45 €) ou Pass Soirée (55 €) : quelle formule choisir ?',
         excerpt: 'Que vous souhaitiez passer une journée détente au bord de notre piscine panoramique avec déjeuner, ou vivre la magie du coucher du soleil suivi d’un dîner traditionnel dès 19h, nos formules à la journée s’adaptent à votre programme à Marrakech.',
         ctaHref: '/pass-soiree/',
         ctaLabel: 'Voir le Pass Soirée',
@@ -108,7 +108,7 @@ const BLOG_COPY: Record<
         date: 'October 2026',
         readTime: '3 min',
         image: '/PHOTO/799870468.webp',
-        title: 'Day Pass (400 MAD) or Evening Pass (550 MAD): Which Experience Should You Choose?',
+        title: 'Day Pass (45 €) or Evening Pass (55 €): Which Experience Should You Choose?',
         excerpt: 'Whether you wish to unwind all day by our panoramic swimming pool with lunch included, or witness a desert sunset followed by a traditional dinner from 7:00 PM, our day passes fit seamlessly into your Marrakech itinerary.',
         ctaHref: '/en/pass-soiree/',
         ctaLabel: 'View the Evening Pass',
@@ -160,7 +160,7 @@ const BLOG_COPY: Record<
         date: 'Octubre 2026',
         readTime: '3 min',
         image: '/PHOTO/799870468.webp',
-        title: 'Day Pass (400 MAD) o Pase de Noche (550 MAD): ¿qué fórmula elegir?',
+        title: 'Day Pass (45 €) o Pase de Noche (55 €): ¿qué fórmula elegir?',
         excerpt: 'Ya sea para pasar un día relajado junto a nuestra piscina panorámica con almuerzo incluido, o disfrutar de la magia del atardecer seguido de una cena tradicional desde las 19:00, nuestros pases se adaptan a su viaje a Marrakech.',
         ctaHref: '/es/pass-soiree/',
         ctaLabel: 'Ver el Pase de Noche',
@@ -212,7 +212,7 @@ const BLOG_COPY: Record<
         date: 'Oktober 2026',
         readTime: '3 Min.',
         image: '/PHOTO/799870468.webp',
-        title: 'Tagespass (400 MAD) oder Abendpass (550 MAD): Welches Paket passt zu Ihnen?',
+        title: 'Tagespass (45 €) oder Abendpass (55 €): Welches Paket passt zu Ihnen?',
         excerpt: 'Ob ein entspannter Tag an unserem Panoramapool inklusive Mittagessen oder ein magischer Sonnenuntergang mit traditionellem Dinner ab 19:00 Uhr – unsere Tagesangebote passen ideal in Ihren Marrakesch-Aufenthalt.',
         ctaHref: '/de/pass-soiree/',
         ctaLabel: 'Zum Abendpass',
@@ -227,6 +227,47 @@ const BLOG_COPY: Record<
         excerpt: 'Heißluftballonfahrt bei Sonnenaufgang, Kamel- oder Eselritt, Mountainbike-, Quad- und Buggy-Touren sowie Yoga, Pilates und marokkanische Kochkurse: Gestalten Sie Ihren Aufenthalt zwischen Abenteuer und Entspannung.',
         ctaHref: '/de/experiences/',
         ctaLabel: 'Alle 10 Erlebnisse entdecken',
+      },
+    ],
+  },
+  it: {
+    nav: { lodges: 'Lodge', experiences: 'Esperienze', restaurant: 'Ristorante', faq: 'FAQ', book: 'Prenota' },
+    kicker: 'Diario dell’oasi',
+    heading: 'Ispirazioni dal deserto di Agafay',
+    subtitle: 'Guide pratiche, storie culinarie e consigli per preparare il tuo soggiorno eco-lusso a 20 minuti da Marrakech.',
+    articles: [
+      {
+        slug: 'desert-agafay-guide-complet',
+        category: 'Destinazione',
+        date: 'Dicembre 2026',
+        readTime: '4 min',
+        image: '/PHOTO/799870323.webp',
+        title: 'Deserto di Agafay: perché questa oasi minerale a 20 minuti da Marrakech affascina i viaggiatori',
+        excerpt: 'A differenza delle dune di sabbia del Sahara, il deserto di Agafay rivela rilievi rocciosi lunari di fronte alle cime innevate dell’Atlante. Tutto ciò che serve per vivere la luce dorata, il silenzio e la nostra oasi verde.',
+        ctaHref: '/it/lodges/',
+        ctaLabel: 'Scopri i nostri 5 alloggi',
+      },
+      {
+        slug: 'culinarium-gastronomie-marocaine',
+        category: 'Gastronomia',
+        date: 'Novembre 2026',
+        readTime: '3 min',
+        image: '/PHOTO/799870495.webp',
+        title: 'Culinarium: tre appuntamenti gourmet dalla colazione alla cena sotto le stelle',
+        excerpt: 'Al ristorante Culinarium ogni momento ha il suo ritmo: colazione dalle 7:30 alle 11:00 di fronte al deserto, pranzo fresco dalle 12:00 alle 15:30 a bordo piscina e cena a lume di candela dalle 19:00 alle 22:30.',
+        ctaHref: '/it/restaurant/',
+        ctaLabel: 'Scopri il ristorante Culinarium',
+      },
+      {
+        slug: 'pass-journee-ou-pass-soiree-agafay',
+        category: 'Esperienze',
+        date: 'Ottobre 2026',
+        readTime: '3 min',
+        image: '/PHOTO/799870546.webp',
+        title: 'Pass Giornaliero o Pass Serale: come vivere Agafay anche senza pernottare',
+        excerpt: 'Che tu voglia trascorrere una giornata rilassante in piscina con pranzo (45 €) o una serata magica con cena sotto le stelle e falò dalle 19:00 (55 €), le nostre formule aprono le porte dell’oasi.',
+        ctaHref: '/it/pass-journee/',
+        ctaLabel: 'Scopri i nostri Pass',
       },
     ],
   },
@@ -269,6 +310,7 @@ export function BlogView({ lang = 'fr' }: { lang?: BlogLang }) {
                 <a href="/en/blog/" style={{ color: lang === 'en' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'en' ? 700 : 400 }}>EN</a>
                 <a href="/es/blog/" style={{ color: lang === 'es' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'es' ? 700 : 400 }}>ES</a>
                 <a href="/de/blog/" style={{ color: lang === 'de' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'de' ? 700 : 400 }}>DE</a>
+                <a href="/it/blog/" style={{ color: lang === 'it' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'it' ? 700 : 400 }}>IT</a>
               </span>
             </div>
           </nav>

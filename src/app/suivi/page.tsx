@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-type SuiviLang = 'fr' | 'en' | 'es' | 'de';
+type SuiviLang = 'fr' | 'en' | 'es' | 'de' | 'it';
 
 interface HistoryItem {
   status: string;
@@ -174,6 +174,36 @@ const SUIVI_COPY: Record<
       annulee: 'Storniert',
     },
   },
+  it: {
+    locale: 'it-IT',
+    newRequest: 'Nuova richiesta',
+    title: 'Segui la tua richiesta',
+    subtitle: 'Consulta in tempo reale lo stato della tua richiesta di soggiorno, Day Pass, Pass Serata o esperienza nel deserto di Agafay.',
+    refLabel: 'Riferimento (es. AGF-20261210-ABCD)',
+    tokenLabel: 'Codice privato di tracciamento (ricevuto via e-mail)',
+    tokenPlaceholder: 'Codice privato',
+    submit: 'Consulta la mia richiesta',
+    loading: 'Ricerca in corso...',
+    notFound: 'Richiesta non trovata o link non valido.',
+    networkErr: 'Impossibile contattare il server. Riprova.',
+    refHeading: 'RIFERIMENTO',
+    guest: 'Ospite',
+    service: 'Servizio',
+    dates: 'Date',
+    participants: 'Partecipanti',
+    adultSuffix: 'adulto/i',
+    childSuffix: 'bambino/i',
+    teamMessage: 'Messaggio dal team di Agafay Ecolodge',
+    historyTitle: 'Cronologia della richiesta',
+    suspenseFallback: 'Caricamento...',
+    statuses: {
+      en_attente: 'In attesa di verifica',
+      en_cours: 'In elaborazione',
+      confirmee: 'Confermata',
+      refusee: 'Non disponibile',
+      annulee: 'Annullata',
+    },
+  },
 };
 
 const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
@@ -187,7 +217,7 @@ const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
 function SuiviContent() {
   const params = useSearchParams();
   const rawLang = (params.get('lang') || 'fr').slice(0, 2).toLowerCase();
-  const lang: SuiviLang = rawLang === 'en' || rawLang === 'es' || rawLang === 'de' ? rawLang : 'fr';
+  const lang: SuiviLang = rawLang === 'en' || rawLang === 'es' || rawLang === 'de' || rawLang === 'it' ? rawLang : 'fr';
   const t = SUIVI_COPY[lang];
   const prefix = lang === 'fr' ? '' : `/${lang}`;
   const homeHref = lang === 'fr' ? '/' : `/${lang}/`;
@@ -258,7 +288,7 @@ function SuiviContent() {
           </a>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <span style={{ display: 'inline-flex', gap: 8, fontSize: 12 }}>
-              {(['fr', 'en', 'es', 'de'] as SuiviLang[]).map((l) => (
+              {(['fr', 'en', 'es', 'de', 'it'] as SuiviLang[]).map((l) => (
                 <a
                   key={l}
                   href={langQuery(l)}

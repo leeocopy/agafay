@@ -42,6 +42,12 @@ function unavailableMessage(
       insufficient_units: `Nicht genügend Einheiten für diese Daten verfügbar.`,
       sold_out: `Diese Unterkunft ist für die gewählten Daten ausgebucht.`,
     },
+    it: {
+      min_stay: `Soggiorno minimo richiesto per queste date: ${minStay} notte/i.`,
+      max_guests: `Capacità massima di questo alloggio: ${maxPeople} persona/e per unità.`,
+      insufficient_units: `Non ci sono abbastanza unità disponibili per queste date.`,
+      sold_out: `Questo alloggio è al completo per le date selezionate.`,
+    },
   };
   return (copy[lang] || copy.fr)[reason || 'sold_out'];
 }
@@ -79,7 +85,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Adresse e-mail invalide.' }, { status: 400 });
     }
 
-    const lang = (['fr', 'en', 'es', 'de'].includes(String(body.lang || '').toLowerCase())
+    const lang = (['fr', 'en', 'es', 'de', 'it'].includes(String(body.lang || '').toLowerCase())
       ? String(body.lang).toLowerCase()
       : 'fr') as SupportedLang;
     const adults = Math.max(1, Number(body.adults) || 2);

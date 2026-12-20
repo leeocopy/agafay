@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, ChevronDown, ChevronLeft, ChevronRight, Minus, Plus, Search } from 'lucide-react';
 
-export type BookingLang = 'fr' | 'en' | 'es' | 'de';
+export type BookingLang = 'fr' | 'en' | 'es' | 'de' | 'it';
 
 interface HeroBookingBarProps {
   lang?: BookingLang;
@@ -36,6 +36,7 @@ const HERO_ROOMS: HeroRoomInfo[] = [
       en: 'Pool View Tent',
       es: 'Tienda Vista Piscina',
       de: 'Zelt mit Poolblick',
+      it: 'Tenda Vista Piscina',
     },
   },
   {
@@ -47,6 +48,7 @@ const HERO_ROOMS: HeroRoomInfo[] = [
       en: 'Garden View Tent',
       es: 'Tienda Vista Jardín',
       de: 'Zelt mit Gartenblick',
+      it: 'Tenda Vista Giardino',
     },
   },
   {
@@ -58,6 +60,7 @@ const HERO_ROOMS: HeroRoomInfo[] = [
       en: 'Triple Tent – Garden View',
       es: 'Tienda Triple Jardín',
       de: 'Dreibett-Zelt Gartenblick',
+      it: 'Tenda Tripla Giardino',
     },
   },
   {
@@ -69,6 +72,7 @@ const HERO_ROOMS: HeroRoomInfo[] = [
       en: 'Deluxe Suite Bathtub',
       es: 'Suite Deluxe Bañera',
       de: 'Deluxe-Suite Badewanne',
+      it: 'Suite Deluxe Vasca Spa',
     },
   },
   {
@@ -80,6 +84,7 @@ const HERO_ROOMS: HeroRoomInfo[] = [
       en: 'Royal Family Suite',
       es: 'Habitación Real Familiar',
       de: 'Königliches Familienzimmer',
+      it: 'Suite Reale Familiare',
     },
   },
 ];
@@ -265,6 +270,40 @@ const COPY: Record<
     nextMonth: 'Nächster Monat',
     weekdays: ['M', 'D', 'M', 'D', 'F', 'S', 'S'],
     locale: 'de-DE',
+  },
+  it: {
+    arrival: 'ARRIVO',
+    departure: 'PARTENZA',
+    roomLabel: 'ALLOGGIO',
+    allRooms: 'Tutti gli alloggi',
+    fromPrice: (p) => `Da ${p} € / notte`,
+    perNight: (p) => `${p} € / notte`,
+    totalStay: (p) => `${p} €`,
+    availableTag: 'Disponibile',
+    soldOutTag: 'Al completo',
+    minStayTag: (n) => `Min. ${n} notti`,
+    maxGuestsTag: (n) => `Max. ${n} ospiti`,
+    guests: 'OSPITI',
+    chooseDate: 'Scegli data',
+    cta: 'Verifica disponibilità',
+    adultOne: 'adulto',
+    adultMany: 'adulti',
+    childOne: 'bambino',
+    childMany: 'bambini',
+    roomOne: 'camera',
+    roomMany: 'camere',
+    adultsLabel: 'Adulti',
+    adultsHint: 'Da 13 anni',
+    childrenLabel: 'Bambini',
+    childrenHint: '3–12 anni',
+    roomsLabel: 'Camere / Lodge',
+    roomsHint: 'Max. 4 alloggi',
+    clearDates: 'Cancella',
+    done: 'Applica',
+    prevMonth: 'Mese precedente',
+    nextMonth: 'Mese successivo',
+    weekdays: ['L', 'M', 'M', 'G', 'V', 'S', 'D'],
+    locale: 'it-IT',
   },
 };
 

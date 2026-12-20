@@ -174,7 +174,7 @@
           lang = (window.parent.document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
         } catch (e) {}
       }
-      if (['fr', 'en', 'es', 'de'].indexOf(lang) === -1) lang = 'fr';
+      if (['fr', 'en', 'es', 'de', 'it'].indexOf(lang) === -1) lang = 'fr';
       document.documentElement.lang = lang;
       if (lang === 'fr') return;
 
@@ -235,6 +235,25 @@
           shareTitle: 'Agafay Ecolodge teilen',
           copyLink: 'Link kopieren',
           close: 'Schließen'
+        },
+        it: {
+          title: 'Agafay Ecolodge — Una nuova dimensione di benessere',
+          heroLines: [
+            { text: 'Una', italic: false },
+            { text: 'nuova', italic: true },
+            { text: 'dimensione', italic: false },
+            { text: 'di benessere', italic: false }
+          ],
+          ch1H2: 'Alimentati dalla natura nel cuore del deserto di Agafay.',
+          ch1P: 'A soli 20 minuti da Marrakech, Agafay Ecolodge è nato da una profonda passione per la natura, il deserto di Agafay e l’arte di vivere marocchina. Alimentata principalmente a energia solare, la nostra oasi verde unisce lusso discreto, serenità assoluta e rispetto per l’ambiente.',
+          condP: 'Tra dune minerali, giardini rigogliosi e le vette dell’Atlante, ogni istante invita a rallentare.',
+          ch2H2: 'Cosa significa <em>benessere</em><br />ad Agafay?',
+          ctaP: 'Dal relax al sole con il nostro Day Pass alle serate magiche sotto le stelle con il nostro Pass Serata, ogni esperienza è pensata per te.<br /><em>Una parentesi fuori dal tempo.</em>',
+          deeper: 'Vivi l’esperienza Agafay...',
+          share: 'Condividi',
+          shareTitle: 'Condividi Agafay Ecolodge',
+          copyLink: 'Copia link',
+          close: 'Chiudi'
         }
       };
 
