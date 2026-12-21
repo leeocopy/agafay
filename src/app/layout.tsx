@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DeferredFonts from '@/components/DeferredFonts';
+import AmbientAudioPlayer from '@/components/AmbientAudioPlayer';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com';
 
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
         <DeferredFonts />
         {children}
+        <AmbientAudioPlayer />
       </body>
     </html>
   );
