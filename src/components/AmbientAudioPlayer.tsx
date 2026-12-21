@@ -19,35 +19,65 @@ export default function AmbientAudioPlayer() {
     setMounted(true);
   }, []);
 
-  // Gentle auto-start on first user interaction unless user explicitly muted it
+  // Try immediate autoplay on page open, and fall back to the very first user gesture if browser blocks it
   useEffect(() => {
     if (!mounted || isHiddenRoute) return;
     const saved = typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_KEY) : null;
     if (saved === 'off') return;
 
-    const tryStart = (e: Event) => {
-      // Ignore clicks directly on the audio button itself (handled by toggle)
-      const target = e.target as HTMLElement | null;
-      if (target?.closest?.('[data-agafay-audio-btn]')) return;
+    let cancelled = false;
+    const gestureEvents: Array<keyof WindowEventMap> = [
+      'pointerdown',
+      'touchstart',
+      'click',
+      'keydown',
+      'scroll',
+    ];
 
+    const cleanupListeners = () => {
+      gestureEvents.forEach((ev) => window.removeEventListener(ev, onGesture));
+    };
+
+    const attemptPlay = () => {
       const audio = audioRef.current;
-      if (!audio || !audio.paused) return;
+      if (!audio || cancelled) return;
+      if (!audio.paused) {
+        setIsPlaying(true);
+        cleanupListeners();
+        return;
+      }
       audio.volume = TARGET_VOLUME;
       audio
         .play()
         .then(() => {
+          if (cancelled) return;
           setIsPlaying(true);
-          window.localStorage.setItem(STORAGE_KEY, 'on');
+          cleanupListeners();
         })
         .catch(() => {
-          // Autoplay blocked; user can still click the button manually
+          // Browser blocked autoplay; keep listeners active for the first gesture
         });
-      window.removeEventListener('pointerdown', tryStart);
     };
 
-    window.addEventListener('pointerdown', tryStart, { passive: true, once: true });
+    const onGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[data-agafay-audio-btn]')) return;
+      if (window.localStorage.getItem(STORAGE_KEY) === 'off') {
+        cleanupListeners();
+        return;
+      }
+      attemptPlay();
+    };
+
+    // 1. Try immediately on open
+    attemptPlay();
+
+    // 2. Retry on first scroll/tap/click/key if browser blocked immediate autoplay
+    gestureEvents.forEach((ev) => window.addEventListener(ev, onGesture, { passive: true }));
+
     return () => {
-      window.removeEventListener('pointerdown', tryStart);
+      cancelled = true;
+      cleanupListeners();
     };
   }, [mounted, isHiddenRoute]);
 
@@ -81,8 +111,9 @@ export default function AmbientAudioPlayer() {
       <audio
         ref={audioRef}
         src="/assets/audio/agafay-music.mp3"
+        autoPlay
         loop
-        preload="none"
+        preload="auto"
         aria-hidden="true"
       />
       <style>{`
