@@ -61,12 +61,12 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 200,
     surfaceM2: 36,
     photos: [
-      '/PHOTO/799870323.webp',
-      '/PHOTO/799870468.webp',
-      '/PHOTO/799870476.webp',
-      '/PHOTO/797158485.webp',
-      '/PHOTO/799870546.webp',
-      '/PHOTO/799885023.webp',
+      '/PHOTO/new/piscine-tent-1.jpg',
+      '/PHOTO/new/piscine-tent-bath-1.jpg',
+      '/PHOTO/new/piscine-tent-view-1.jpg',
+      '/PHOTO/new/piscine-tent-2.jpg',
+      '/PHOTO/new/piscine-tent-bath-2.jpg',
+      '/PHOTO/new/piscine-tent-view-2.jpg',
     ],
     copy: {
       fr: {
@@ -156,12 +156,12 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 200,
     surfaceM2: 36,
     photos: [
-      '/PHOTO/799870401.webp',
-      '/PHOTO/799870425.webp',
-      '/PHOTO/799870479.webp',
-      '/PHOTO/799870558.webp',
-      '/PHOTO/797158485.webp',
-      '/PHOTO/799885039.webp',
+      '/PHOTO/new/jardin-tent-1.jpg',
+      '/PHOTO/new/jardin-terrace-1.jpg',
+      '/PHOTO/new/jardin-tent-doors.jpg',
+      '/PHOTO/new/jardin-tent-2.jpg',
+      '/PHOTO/new/jardin-terrace-2.jpg',
+      '/PHOTO/new/jardin-walkway.jpg',
     ],
     copy: {
       fr: {
@@ -251,12 +251,12 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 280,
     surfaceM2: 44,
     photos: [
-      '/PHOTO/799870451.webp',
-      '/PHOTO/799870467.webp',
-      '/PHOTO/799870488.webp',
-      '/PHOTO/799870401.webp',
-      '/PHOTO/799870556.webp',
-      '/PHOTO/799885095.webp',
+      '/PHOTO/new/triple-tent-1.jpg',
+      '/PHOTO/new/triple-tent-2.jpg',
+      '/PHOTO/new/triple-family-2.jpg',
+      '/PHOTO/new/triple-tent-3.jpg',
+      '/PHOTO/new/triple-tent-4.jpg',
+      '/PHOTO/new/triple-family-1.jpg',
     ],
     copy: {
       fr: {
@@ -446,12 +446,12 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 500,
     surfaceM2: 75,
     photos: [
-      '/PHOTO/799870530.webp',
-      '/PHOTO/799870527.webp',
-      '/PHOTO/799870537.webp',
-      '/PHOTO/799870495.webp',
-      '/PHOTO/799870323.webp',
-      '/PHOTO/799885114.webp',
+      '/PHOTO/new/royale-bed-pool-1.jpg',
+      '/PHOTO/new/royale-pool-1.jpg',
+      '/PHOTO/new/royale-bed-1.jpg',
+      '/PHOTO/new/royale-terrace-pool.jpg',
+      '/PHOTO/new/royale-pool-2.jpg',
+      '/PHOTO/new/royale-exterior.jpg',
     ],
     copy: {
       fr: {

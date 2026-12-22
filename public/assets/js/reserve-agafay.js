@@ -676,13 +676,13 @@
   const CURR_UNIT = LANG === 'fr' ? { nuit: '€', mad: 'MAD' } : LANG === 'en' ? { nuit: '€', mad: 'MAD' } : LANG === 'es' ? { nuit: '€', mad: 'MAD' } : { nuit: '€', mad: 'MAD' };
 
   const baseRooms = [
-    { id: "tente-vue-piscine", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870323.jpg", "/PHOTO/799870468.jpg", "/PHOTO/799870476.jpg"] },
-    { id: "tente-vue-jardin", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870401.jpg", "/PHOTO/799870425.jpg", "/PHOTO/799870479.jpg"] },
-    { id: "tente-triple-vue-jardin", min: 1, max: 4, price: 280, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870451.jpg", "/PHOTO/799870467.jpg", "/PHOTO/799870488.jpg"] },
+    { id: "tente-vue-piscine", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/piscine-tent-1.jpg", "/PHOTO/new/piscine-tent-bath-1.jpg", "/PHOTO/new/piscine-tent-view-1.jpg"] },
+    { id: "tente-vue-jardin", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/jardin-tent-1.jpg", "/PHOTO/new/jardin-terrace-1.jpg", "/PHOTO/new/jardin-tent-doors.jpg"] },
+    { id: "tente-triple-vue-jardin", min: 1, max: 4, price: 280, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/triple-tent-1.jpg", "/PHOTO/new/triple-tent-2.jpg", "/PHOTO/new/triple-family-2.jpg"] },
     { id: "suite-deluxe-baignoire", min: 1, max: 2, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"] },
-    { id: "chambre-royale-familiale", min: 1, max: 3, price: 500, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870530.jpg", "/PHOTO/799870527.jpg", "/PHOTO/799870537.jpg"] },
-    { id: "pass-journee", min: 1, max: 4, price: 45, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/799870495.jpg", "/PHOTO/799870546.jpg", "/PHOTO/799870556.jpg"] },
-    { id: "pass-soiree", min: 1, max: 4, price: 55, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/799870558.jpg", "/PHOTO/799870559.jpg", "/PHOTO/799885023.jpg"] },
+    { id: "chambre-royale-familiale", min: 1, max: 3, price: 500, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/royale-bed-pool-1.jpg", "/PHOTO/new/royale-pool-1.jpg", "/PHOTO/new/royale-terrace-pool.jpg"] },
+    { id: "pass-journee", min: 1, max: 4, price: 45, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/pool-main-1.jpg", "/PHOTO/new/pool-main-2.jpg", "/PHOTO/new/pool-table.jpg"] },
+    { id: "pass-soiree", min: 1, max: 4, price: 55, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/lounge-red-carpet.jpg", "/PHOTO/new/lounge-firepit.jpg", "/PHOTO/new/lounge-terrace.jpg"] },
   ];
 
   const rooms = baseRooms.map((r) => ({ ...r, ...(T.rooms[r.id] || LOCALE.fr.rooms[r.id]) }));
