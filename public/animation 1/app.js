@@ -3,72 +3,72 @@ gsap.config({ force3D: true });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const phaseOneData = [
-  { src: "/PHOTO/thumb/797158485.webp", w: 0.105, left: 0.03, bottom: 0.06, ar: "4 / 3" },
-  { src: "/PHOTO/thumb/799870323.webp", w: 0.135, left: 0.13, bottom: 0.25, ar: "4 / 3" },
-  { src: "/PHOTO/thumb/799870401.webp", w: 0.155, left: 0.24, bottom: 0.07, ar: "3 / 2" },
-  { src: "/PHOTO/thumb/799870425.webp", w: 0.215, left: 0.40, bottom: 0.30, ar: "3 / 2" },
-  { src: "/PHOTO/thumb/799870451.webp", w: 0.150, left: 0.65, bottom: 0.12, ar: "4 / 3" },
-  { src: "/PHOTO/thumb/799870467.webp", w: 0.125, left: 0.77, bottom: 0.44, ar: "4 / 3" },
-  { src: "/PHOTO/thumb/799870468.webp", w: 0.095, left: 0.87, bottom: 0.62, ar: "4 / 3" },
+  { src: "/PHOTO/new/royale-pool-1.jpg", w: 0.105, left: 0.03, bottom: 0.06, ar: "4 / 3" },
+  { src: "/PHOTO/new/piscine-tent-1.jpg", w: 0.135, left: 0.13, bottom: 0.25, ar: "4 / 3" },
+  { src: "/PHOTO/new/jardin-tent-1.jpg", w: 0.155, left: 0.24, bottom: 0.07, ar: "3 / 2" },
+  { src: "/PHOTO/new/triple-tent-1.jpg", w: 0.215, left: 0.40, bottom: 0.30, ar: "3 / 2" },
+  { src: "/PHOTO/new/royale-night-pool.jpg", w: 0.150, left: 0.65, bottom: 0.12, ar: "4 / 3" },
+  { src: "/PHOTO/new/suite-bathtub.jpg", w: 0.125, left: 0.77, bottom: 0.44, ar: "4 / 3" },
+  { src: "/PHOTO/new/pass-soiree-pool-night.jpg", w: 0.095, left: 0.87, bottom: 0.62, ar: "4 / 3" },
 ];
 
 const phaseTwoData = [
   { color: "blue", w: "2.18vw", left: "88%", top: "-3%", ar: "29 / 22" },
-  { src: "/PHOTO/thumb/799870476.webp", w: "4vw", left: "80%", top: "-5%", ar: "1500 / 1872" },
-  { src: "/PHOTO/thumb/799870479.webp", w: "8.4vw", left: "69%", top: "-7%", ar: "1500 / 998" },
-  { src: "/PHOTO/thumb/799870488.webp", w: "14vw", left: "50%", top: "-1%", ar: "1500 / 1000" },
-  { src: "/PHOTO/thumb/799870495.webp", w: "8.39vw", left: "42%", top: "14%", ar: "1500 / 844" },
-  { src: "/PHOTO/thumb/799870508.webp", w: "5.88vw", left: "28%", top: "31%", ar: "1500 / 2138" },
+  { src: "/PHOTO/new/pass-soiree-firepit.jpg", w: "4vw", left: "80%", top: "-5%", ar: "1500 / 1872" },
+  { src: "/PHOTO/new/pass-journee-rugs.jpg", w: "8.4vw", left: "69%", top: "-7%", ar: "1500 / 998" },
+  { src: "/PHOTO/new/pass-journee-loungers.jpg", w: "14vw", left: "50%", top: "-1%", ar: "1500 / 1000" },
+  { src: "/PHOTO/new/restau-candle-dinner.jpg", w: "8.39vw", left: "42%", top: "14%", ar: "1500 / 844" },
+  { src: "/PHOTO/new/restau-lunch-roses.jpg", w: "5.88vw", left: "28%", top: "31%", ar: "1500 / 2138" },
   { color: "green", w: "4.16vw", left: "22%", top: "45%", ar: "54 / 41" },
-  { src: "/PHOTO/thumb/799870511.webp", w: "8.46vw", left: "14%", top: "48%", ar: "1500 / 998" },
+  { src: "/PHOTO/new/restau-dessert-pool.jpg", w: "8.46vw", left: "14%", top: "48%", ar: "1500 / 998" },
   { color: "yellow", w: "3vw", left: "9%", top: "68%", ar: "28 / 21" },
 ];
 
 const phaseThreeData = [
-  { src: "/PHOTO/thumb/799870520.webp", w: "11.5vw", left: "-14%", top: "-10%", mw: "21.5vw", ml: "-18%", mt: "-10%", ar: "1500 / 1209" },
-  { src: "/PHOTO/thumb/799870527.webp", w: "22.7vw", left: "-10%", top: "3.6%", mw: "42vw", ml: "-14%", mt: "4%", ar: "1500 / 1157" },
-  { src: "/PHOTO/thumb/799870529.webp", w: "7vw", left: "1%", top: "38%", mw: "12.8vw", ml: "6%", mt: "44%", ar: "1500 / 1132" },
+  { src: "/PHOTO/new/royale-lounge-bed.jpg", w: "11.5vw", left: "-14%", top: "-10%", mw: "21.5vw", ml: "-18%", mt: "-10%", ar: "1500 / 1209" },
+  { src: "/PHOTO/new/royale-dusk-table.jpg", w: "22.7vw", left: "-10%", top: "3.6%", mw: "42vw", ml: "-14%", mt: "4%", ar: "1500 / 1157" },
+  { src: "/PHOTO/new/camp-welcome.jpg", w: "7vw", left: "1%", top: "38%", mw: "12.8vw", ml: "6%", mt: "44%", ar: "1500 / 1132" },
   { color: "blue", w: "1.9vw", left: "14.3%", top: "52%", mw: "3.5vw", ml: "30%", mt: "55%", ar: "29 / 22" },
-  { src: "/PHOTO/thumb/799870530.webp", w: "17.7vw", left: "19.9%", top: "42%", mw: "33.3vw", ml: "37%", mt: "50%", ar: "1500 / 1041" },
-  { src: "/PHOTO/thumb/799870537.webp", w: "7vw", left: "27.6%", top: "37%", ar: "1500 / 1132", desktop: true },
+  { src: "/PHOTO/new/camp-lanterns.jpg", w: "17.7vw", left: "19.9%", top: "42%", mw: "33.3vw", ml: "37%", mt: "50%", ar: "1500 / 1041" },
+  { src: "/PHOTO/new/camp-hat.jpg", w: "7vw", left: "27.6%", top: "37%", ar: "1500 / 1132", desktop: true },
   { color: "green", w: "3.5vw", left: "44.2%", top: "40%", ar: "54 / 41", desktop: true },
   { color: "yellow", w: "1.8vw", left: "43.2%", top: "64%", mw: "3.3vw", ml: "78%", mt: "70%", ar: "28 / 21" },
-  { src: "/PHOTO/thumb/799870546.webp", w: "6.9vw", left: "52%", top: "66%", mw: "6.6vw", ml: "80%", mt: "50%", ar: "1500 / 1122" },
-  { src: "/PHOTO/thumb/799870556.webp", w: "11.5vw", left: "71.5%", top: "48%", ar: "1500 / 1200", desktop: true },
-  { src: "/PHOTO/thumb/799870558.webp", w: "22.8vw", left: "69.5%", top: "60%", ar: "1500 / 1122", desktop: true },
+  { src: "/PHOTO/new/atlas-dome.jpg", w: "6.9vw", left: "52%", top: "66%", mw: "6.6vw", ml: "80%", mt: "50%", ar: "1500 / 1122" },
+  { src: "/PHOTO/new/atlas-peaks-1.jpg", w: "11.5vw", left: "71.5%", top: "48%", ar: "1500 / 1200", desktop: true },
+  { src: "/PHOTO/new/atlas-agafay-hills.jpg", w: "22.8vw", left: "69.5%", top: "60%", ar: "1500 / 1122", desktop: true },
   { color: "brown", w: "1.8vw", left: "83.9%", top: "100%", ar: "28 / 21", desktop: true },
 ];
 
 const circleData = [
   { color: "yellow", w: 5, ar: "121 / 91" },
-  { src: "/PHOTO/thumb/799870559.webp", w: 11, ar: "1500 / 1134" },
+  { src: "/PHOTO/new/piscine-tent-view-1.jpg", w: 11, ar: "1500 / 1134" },
   { color: "brown", w: 4, ar: "341 / 178" },
-  { src: "/PHOTO/thumb/799885023.webp", w: 12, ar: "1500 / 1157" },
-  { src: "/PHOTO/thumb/799885039.webp", w: 9, ar: "1500 / 1200" },
-  { src: "/PHOTO/thumb/799885076.webp", w: 5, ar: "1500 / 1869" },
-  { src: "/PHOTO/thumb/799885095.webp", w: 11, ar: "1500 / 1131" },
+  { src: "/PHOTO/new/piscine-tent-bath-1.jpg", w: 12, ar: "1500 / 1157" },
+  { src: "/PHOTO/new/jardin-terrace-1.jpg", w: 9, ar: "1500 / 1200" },
+  { src: "/PHOTO/new/jardin-walkway.jpg", w: 5, ar: "1500 / 1869" },
+  { src: "/PHOTO/new/triple-family-2.jpg", w: 11, ar: "1500 / 1131" },
   { color: "green", w: 4, ar: "3000 / 2000" },
-  { src: "/PHOTO/thumb/799885114.webp", w: 12, ar: "1500 / 1198" },
-  { src: "/PHOTO/thumb/799885118.webp", w: 9, ar: "1500 / 1151" },
+  { src: "/PHOTO/new/triple-tent-2.jpg", w: 12, ar: "1500 / 1198" },
+  { src: "/PHOTO/new/suite-sink.jpg", w: 9, ar: "1500 / 1151" },
   { color: "blue", w: 3.5, ar: "1500 / 2000" },
-  { src: "/PHOTO/thumb/799886803.webp", w: 8, ar: "1500 / 1869" },
-  { src: "/PHOTO/thumb/799886827.webp", w: 8, ar: "1500 / 1131" },
-  { src: "/PHOTO/thumb/800154081.webp", w: 12, ar: "1500 / 1157" },
-  { src: "/PHOTO/thumb/800162318.webp", w: 9, ar: "1500 / 1200" },
+  { src: "/PHOTO/new/suite-bath-vanity.jpg", w: 8, ar: "1500 / 1869" },
+  { src: "/PHOTO/new/exp-quad-edit.jpg", w: 8, ar: "1500 / 1131" },
+  { src: "/PHOTO/new/exp-quad-camel-sunset.jpg", w: 12, ar: "1500 / 1157" },
+  { src: "/PHOTO/new/exp-quad-group.jpg", w: 9, ar: "1500 / 1200" },
 ];
 
 const scatterData = [
-  { src: "/PHOTO/thumb/800162319.webp", w: "11.5vw", left: "99.5%", top: "-40%", ar: "1500 / 1209", desktop: true },
-  { src: "/PHOTO/thumb/797158485.webp", w: "17.6vw", left: "91.5%", top: "-19%", mw: "21.2vw", ml: "97%", mt: "-42%", ar: "1500 / 1124" },
-  { src: "/PHOTO/thumb/799870323.webp", w: "7vw", left: "93%", top: "34%", mw: "12.8vw", ml: "93%", mt: "60%", ar: "1500 / 1132" },
+  { src: "/PHOTO/new/exp-balloon-edit.jpg", w: "11.5vw", left: "99.5%", top: "-40%", ar: "1500 / 1209", desktop: true },
+  { src: "/PHOTO/new/exp-balloon-sunrise.jpg", w: "17.6vw", left: "91.5%", top: "-19%", mw: "21.2vw", ml: "97%", mt: "-42%", ar: "1500 / 1124" },
+  { src: "/PHOTO/new/exp-camel-edit.jpg", w: "7vw", left: "93%", top: "34%", mw: "12.8vw", ml: "93%", mt: "60%", ar: "1500 / 1132" },
   { color: "blue", w: "3.6vw", left: "79.8%", top: "22%", mw: "3.6vw", ml: "93%", mt: "42%", ar: "54 / 41" },
   { color: "green", w: "1.85vw", left: "78%", top: "52%", ar: "28 / 21", desktop: true },
-  { src: "/PHOTO/thumb/799870401.webp", w: "7vw", left: "68%", top: "74%", mw: "21.5vw", ml: "32%", mt: "110%", ar: "1500 / 1132" },
+  { src: "/PHOTO/new/exp-camel-riders.jpg", w: "7vw", left: "68%", top: "74%", mw: "21.5vw", ml: "32%", mt: "110%", ar: "1500 / 1132" },
   { forest: true, w: "18.9vw", left: "52.25%", top: "40%", mw: "31.2vw", ml: "48%", mt: "34%", ar: "0.8218390804597702" },
   { color: "yellow", w: "1.85vw", left: "49%", top: "65%", mw: "6.4vw", ml: "16%", mt: "95%", ar: "28 / 21" },
-  { src: "/PHOTO/thumb/799870425.webp", w: "6.9vw", left: "39%", top: "80%", ar: "1500 / 1157", desktop: true },
-  { src: "/PHOTO/thumb/799870451.webp", w: "8.8vw", left: "16%", top: "62%", ar: "1500 / 1198", desktop: true },
-  { src: "/PHOTO/thumb/799870467.webp", w: "22.8vw", left: "10%", top: "75%", ar: "1500 / 1122", desktop: true },
+  { src: "/PHOTO/new/exp-yoga-edit.jpg", w: "6.9vw", left: "39%", top: "80%", ar: "1500 / 1157", desktop: true },
+  { src: "/PHOTO/new/oasis-fountain.jpg", w: "8.8vw", left: "16%", top: "62%", ar: "1500 / 1198", desktop: true },
+  { src: "/PHOTO/new/oasis-courtyard.jpg", w: "22.8vw", left: "10%", top: "75%", ar: "1500 / 1122", desktop: true },
   { color: "brown", w: "1.85vw", left: "19%", top: "126%", mw: "3.5vw", ml: "11%", mt: "150%", ar: "28 / 21" },
 ];
 
@@ -152,7 +152,7 @@ function addTrail(parent, items, className = "trail-item") {
     el.className = className + (item.color ? " bg-" + item.color : "") + (item.forest ? " forest-tile" : "");
     placeTrail(el, item);
     if (item.forest) {
-      el.innerHTML = `<div class="forest-clip"><div class="forest-frame"><div class="forest-shift"><img src="/PHOTO/797158485.jpg" alt="Agafay Ecolodge"></div></div></div>`;
+      el.innerHTML = `<div class="forest-clip"><div class="forest-frame"><div class="forest-shift"><img src="/PHOTO/new/restau-bar.jpg" alt="Agafay Ecolodge"></div></div></div>`;
     } else if (item.src) {
       const img = document.createElement("img");
       img.src = item.src;

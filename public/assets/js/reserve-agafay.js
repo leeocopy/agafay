@@ -679,10 +679,10 @@
     { id: "tente-vue-piscine", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/piscine-tent-1.jpg", "/PHOTO/new/piscine-tent-bath-1.jpg", "/PHOTO/new/piscine-tent-view-1.jpg"] },
     { id: "tente-vue-jardin", min: 1, max: 3, price: 200, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/jardin-tent-1.jpg", "/PHOTO/new/jardin-terrace-1.jpg", "/PHOTO/new/jardin-tent-doors.jpg"] },
     { id: "tente-triple-vue-jardin", min: 1, max: 4, price: 280, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/triple-tent-1.jpg", "/PHOTO/new/triple-tent-2.jpg", "/PHOTO/new/triple-family-2.jpg"] },
-    { id: "suite-deluxe-baignoire", min: 1, max: 2, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/799870508.jpg", "/PHOTO/799870511.jpg", "/PHOTO/799870520.jpg"] },
-    { id: "chambre-royale-familiale", min: 1, max: 3, price: 500, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/royale-bed-pool-1.jpg", "/PHOTO/new/royale-pool-1.jpg", "/PHOTO/new/royale-terrace-pool.jpg"] },
-    { id: "pass-journee", min: 1, max: 4, price: 45, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/pool-main-1.jpg", "/PHOTO/new/pool-main-2.jpg", "/PHOTO/new/pool-table.jpg"] },
-    { id: "pass-soiree", min: 1, max: 4, price: 55, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/lounge-red-carpet.jpg", "/PHOTO/new/lounge-firepit.jpg", "/PHOTO/new/lounge-terrace.jpg"] },
+    { id: "suite-deluxe-baignoire", min: 1, max: 2, price: 300, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/suite-bathtub.jpg", "/PHOTO/new/suite-sink.jpg", "/PHOTO/new/suite-bath-vanity.jpg"] },
+    { id: "chambre-royale-familiale", min: 1, max: 3, price: 500, currency: "€", perNight: true, extra: 3, photos: ["/PHOTO/new/royale-night-pool.jpg", "/PHOTO/new/royale-lounge-bed.jpg", "/PHOTO/new/royale-dusk-table.jpg"] },
+    { id: "pass-journee", min: 1, max: 4, price: 45, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/pass-journee-rugs.jpg", "/PHOTO/new/pass-journee-loungers.jpg", "/PHOTO/new/pass-journee-coffee.jpg"] },
+    { id: "pass-soiree", min: 1, max: 4, price: 55, currency: "€", perNight: false, extra: 2, photos: ["/PHOTO/new/pass-soiree-pool-night.jpg", "/PHOTO/new/pass-soiree-firepit.jpg", "/PHOTO/new/pass-soiree-reflection.jpg"] },
   ];
 
   const rooms = baseRooms.map((r) => ({ ...r, ...(T.rooms[r.id] || LOCALE.fr.rooms[r.id]) }));

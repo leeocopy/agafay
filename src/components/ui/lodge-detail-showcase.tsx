@@ -67,6 +67,9 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
       '/PHOTO/new/piscine-tent-2.jpg',
       '/PHOTO/new/piscine-tent-bath-2.jpg',
       '/PHOTO/new/piscine-tent-view-2.jpg',
+      '/PHOTO/new/pass-journee-rugs.jpg',
+      '/PHOTO/new/pass-journee-loungers.jpg',
+      '/PHOTO/new/camp-aerial.jpg',
     ],
     copy: {
       fr: {
@@ -162,6 +165,9 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
       '/PHOTO/new/jardin-tent-2.jpg',
       '/PHOTO/new/jardin-terrace-2.jpg',
       '/PHOTO/new/jardin-walkway.jpg',
+      '/PHOTO/new/oasis-courtyard.jpg',
+      '/PHOTO/new/oasis-fountain.jpg',
+      '/PHOTO/new/suite-bath-vanity.jpg',
     ],
     copy: {
       fr: {
@@ -257,6 +263,9 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
       '/PHOTO/new/triple-tent-3.jpg',
       '/PHOTO/new/triple-tent-4.jpg',
       '/PHOTO/new/triple-family-1.jpg',
+      '/PHOTO/new/jardin-walkway.jpg',
+      '/PHOTO/new/suite-bath-vanity.jpg',
+      '/PHOTO/new/atlas-dome.jpg',
     ],
     copy: {
       fr: {
@@ -346,12 +355,14 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 300,
     surfaceM2: 52,
     photos: [
-      '/PHOTO/799870508.webp',
-      '/PHOTO/799870511.webp',
-      '/PHOTO/799870520.webp',
-      '/PHOTO/799870529.webp',
-      '/PHOTO/799870323.webp',
-      '/PHOTO/799885076.webp',
+      '/PHOTO/new/suite-bathtub.jpg',
+      '/PHOTO/new/suite-sink.jpg',
+      '/PHOTO/new/suite-bath-vanity.jpg',
+      '/PHOTO/new/royale-lounge-bed.jpg',
+      '/PHOTO/new/piscine-tent-1.jpg',
+      '/PHOTO/new/royale-bed-2.jpg',
+      '/PHOTO/new/atlas-dome.jpg',
+      '/PHOTO/new/camp-aerial.jpg',
     ],
     copy: {
       fr: {
@@ -446,11 +457,14 @@ const LODGES: Record<LodgeDetailSlug, LodgeDefinition> = {
     defaultRateEur: 500,
     surfaceM2: 75,
     photos: [
-      '/PHOTO/new/royale-bed-pool-1.jpg',
-      '/PHOTO/new/royale-pool-1.jpg',
+      '/PHOTO/new/royale-night-pool.jpg',
+      '/PHOTO/new/royale-lounge-bed.jpg',
+      '/PHOTO/new/royale-dusk-table.jpg',
+      '/PHOTO/new/royale-bed-pool-2.jpg',
       '/PHOTO/new/royale-bed-1.jpg',
-      '/PHOTO/new/royale-terrace-pool.jpg',
+      '/PHOTO/new/royale-pool-1.jpg',
       '/PHOTO/new/royale-pool-2.jpg',
+      '/PHOTO/new/royale-terrace-pool.jpg',
       '/PHOTO/new/royale-exterior.jpg',
     ],
     copy: {

@@ -26,7 +26,7 @@ export interface SmoothScrollHeroProps {
   lang?: 'fr' | 'en' | 'es' | 'de' | 'it';
 }
 
-const DEFAULT_CENTER_IMAGE = '/PHOTO/799870323.webp';
+const DEFAULT_CENTER_IMAGE = '/PHOTO/new/camp-aerial.jpg';
 
 const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de' | 'it', string[]> = {
   fr: [
@@ -63,29 +63,29 @@ const LOCALIZED_ALTS: Record<'fr' | 'en' | 'es' | 'de' | 'it', string[]> = {
 
 const DEFAULT_PHOTOS: ParallaxPhotoItem[] = [
   {
-    src: '/PHOTO/799870467.webp',
-    alt: 'Piscine panoramique et oasis d’Agafay Ecolodge',
+    src: '/PHOTO/new/exp-quad-camel-sunset.jpg',
+    alt: 'Aventure quad et caravane au coucher du soleil à Agafay',
     start: -200,
     end: 200,
     variant: 'left-sm',
   },
   {
-    src: '/PHOTO/799870401.webp',
-    alt: 'Vue panoramique sur le désert d’Agafay et les tentes',
+    src: '/PHOTO/new/exp-balloon-edit.jpg',
+    alt: 'Vol en montgolfière au-dessus du désert d’Agafay',
     start: 200,
     end: -250,
     variant: 'center-lg',
   },
   {
-    src: '/PHOTO/799870530.webp',
-    alt: 'Chambre Royale et art de vivre marocain',
+    src: '/PHOTO/new/exp-camel-riders.jpg',
+    alt: 'Balade à dos de chameau au coucher du soleil',
     start: -200,
     end: 200,
     variant: 'right-sm',
   },
   {
-    src: '/PHOTO/799870495.webp',
-    alt: 'Détente et luxe discret au cœur du désert',
+    src: '/PHOTO/new/exp-yoga-edit.jpg',
+    alt: 'Yoga et bien-être au cœur du désert d’Agafay',
     start: 0,
     end: -500,
     variant: 'offset-md',
