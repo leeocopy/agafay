@@ -12,6 +12,166 @@
     body.is-embed .lottie-wrap {
       display: none !important;
     }
+
+    /* Mobile-only static stacked layout (desktop > 767px stays 100% unchanged) */
+    @media (max-width: 767px) {
+      html, body {
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        background: #f7f4ee !important;
+        color: #1e1b18 !important;
+      }
+      #grain,
+      #progress,
+      #phaseOne,
+      #phaseTwo,
+      #phaseThree,
+      #scrollCue,
+      .hero-gap,
+      .cue-buffer,
+      #circleOrbit,
+      #scatter,
+      .lottie-wrap,
+      .share,
+      .deeper-mask,
+      #deeperEnd {
+        display: none !important;
+      }
+      main#top {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 32px !important;
+        padding: 44px 20px 48px !important;
+        height: auto !important;
+      }
+      .hero,
+      .hero-pin,
+      .cue-block,
+      .chapter-one,
+      .circle,
+      .circular-trail__inner,
+      .circular-trail__text,
+      .circular-trail__heading,
+      .cta,
+      .cta-copy,
+      .cine,
+      .cine-scroll,
+      .cine-stage,
+      .slides,
+      .slides-inner,
+      .slide,
+      .slide-inner,
+      .slide-image,
+      .deeper {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        color: #1e1b18 !important;
+      }
+      .hero-title {
+        position: static !important;
+        transform: none !important;
+        text-align: center !important;
+        font-size: clamp(32px, 9.5vw, 46px) !important;
+        line-height: 1.08 !important;
+        margin: 0 0 28px !important;
+        color: #1e1b18 !important;
+      }
+      .hero-title,
+      .hero-title .line,
+      .hero-title .line span,
+      .chapter-one,
+      #chapter-01,
+      #chapter-01 *,
+      #conditions,
+      #conditions *,
+      #circleCopy,
+      #circleCopy *,
+      #cta,
+      #cta *,
+      .slide,
+      .slide[data-slide="0"],
+      .slide-inner,
+      .slide-image,
+      .slide-image img,
+      #deeper {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+      .hero-title .line,
+      .hero-title .line span {
+        display: block !important;
+        overflow: visible !important;
+      }
+      .caption {
+        font-size: 11px !important;
+        letter-spacing: 0.16em !important;
+        color: #5c6350 !important;
+        margin: 0 0 8px !important;
+        text-align: center !important;
+      }
+      #chapter-01 h2,
+      #circleCopy h2 {
+        font-size: clamp(24px, 6.8vw, 32px) !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        margin: 0 0 12px !important;
+        color: #1e1b18 !important;
+      }
+      #chapter-01 p,
+      #conditions p,
+      #cta .cta-copy p {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+        text-align: center !important;
+        color: #3d3832 !important;
+        margin: 0 !important;
+      }
+      .cue-block,
+      .circular-trail__inner {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+      }
+      .slides-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+      }
+      .slide-image {
+        aspect-ratio: 4 / 3 !important;
+        overflow: hidden !important;
+        border-radius: 0 !important;
+        background: #e8e2d5 !important;
+      }
+      .slide-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+        position: static !important;
+        transform: none !important;
+      }
+      #deeper {
+        text-align: center !important;
+        font-size: clamp(24px, 7vw, 34px) !important;
+        line-height: 1.2 !important;
+        margin-top: 8px !important;
+        color: #5c6350 !important;
+      }
+    }
   </style>
   <script>
     if (location.search.indexOf('embed=1') !== -1) {
@@ -292,17 +452,36 @@
     })();
   </script>
 
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script type="module">
-    if (location.search.indexOf("embed=1") === -1) {
-      import("./vendor/dotlottie.js").then(({ DotLottie }) => {
-        DotLottie.setWasmUrl(new URL("./vendor/dotlottie-player.wasm", location.href).href);
-        window.DotLottie = DotLottie;
-        window.dispatchEvent(new Event("dotlottie-ready"));
-      });
+  <script>
+    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) {
+      var notifyHeight = function () {
+        try {
+          var mainEl = document.getElementById('top');
+          var h = Math.ceil((mainEl ? mainEl.scrollHeight : document.documentElement.scrollHeight) + 8);
+          if (h > 200 && window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'anim1-mobile-height', height: h }, '*');
+          }
+        } catch (e) {}
+      };
+      window.addEventListener('DOMContentLoaded', notifyHeight);
+      window.addEventListener('load', notifyHeight);
+      setTimeout(notifyHeight, 250);
+      setTimeout(notifyHeight, 800);
+    } else {
+      var s1 = document.createElement('script');
+      s1.src = 'vendor/gsap.min.js';
+      s1.onload = function () {
+        var s2 = document.createElement('script');
+        s2.src = 'vendor/ScrollTrigger.min.js';
+        s2.onload = function () {
+          var s3 = document.createElement('script');
+          s3.src = 'app.js?v=agafay11';
+          document.body.appendChild(s3);
+        };
+        document.head.appendChild(s2);
+      };
+      document.head.appendChild(s1);
     }
   </script>
-  <script src="app.js?v=agafay11"></script>
 </body>
 </html>

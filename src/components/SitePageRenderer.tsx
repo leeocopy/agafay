@@ -956,7 +956,29 @@ export default function SitePageRenderer({
         }
       };
 
-      // Defer iframe load until user scrolls near the showcase section
+      // On mobile (<= 767px), show native HTML text-only block with lightweight scroll-reveal
+      if (window.innerWidth <= 767) {
+        sec.style.height = 'auto';
+        const items = Array.from(sec.querySelectorAll<HTMLElement>('.agf-m-reveal'));
+        if (items.length) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-in');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          );
+          items.forEach((el) => io.observe(el));
+          localCleanups.push(() => io.disconnect());
+        }
+        return;
+      }
+
+      // Defer iframe load until user scrolls near the showcase section (desktop)
       const preloadObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -1024,15 +1046,18 @@ export default function SitePageRenderer({
           frameReady = true;
           const vh = document.documentElement.clientHeight || window.innerHeight;
           if (typeof e.data.scrollHeight === 'number' && e.data.scrollHeight > vh) {
-            // Cap mobile scroll runway so scrolling through anim1 & Vivez l'expérience stays snappy & smooth
-            const targetHeight = isMobileViewport()
-              ? Math.min(Math.round(e.data.scrollHeight * 0.48), Math.round(vh * 5.2))
-              : Math.round(e.data.scrollHeight);
-            sec.style.height = `${targetHeight}px`;
+            if (!isMobileViewport()) {
+              sec.style.height = `${Math.round(e.data.scrollHeight)}px`;
+            }
           }
           tryPlay();
           lastProgress = -1;
           scheduleScrub();
+        } else if (e.data.type === 'anim1-mobile-height' && isMobileViewport()) {
+          if (typeof e.data.height === 'number' && e.data.height > 200) {
+            frame.style.height = `${Math.round(e.data.height)}px`;
+            sec.style.height = 'auto';
+          }
         }
       };
 

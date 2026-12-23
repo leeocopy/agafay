@@ -2016,9 +2016,21 @@ body {
     overscroll-behavior-y: none;
     -webkit-overflow-scrolling: touch;
   }
+  #agafay-anim1-showcase {
+    height: auto !important;
+    min-height: 0 !important;
+  }
   #agafay-anim1-sticky {
-    will-change: transform;
-    transform: translateZ(0);
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    will-change: auto !important;
+    transform: none !important;
+  }
+  #agafay-anim1-frame {
+    height: 1580px;
+    pointer-events: auto !important;
   }
 
   /* 1. Force S2 ("Un havre de paix à Agafay") title & mission text visible on mobile */
