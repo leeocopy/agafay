@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import DeferredFonts from '@/components/DeferredFonts';
 import AmbientAudioPlayer from '@/components/AmbientAudioPlayer';
+
+const GA_MEASUREMENT_ID = 'G-N6C759YN0W';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com';
 
@@ -59,6 +62,18 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/css/mobile-responsive.css" />
       </head>
       <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <DeferredFonts />
         {children}
         <AmbientAudioPlayer />
