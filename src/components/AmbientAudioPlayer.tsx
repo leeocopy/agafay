@@ -113,7 +113,7 @@ export default function AmbientAudioPlayer() {
         src="/assets/audio/agafay-music.mp3"
         autoPlay
         loop
-        preload="auto"
+        preload="none"
         aria-hidden="true"
       />
       <style>{`
