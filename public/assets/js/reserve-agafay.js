@@ -55,7 +55,7 @@
       email: "E-mail *",
       phone: "Téléphone / WhatsApp *",
       country: "Pays",
-      countryOptions: ["Maroc", "France", "Espagne", "Allemagne", "Royaume-Uni", "Autre"],
+      countryOptions: ["Maroc", "France", "Italie", "Belgique", "Suisse", "Pays-Bas", "Espagne", "Allemagne", "Royaume-Uni", "Portugal", "États-Unis", "Canada", "Émirats arabes unis", "Luxembourg", "Autre"],
       noteLabel: "Message ou demandes particulières (transfert Marrakech, activités, allergies...)",
       acceptPrefix: "J’accepte la",
       privacyText: "politique de confidentialité",
@@ -186,7 +186,7 @@
       email: "Email *",
       phone: "Phone / WhatsApp *",
       country: "Country",
-      countryOptions: ["Morocco", "France", "Spain", "Germany", "United Kingdom", "Other"],
+      countryOptions: ["Morocco", "France", "Italy", "Belgium", "Switzerland", "Netherlands", "Spain", "Germany", "United Kingdom", "Portugal", "United States", "Canada", "United Arab Emirates", "Luxembourg", "Other"],
       noteLabel: "Message or special requests (Marrakech transfer, activities, allergies...)",
       acceptPrefix: "I accept the",
       privacyText: "privacy policy",
@@ -317,7 +317,7 @@
       email: "Correo electrónico *",
       phone: "Teléfono / WhatsApp *",
       country: "País",
-      countryOptions: ["Marruecos", "Francia", "España", "Alemania", "Reino Unido", "Otro"],
+      countryOptions: ["Marruecos", "Francia", "Italia", "Bélgica", "Suiza", "Países Bajos", "España", "Alemania", "Reino Unido", "Portugal", "Estados Unidos", "Canadá", "Emiratos Árabes Unidos", "Luxemburgo", "Otro"],
       noteLabel: "Mensaje o peticiones especiales (traslado desde Marrakech, actividades, alergias...)",
       acceptPrefix: "Acepto la",
       privacyText: "política de privacidad",
@@ -448,7 +448,7 @@
       email: "E-Mail *",
       phone: "Telefon / WhatsApp *",
       country: "Land",
-      countryOptions: ["Marokko", "Frankreich", "Spanien", "Deutschland", "Vereinigtes Königreich", "Anderes"],
+      countryOptions: ["Marokko", "Frankreich", "Italien", "Belgien", "Schweiz", "Niederlande", "Spanien", "Deutschland", "Vereinigtes Königreich", "Portugal", "Vereinigte Staaten", "Kanada", "Vereinigte Arabische Emirate", "Luxemburg", "Anderes"],
       noteLabel: "Nachricht oder besondere Wünsche (Transfer ab Marrakesch, Aktivitäten, Allergien...)",
       acceptPrefix: "Ich akzeptiere die",
       privacyText: "Datenschutzerklärung",
@@ -579,7 +579,7 @@
       email: "E-mail *",
       phone: "Telefono / WhatsApp *",
       country: "Paese",
-      countryOptions: ["Marocco", "Italia", "Francia", "Spagna", "Germania", "Regno Unito", "Altro"],
+      countryOptions: ["Marocco", "Italia", "Francia", "Belgio", "Svizzera", "Paesi Bassi", "Spagna", "Germania", "Regno Unito", "Portogallo", "Stati Uniti", "Canada", "Emirati Arabi Uniti", "Lussemburgo", "Altro"],
       noteLabel: "Messaggio o richieste particolari (transfer Marrakech, attività, allergie...)",
       acceptPrefix: "Accetto l’",
       privacyText: "informativa sulla privacy",
@@ -719,7 +719,7 @@
     const qp = new URLSearchParams(window.location.search);
     const qpIn = qp.get("checkin");
     const qpOut = qp.get("checkout");
-    const qpRoom = qp.get("room");
+    const qpRoom = qp.get("room") || qp.get("lodge");
     const qpRooms = Math.min(3, Math.max(1, parseInt(qp.get("rooms") || "1", 10) || 1));
     const qpAdults = Math.min(12, Math.max(1, parseInt(qp.get("adults") || "2", 10) || 2));
     const qpChildren = Math.min(8, Math.max(0, parseInt(qp.get("children") || "0", 10) || 0));

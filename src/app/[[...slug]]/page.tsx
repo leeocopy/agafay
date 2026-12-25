@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import SitePageRenderer from '@/components/SitePageRenderer';
 import { getAllRoutes, getPageData } from '@/lib/content';
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com').replace(/\/$/, '');
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.agafayecolodge.com').replace(/\/$/, '');
 
 export function generateStaticParams() {
   return getAllRoutes().map((route) => ({

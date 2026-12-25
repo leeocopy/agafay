@@ -26,7 +26,7 @@ const BLOG_COPY: Record<
     nav: { lodges: 'Lodges', experiences: 'Expériences', restaurant: 'Restaurant', faq: 'FAQ', book: 'Réserver' },
     kicker: 'Journal de l’oasis',
     heading: 'Carnet d’inspirations dans le désert d’Agafay',
-    subtitle: 'Guides pratiques, portraits culinaires et idées d’escapades pour préparer votre séjour éco-luxe à 30 minutes de Marrakech.',
+    subtitle: 'Guides pratiques, portraits culinaires et idées d’escapades pour préparer votre séjour éco-luxe à 20 minutes de Marrakech.',
     articles: [
       {
         slug: 'desert-agafay-guide-complet',
@@ -34,7 +34,7 @@ const BLOG_COPY: Record<
         date: 'Décembre 2026',
         readTime: '4 min',
         image: '/PHOTO/799870323.webp',
-        title: 'Désert d’Agafay : pourquoi cette oasis minérale à 30 minutes de Marrakech fascine les voyageurs',
+        title: 'Désert d’Agafay : pourquoi cette oasis minérale à 20 minutes de Marrakech fascine les voyageurs',
         excerpt: 'Contrairement aux dunes de sable du Sahara, le désert d’Agafay dévoile des reliefs rocailleux lunaires face aux sommets enneigés de l’Atlas. Voici tout ce qu’il faut savoir pour profiter pleinement de la lumière dorée, du silence et de notre oasis verdoyante.',
         ctaHref: '/lodges/',
         ctaLabel: 'Découvrir nos 5 hébergements',
@@ -78,7 +78,7 @@ const BLOG_COPY: Record<
     nav: { lodges: 'Lodges', experiences: 'Experiences', restaurant: 'Restaurant', faq: 'FAQ', book: 'Book' },
     kicker: 'Oasis Journal',
     heading: 'Stories & Inspiration from the Agafay Desert',
-    subtitle: 'Practical guides, culinary portraits, and curated desert escapes to plan your eco-luxury stay 30 minutes from Marrakech.',
+    subtitle: 'Practical guides, culinary portraits, and curated desert escapes to plan your eco-luxury stay 20 minutes from Marrakech.',
     articles: [
       {
         slug: 'desert-agafay-guide-complet',
@@ -86,7 +86,7 @@ const BLOG_COPY: Record<
         date: 'December 2026',
         readTime: '4 min',
         image: '/PHOTO/799870323.webp',
-        title: 'Agafay Desert: Why This Mineral Oasis 30 Minutes from Marrakech Captivates Travelers',
+        title: 'Agafay Desert: Why This Mineral Oasis 20 Minutes from Marrakech Captivates Travelers',
         excerpt: 'Unlike the sandy dunes of the Sahara, the Agafay Desert reveals lunar rocky hills facing the snow-capped peaks of the High Atlas. Here is everything you need to enjoy its golden light, serenity, and green oasis.',
         ctaHref: '/en/lodges/',
         ctaLabel: 'Explore our 5 accommodations',
@@ -130,7 +130,7 @@ const BLOG_COPY: Record<
     nav: { lodges: 'Alojamientos', experiences: 'Experiencias', restaurant: 'Restaurante', faq: 'FAQ', book: 'Reservar' },
     kicker: 'Diario del oasis',
     heading: 'Cuaderno de inspiración en el desierto de Agafay',
-    subtitle: 'Guías prácticas, gastronomía local e ideas de escapadas para preparar su estancia eco-lujo a 30 minutos de Marrakech.',
+    subtitle: 'Guías prácticas, gastronomía local e ideas de escapadas para preparar su estancia eco-lujo a 20 minutos de Marrakech.',
     articles: [
       {
         slug: 'desert-agafay-guide-complet',
@@ -138,7 +138,7 @@ const BLOG_COPY: Record<
         date: 'Diciembre 2026',
         readTime: '4 min',
         image: '/PHOTO/799870323.webp',
-        title: 'Desierto de Agafay: por qué este oasis mineral a 30 minutos de Marrakech cautiva a los viajeros',
+        title: 'Desierto de Agafay: por qué este oasis mineral a 20 minutos de Marrakech cautiva a los viajeros',
         excerpt: 'A diferencia de las dunas de arena del Sáhara, el desierto de Agafay ofrece colinas rocosas lunares frente a las cumbres nevadas del Atlas. Descubra cómo disfrutar plenamente de la luz dorada, el silencio y nuestro oasis verde.',
         ctaHref: '/es/lodges/',
         ctaLabel: 'Descubrir nuestros 5 alojamientos',
@@ -182,7 +182,7 @@ const BLOG_COPY: Record<
     nav: { lodges: 'Unterkünfte', experiences: 'Erlebnisse', restaurant: 'Restaurant', faq: 'FAQ', book: 'Reservieren' },
     kicker: 'Oasen-Journal',
     heading: 'Inspirationen & Geschichten aus der Agafay-Wüste',
-    subtitle: 'Praktische Tipps, kulinarische Einblicke und Ausflugsideen für Ihren Öko-Luxus-Aufenthalt nur 30 Minuten von Marrakesch entfernt.',
+    subtitle: 'Praktische Tipps, kulinarische Einblicke und Ausflugsideen für Ihren Öko-Luxus-Aufenthalt nur 20 Minuten von Marrakesch entfernt.',
     articles: [
       {
         slug: 'desert-agafay-guide-complet',
@@ -190,7 +190,7 @@ const BLOG_COPY: Record<
         date: 'Dezember 2026',
         readTime: '4 Min.',
         image: '/PHOTO/799870323.webp',
-        title: 'Agafay-Wüste: Warum diese steinige Oase 30 Minuten vor Marrakesch Reisende fasziniert',
+        title: 'Agafay-Wüste: Warum diese steinige Oase 20 Minuten vor Marrakesch Reisende fasziniert',
         excerpt: 'Anders als die Sanddünen der Sahara entfaltet die Agafay-Wüste eine mondähnliche Hügellandschaft vor den schneebedeckten Gipfeln des Atlasgebirges. Erfahren Sie, wie Sie das goldene Licht, die Stille und unsere grüne Oase genießen.',
         ctaHref: '/de/lodges/',
         ctaLabel: 'Unsere 5 Unterkünfte entdecken',
@@ -305,12 +305,12 @@ export function BlogView({ lang = 'fr' }: { lang?: BlogLang }) {
               <a href={`${prefix}/restaurant/`} style={{ color: '#e6dfd3', textDecoration: 'none' }}>{t.nav.restaurant}</a>
               <a href={`${prefix}/faq/`} style={{ color: '#e6dfd3', textDecoration: 'none' }}>{t.nav.faq}</a>
               <a href={`${prefix}/contact/#agf-booking`} style={{ color: '#c6a87c', textDecoration: 'none', fontWeight: 600 }}>{t.nav.book}</a>
-              <span style={{ display: 'inline-flex', gap: 8, marginLeft: 8, fontSize: 12 }}>
-                <a href="/blog/" style={{ color: lang === 'fr' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'fr' ? 700 : 400 }}>FR</a>
-                <a href="/en/blog/" style={{ color: lang === 'en' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'en' ? 700 : 400 }}>EN</a>
-                <a href="/es/blog/" style={{ color: lang === 'es' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'es' ? 700 : 400 }}>ES</a>
-                <a href="/de/blog/" style={{ color: lang === 'de' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'de' ? 700 : 400 }}>DE</a>
-                <a href="/it/blog/" style={{ color: lang === 'it' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'it' ? 700 : 400 }}>IT</a>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginLeft: 8, fontSize: 12, letterSpacing: '0.08em' }}>
+                <a href="/blog/" style={{ color: lang === 'fr' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'fr' ? 700 : 400, padding: '2px 4px' }}>FR</a>
+                <a href="/en/blog/" style={{ color: lang === 'en' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'en' ? 700 : 400, padding: '2px 4px' }}>EN</a>
+                <a href="/es/blog/" style={{ color: lang === 'es' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'es' ? 700 : 400, padding: '2px 4px' }}>ES</a>
+                <a href="/de/blog/" style={{ color: lang === 'de' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'de' ? 700 : 400, padding: '2px 4px' }}>DE</a>
+                <a href="/it/blog/" style={{ color: lang === 'it' ? '#fff' : '#aaa398', textDecoration: 'none', fontWeight: lang === 'it' ? 700 : 400, padding: '2px 4px' }}>IT</a>
               </span>
             </div>
           </nav>

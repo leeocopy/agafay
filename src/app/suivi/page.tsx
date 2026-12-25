@@ -287,7 +287,7 @@ function SuiviContent() {
             ← AGAFAY ECOLODGE
           </a>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <span style={{ display: 'inline-flex', gap: 8, fontSize: 12 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, fontSize: 12, letterSpacing: '0.08em' }}>
               {(['fr', 'en', 'es', 'de', 'it'] as SuiviLang[]).map((l) => (
                 <a
                   key={l}
@@ -297,6 +297,7 @@ function SuiviContent() {
                     textDecoration: 'none',
                     fontWeight: l === lang ? 700 : 400,
                     textTransform: 'uppercase',
+                    padding: '2px 4px',
                   }}
                 >
                   {l}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { BlogView } from '@/components/BlogView';
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://agafayecolodge.com').replace(/\/$/, '');
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.agafayecolodge.com').replace(/\/$/, '');
 
 export const metadata: Metadata = {
   title: 'Diario & Blog - Agafay Ecolodge | Desierto de Agafay, Marrakech',

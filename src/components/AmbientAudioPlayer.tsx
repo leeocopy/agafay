@@ -4,8 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { VolumeX } from 'lucide-react';
 
-const STORAGE_KEY = 'agafay_music_pref'; // 'on' | 'off'
 const TARGET_VOLUME = 0.32;
+
+const AUDIO_LABELS: Record<'fr' | 'en' | 'es' | 'de' | 'it', { on: string; off: string }> = {
+  fr: { on: 'Couper la musique', off: 'Activer la musique' },
+  en: { on: 'Mute music', off: 'Enable music' },
+  es: { on: 'Silenciar música', off: 'Activar música' },
+  de: { on: 'Musik stummschalten', off: 'Musik aktivieren' },
+  it: { on: 'Disattiva musica', off: 'Attiva musica' },
+};
 
 export default function AmbientAudioPlayer() {
   const pathname = usePathname() || '/';
@@ -19,68 +26,7 @@ export default function AmbientAudioPlayer() {
     setMounted(true);
   }, []);
 
-  // Try immediate autoplay on page open, and fall back to the very first user gesture if browser blocks it
-  useEffect(() => {
-    if (!mounted || isHiddenRoute) return;
-    const saved = typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_KEY) : null;
-    if (saved === 'off') return;
-
-    let cancelled = false;
-    const gestureEvents: Array<keyof WindowEventMap> = [
-      'pointerdown',
-      'touchstart',
-      'click',
-      'keydown',
-      'scroll',
-    ];
-
-    const cleanupListeners = () => {
-      gestureEvents.forEach((ev) => window.removeEventListener(ev, onGesture));
-    };
-
-    const attemptPlay = () => {
-      const audio = audioRef.current;
-      if (!audio || cancelled) return;
-      if (!audio.paused) {
-        setIsPlaying(true);
-        cleanupListeners();
-        return;
-      }
-      audio.volume = TARGET_VOLUME;
-      audio
-        .play()
-        .then(() => {
-          if (cancelled) return;
-          setIsPlaying(true);
-          cleanupListeners();
-        })
-        .catch(() => {
-          // Browser blocked autoplay; keep listeners active for the first gesture
-        });
-    };
-
-    const onGesture = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest?.('[data-agafay-audio-btn]')) return;
-      if (window.localStorage.getItem(STORAGE_KEY) === 'off') {
-        cleanupListeners();
-        return;
-      }
-      attemptPlay();
-    };
-
-    // 1. Try immediately on open
-    attemptPlay();
-
-    // 2. Retry on first scroll/tap/click/key if browser blocked immediate autoplay
-    gestureEvents.forEach((ev) => window.addEventListener(ev, onGesture, { passive: true }));
-
-    return () => {
-      cancelled = true;
-      cleanupListeners();
-    };
-  }, [mounted, isHiddenRoute]);
-
+  // Only plays when the user explicitly clicks the music toggle button (no autoplay on unrelated clicks/menus)
   const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -88,7 +34,6 @@ export default function AmbientAudioPlayer() {
     if (!audio.paused) {
       audio.pause();
       setIsPlaying(false);
-      window.localStorage.setItem(STORAGE_KEY, 'off');
       return;
     }
 
@@ -97,7 +42,6 @@ export default function AmbientAudioPlayer() {
       .play()
       .then(() => {
         setIsPlaying(true);
-        window.localStorage.setItem(STORAGE_KEY, 'on');
       })
       .catch(() => {
         setIsPlaying(false);
@@ -106,12 +50,23 @@ export default function AmbientAudioPlayer() {
 
   if (!mounted || isHiddenRoute) return null;
 
+  const lang = pathname.startsWith('/en')
+    ? 'en'
+    : pathname.startsWith('/es')
+      ? 'es'
+      : pathname.startsWith('/de')
+        ? 'de'
+        : pathname.startsWith('/it')
+          ? 'it'
+          : 'fr';
+  const labels = AUDIO_LABELS[lang];
+  const ariaLabel = isPlaying ? labels.on : labels.off;
+
   return (
     <>
       <audio
         ref={audioRef}
         src="/assets/audio/agafay-music.mp3"
-        autoPlay
         loop
         preload="none"
         aria-hidden="true"
@@ -126,7 +81,7 @@ export default function AmbientAudioPlayer() {
           height: 44px;
           border-radius: 9999px;
           border: 1px solid rgba(30, 27, 24, 0.22);
-          background: rgba(247, 244, 238, 0.88);
+          background: rgba(247, 244, 238, 0.9);
           color: #1e1b18;
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
@@ -181,8 +136,8 @@ export default function AmbientAudioPlayer() {
         type="button"
         data-agafay-audio-btn="true"
         onClick={toggleAudio}
-        aria-label={isPlaying ? 'Couper la musique' : 'Activer la musique'}
-        title={isPlaying ? 'Couper la musique' : 'Activer la musique'}
+        aria-label={ariaLabel}
+        title={ariaLabel}
         aria-pressed={isPlaying}
         className={`agf-audio-toggle${isPlaying ? ' is-playing' : ''}`}
       >
@@ -199,4 +154,3 @@ export default function AmbientAudioPlayer() {
     </>
   );
 }
-

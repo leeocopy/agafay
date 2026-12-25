@@ -737,8 +737,9 @@ body {
   z-index: 80;
   text-align: left;
   color: #1c2126;
-  max-height: min(460px, 76vh);
+  max-height: min(440px, calc(100dvh - 210px));
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .agf-hb-popover--calendar {
@@ -2298,4 +2299,54 @@ body {
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
   }
+}
+
+/* ================================================================
+   PRE-DELIVERY POLISH: CONTRAST, POPOVERS, SCROLLBAR & A11Y
+   ================================================================ */
+@media (min-width: 768px) and (max-height: 760px) {
+  .agf-hb-popover {
+    max-height: min(380px, calc(100dvh - 240px)) !important;
+    padding: 12px 14px !important;
+  }
+}
+
+.agf-hb-value {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Ensure crisp white headline contrast on beige tent photos */
+.slider-v5-variant-1 .image::after,
+.hero-v5 .image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 15, 0.34) 0%, rgba(20, 18, 15, 0.5) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.slider-v5-variant-1 .headline,
+.slider-v5-variant-1 .wysiwyg {
+  position: relative;
+  z-index: 2;
+}
+
+/* Prevent double scrollbar from anim1 iframe */
+#agafay-anim1-frame {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+/* Higher minimum opacity for scroll-scrubbed reading-reveal words */
+.reading-reveal-word {
+  opacity: max(var(--rr-opacity, 0.78), 0.78) !important;
+}
+
+/* Ensure hero headlines are legible on first paint */
+.hero-ink-slot h1,
+.hero-ink-slot {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
