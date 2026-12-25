@@ -87,6 +87,7 @@ export default function SitePageRenderer({
           }
           const isOpen = mobileMenu.classList.toggle('agf-mobile-open');
           mobileTrigger.classList.toggle('--active', isOpen);
+          mobileTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           document.body.classList.toggle('menu-mobile-open', isOpen);
         }
         return;
@@ -98,6 +99,7 @@ export default function SitePageRenderer({
         if (mobileMenu?.classList.contains('agf-mobile-open')) {
           mobileMenu.classList.remove('agf-mobile-open');
           trig?.classList.remove('--active');
+          trig?.setAttribute('aria-expanded', 'false');
           document.body.classList.remove('menu-mobile-open');
         }
         if (mobileClose.id === 'agf-mobile-menu-close') {
@@ -122,6 +124,135 @@ export default function SitePageRenderer({
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
+
+  // Sync live Beds24 nightly rates into mega-menu, lodge cards, and static price labels across all 5 languages
+  useEffect(() => {
+    let cancelled = false;
+    const CACHE_KEY = 'agafay_beds24_rates_v1';
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+
+    type RatesMap = Record<string, { nightlyRateEur: number; maxPeople: number }>;
+
+    const replaceEurAmount = (text: string, price: number): string => {
+      if (!Number.isFinite(price) || price <= 0) return text;
+      const rounded = Math.round(price);
+      if (/\d+\s*€/.test(text)) {
+        return text.replace(/\d+(\s*€)/, `${rounded}$1`);
+      }
+      if (/€\s*\d+/.test(text)) {
+        return text.replace(/(€\s*)\d+/, `$1${rounded}`);
+      }
+      return text;
+    };
+
+    const applyRates = (rates: RatesMap) => {
+      if (cancelled || !rates) return;
+      const slugs = Object.keys(rates);
+
+      // 1) Mega-menu & mobile menu items linking to /lodges/<slug>/
+      for (const slug of slugs) {
+        const rate = rates[slug]?.nightlyRateEur;
+        if (!rate) continue;
+        const menuLinks = document.querySelectorAll<HTMLAnchorElement>(`a[href*="/lodges/${slug}/"]`);
+        menuLinks.forEach((link) => {
+          const label = link.querySelector('.label');
+          if (label && label.textContent && /€/.test(label.textContent)) {
+            label.textContent = replaceEurAmount(label.textContent, rate);
+          }
+          // 2) Lodge card price spans inside the same card/article/container
+          const card = link.closest('article, .card, .room-card, .ts-card, .slider__item, .grid__item, .columns__item, li');
+          if (card) {
+            card.querySelectorAll<HTMLElement>('span, .price, .label, .tag__text').forEach((el) => {
+              if (el.children.length > 0) return;
+              const txt = el.textContent || '';
+              if (/€\s*\/\s*(?:nuit|night|noche|Nacht|notte)|€\s*\/\s*(?:nuit|night|noche|Nacht|notte)/i.test(txt) || (/(?:€|\bEUR\b)/.test(txt) && /nuit|night|noche|Nacht|notte/i.test(txt))) {
+                el.textContent = replaceEurAmount(txt, rate);
+              }
+            });
+          }
+        });
+      }
+
+      // 3) Legacy hero tags / select options
+      const slugMatchPatterns: Array<[string, RegExp]> = [
+        ['tente-vue-piscine', /piscine|pool view|vista piscina|poolblick/i],
+        ['tente-triple-vue-jardin', /triple|dreibett|tripla/i],
+        ['tente-vue-jardin', /jardin|garden|jardín|garten|giardino/i],
+        ['suite-deluxe-baignoire', /suite\s*deluxe/i],
+        ['chambre-royale-familiale', /royale|royal|real|könig|reale/i],
+      ];
+
+      const tagNodes = document.querySelectorAll<HTMLElement>('.tag__text, select#tags option');
+      tagNodes.forEach((node) => {
+        const txt = node.textContent || '';
+        if (!/€/.test(txt)) return;
+        for (const [slug, re] of slugMatchPatterns) {
+          if (re.test(txt) && rates[slug]?.nightlyRateEur) {
+            node.textContent = replaceEurAmount(txt, rates[slug].nightlyRateEur);
+            break;
+          }
+        }
+      });
+
+      // 4) Update hero pills minimum tent price ("Tentes dès X € / nuit")
+      const tentRates = [
+        rates['tente-vue-piscine']?.nightlyRateEur,
+        rates['tente-vue-jardin']?.nightlyRateEur,
+        rates['tente-triple-vue-jardin']?.nightlyRateEur,
+      ].filter((v): v is number => typeof v === 'number' && v > 0);
+      if (tentRates.length > 0) {
+        const minTent = Math.min(...tentRates);
+        document.querySelectorAll<HTMLElement>('.ts-hero-pill').forEach((pill) => {
+          const txt = pill.textContent || '';
+          if (/tente|tent|tienda|zelt|tenda/i.test(txt) && /€/.test(txt)) {
+            pill.textContent = replaceEurAmount(txt, minTent);
+          }
+        });
+      }
+      if (rates['suite-deluxe-baignoire']?.nightlyRateEur) {
+        document.querySelectorAll<HTMLElement>('.ts-hero-pill').forEach((pill) => {
+          const txt = pill.textContent || '';
+          if (/suite/i.test(txt) && /€/.test(txt)) {
+            pill.textContent = replaceEurAmount(txt, rates['suite-deluxe-baignoire'].nightlyRateEur);
+          }
+        });
+      }
+    };
+
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { ts: number; rooms: RatesMap };
+        if (parsed && Date.now() - parsed.ts < CACHE_TTL_MS && parsed.rooms) {
+          applyRates(parsed.rooms);
+          return () => {
+            cancelled = true;
+          };
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    fetch('/api/availability', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.rooms || cancelled) return;
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), rooms: data.rooms }));
+        } catch {
+          // Ignore storage errors
+        }
+        applyRates(data.rooms);
+      })
+      .catch(() => {
+        // Keep static Beds24-aligned fallback rates on error
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bodyHtml]);
 
   useEffect(() => {
     // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll

@@ -2304,11 +2304,50 @@ body {
 /* ================================================================
    PRE-DELIVERY POLISH: CONTRAST, POPOVERS, SCROLLBAR & A11Y
    ================================================================ */
-@media (min-width: 768px) and (max-height: 760px) {
+.agf-hb-popover {
+  max-height: min(440px, calc(100dvh - 180px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 768px) and (max-height: 780px) {
   .agf-hb-popover {
-    max-height: min(380px, calc(100dvh - 240px)) !important;
+    max-height: min(350px, calc(100dvh - 210px)) !important;
     padding: 12px 14px !important;
   }
+  .agf-hb-popover .agf-hb-cal-grid {
+    row-gap: 2px !important;
+  }
+  .agf-hb-popover .agf-hb-day {
+    height: 30px !important;
+  }
+  .agf-hb-popover-footer {
+    position: sticky;
+    bottom: -12px;
+    background: #ffffff;
+    padding: 10px 0 4px;
+    margin-top: 8px;
+    z-index: 2;
+  }
+}
+
+.agf-hb-field--room,
+.agf-hb-field--guests {
+  gap: 10px !important;
+  padding-right: 14px !important;
+}
+
+.agf-hb-field--room .agf-hb-copy,
+.agf-hb-field--guests .agf-hb-copy {
+  padding-right: 22px !important;
+  min-width: 0;
+}
+
+.agf-hb-field--room .agf-hb-chev,
+.agf-hb-field--guests .agf-hb-chev {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .agf-hb-value {
@@ -2335,8 +2374,15 @@ body {
 
 /* Prevent double scrollbar from anim1 iframe */
 #agafay-anim1-frame {
-  overflow: hidden;
-  scrollbar-width: none;
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+#agafay-anim1-frame::-webkit-scrollbar {
+  display: none !important;
+}
+.agafay-anim1-wrapper,
+#agafay-anim1-section {
+  overflow: hidden !important;
 }
 
 /* Higher minimum opacity for scroll-scrubbed reading-reveal words */
@@ -2344,9 +2390,14 @@ body {
   opacity: max(var(--rr-opacity, 0.78), 0.78) !important;
 }
 
-/* Ensure hero headlines are legible on first paint */
+/* Ensure hero headlines are crisp and visible immediately (no faded ink mask) */
 .hero-ink-slot h1,
-.hero-ink-slot {
+.hero-ink-slot,
+.hero-v1 h1,
+.hero-v1 .headline,
+[data-ink-headline] {
   opacity: 1 !important;
   visibility: visible !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }

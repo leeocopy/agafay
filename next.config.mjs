@@ -26,6 +26,15 @@ const nextConfig = {
         ],
       },
       {
+        source: '/logo-agafay-ecolodge.webp',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
         source: '/assets/:path*',
         headers: [
           {

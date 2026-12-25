@@ -37,7 +37,7 @@ export default function FloatingWhatsAppButton() {
     setMounted(true);
   }, []);
 
-  if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/suivi')) {
+  if (!mounted || pathname.startsWith('/admin')) {
     return null;
   }
 

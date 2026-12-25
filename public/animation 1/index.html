@@ -13,6 +13,13 @@
     #phaseOne {
       display: none !important;
     }
+    html, body.is-embed {
+      overflow: hidden !important;
+      scrollbar-width: none !important;
+    }
+    html::-webkit-scrollbar, body.is-embed::-webkit-scrollbar {
+      display: none !important;
+    }
 
     /* Mobile-only static stacked layout (desktop > 767px stays 100% unchanged) */
     @media (max-width: 767px) {
