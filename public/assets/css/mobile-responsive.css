@@ -2399,3 +2399,74 @@ body {
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
+
+/* ================================================================
+   GALLERY LIST VIEW -> CLEAN PHOTO GRID (NO TITLES / NO NUMBERS)
+   ================================================================ */
+#sb-gallery-root[data-view="list"] #sb-rows {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+#sb-gallery-root[data-view="list"] .sb-row {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  background: #e9e3d8 !important;
+  aspect-ratio: 4 / 3 !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+#sb-gallery-root[data-view="list"] .sb-row:hover {
+  background: #e9e3d8 !important;
+}
+
+#sb-gallery-root[data-view="list"] .sb-row-num,
+#sb-gallery-root[data-view="list"] .sb-row-title,
+#sb-gallery-root[data-view="list"] .sb-row-sub,
+#sb-gallery-root[data-view="list"] .sb-row-act,
+#sb-gallery-root[data-view="list"] .sb-row-meta,
+#sb-gallery-root[data-view="list"] .sb-row-info {
+  display: none !important;
+}
+
+#sb-gallery-root[data-view="list"] .sb-row-thumb,
+#sb-gallery-root[data-view="list"] .sb-row > div:has(img),
+#sb-gallery-root[data-view="list"] .sb-row img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#sb-gallery-root[data-view="list"] .sb-row:hover img {
+  transform: scale(1.04) !important;
+}
+
+@media (max-width: 1024px) {
+  #sb-gallery-root[data-view="list"] #sb-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #sb-gallery-root[data-view="list"] #sb-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
