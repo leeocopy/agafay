@@ -10,15 +10,35 @@
     body.is-embed #siteMenu,
     body.is-embed #report,
     body.is-embed .lottie-wrap,
+    body.is-embed #cine,
+    body.is-embed #deeperMask,
+    body.is-embed #deeper,
     #phaseOne {
       display: none !important;
     }
+    /* Keep the zoomed bar photo (.forest-clip) at opacity 1 when it reaches full screen (100vw x 100vh) */
+    body.is-embed .forest-clip {
+      opacity: 1 !important;
+    }
+    body.is-embed .scatter {
+      margin-bottom: 0 !important;
+    }
+    /* Extra scroll room AFTER #scatter (outside it!) so section.bottom stays exact and forest zooms to fill 100vw x 100vh */
+    body.is-embed #deeperEnd {
+      display: block !important;
+      height: 100svh !important;
+      background: transparent !important;
+    }
     html, body.is-embed {
-      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
       scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
     }
     html::-webkit-scrollbar, body.is-embed::-webkit-scrollbar {
       display: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
 
     /* Mobile-only static stacked layout (desktop > 767px stays 100% unchanged) */
@@ -483,7 +503,7 @@
         s2.src = 'vendor/ScrollTrigger.min.js';
         s2.onload = function () {
           var s3 = document.createElement('script');
-          s3.src = 'app.js?v=agafay11';
+          s3.src = 'app.js?v=agafay12';
           document.body.appendChild(s3);
         };
         document.head.appendChild(s2);

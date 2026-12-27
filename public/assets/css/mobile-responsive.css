@@ -2372,17 +2372,15 @@ body {
   z-index: 2;
 }
 
-/* Prevent double scrollbar from anim1 iframe */
+/* Hide visible scrollbar on anim1 iframe while keeping desktop scroll animation working */
 #agafay-anim1-frame {
-  overflow: hidden !important;
   scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 #agafay-anim1-frame::-webkit-scrollbar {
   display: none !important;
-}
-.agafay-anim1-wrapper,
-#agafay-anim1-section {
-  overflow: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 /* Higher minimum opacity for scroll-scrubbed reading-reveal words */

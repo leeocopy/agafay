@@ -152,7 +152,7 @@ function addTrail(parent, items, className = "trail-item") {
     el.className = className + (item.color ? " bg-" + item.color : "") + (item.forest ? " forest-tile" : "");
     placeTrail(el, item);
     if (item.forest) {
-      el.innerHTML = `<div class="forest-clip"><div class="forest-frame"><div class="forest-shift"><img src="/PHOTO/new/restau-bar.jpg" alt="Agafay Ecolodge"></div></div></div>`;
+      el.innerHTML = `<div class="forest-clip"><div class="forest-frame"><div class="forest-shift"><img src="/PHOTO/new/anim1-final-pool.jpg" alt="Agafay Ecolodge"></div></div></div>`;
     } else if (item.src) {
       const img = document.createElement("img");
       img.src = item.src;
