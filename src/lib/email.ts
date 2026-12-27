@@ -79,7 +79,7 @@ const GUEST_COPY: Record<
       'Votre réservation à Agafay Ecolodge est confirmée immédiatement. Vous trouverez ci-dessous le récapitulatif de votre séjour.',
     introStatus: (st) => `Le statut de votre demande de réservation est désormais : ${st}.`,
     trackCta: 'Suivre ma demande en ligne',
-    footer: 'Agafay Ecolodge · Désert d’Agafay, Marrakech · +212 666 56 38 71',
+    footer: 'Agafay Ecolodge · Désert d’Agafay, Marrakech · +212 661 61 68 36',
   },
   en: {
     subjectNew: (ref) => `Your booking request ${ref} — Agafay Ecolodge`,
@@ -92,7 +92,7 @@ const GUEST_COPY: Record<
       'Your booking at Agafay Ecolodge is confirmed. Here is the summary of your stay.',
     introStatus: (st) => `Your booking request status has been updated to: ${st}.`,
     trackCta: 'Track my request online',
-    footer: 'Agafay Ecolodge · Agafay Desert, Marrakech · +212 666 56 38 71',
+    footer: 'Agafay Ecolodge · Agafay Desert, Marrakech · +212 661 61 68 36',
   },
   es: {
     subjectNew: (ref) => `Su solicitud de reserva ${ref} — Agafay Ecolodge`,
@@ -105,7 +105,7 @@ const GUEST_COPY: Record<
       'Su reserva en Agafay Ecolodge ha sido confirmada al instante. A continuación encontrará el resumen de su estancia.',
     introStatus: (st) => `El estado de su solicitud de reserva es ahora: ${st}.`,
     trackCta: 'Seguir mi solicitud en línea',
-    footer: 'Agafay Ecolodge · Desierto de Agafay, Marrakech · +212 666 56 38 71',
+    footer: 'Agafay Ecolodge · Desierto de Agafay, Marrakech · +212 661 61 68 36',
   },
   de: {
     subjectNew: (ref) => `Ihre Buchungsanfrage ${ref} — Agafay Ecolodge`,
@@ -118,7 +118,7 @@ const GUEST_COPY: Record<
       'Ihre Buchung im Agafay Ecolodge wurde sofort bestätigt. Unten finden Sie Ihre Aufenthaltsübersicht.',
     introStatus: (st) => `Der Status Ihrer Buchungsanfrage lautet jetzt: ${st}.`,
     trackCta: 'Meine Anfrage online verfolgen',
-    footer: 'Agafay Ecolodge · Agafay-Wüste, Marrakesch · +212 666 56 38 71',
+    footer: 'Agafay Ecolodge · Agafay-Wüste, Marrakesch · +212 661 61 68 36',
   },
   it: {
     subjectNew: (ref) => `La tua richiesta di prenotazione ${ref} — Agafay Ecolodge`,
@@ -131,7 +131,7 @@ const GUEST_COPY: Record<
       'La tua prenotazione presso Agafay Ecolodge è confermata. Qui sotto trovi il riepilogo del tuo soggiorno.',
     introStatus: (st) => `Lo stato della tua richiesta di prenotazione è ora: ${st}.`,
     trackCta: 'Segui la mia richiesta online',
-    footer: 'Agafay Ecolodge · Deserto di Agafay, Marrakech · +212 666 56 38 71',
+    footer: 'Agafay Ecolodge · Deserto di Agafay, Marrakech · +212 661 61 68 36',
   },
 };
 
