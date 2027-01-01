@@ -17,26 +17,106 @@ const AUDIO_LABELS: Record<'fr' | 'en' | 'es' | 'de' | 'it', { on: string; off: 
 export default function AmbientAudioPlayer() {
   const pathname = usePathname() || '/';
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userMutedRef = useRef(false);
+  const gestureCleanupRef = useRef<(() => void) | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   const isHiddenRoute = pathname.startsWith('/admin') || pathname.startsWith('/suivi');
+  const isHomeRoute = /^\/(?:en|es|de|it)?\/?$/.test(pathname);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Only plays when the user explicitly clicks the music toggle button (no autoplay on unrelated clicks/menus)
+  // Auto-play on Home pages (and on fresh site load); if muted by user, stay muted on other pages until returning Home
+  useEffect(() => {
+    if (!mounted || isHiddenRoute) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const cleanupGesture = () => {
+      if (gestureCleanupRef.current) {
+        gestureCleanupRef.current();
+        gestureCleanupRef.current = null;
+      }
+    };
+
+    if (isHomeRoute) {
+      userMutedRef.current = false;
+    }
+
+    if (userMutedRef.current) {
+      cleanupGesture();
+      return;
+    }
+
+    const tryPlay = () => {
+      if (userMutedRef.current) return;
+      audio.volume = TARGET_VOLUME;
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          cleanupGesture();
+        })
+        .catch(() => {
+          setIsPlaying(false);
+          // Browser blocked autoplay before user gesture: wait for first interaction
+          if (!gestureCleanupRef.current && !userMutedRef.current) {
+            const onFirstGesture = (e: Event) => {
+              const target = e.target as HTMLElement | null;
+              if (target?.closest?.('[data-agafay-audio-btn="true"]')) return;
+              if (userMutedRef.current) {
+                cleanupGesture();
+                return;
+              }
+              audio.volume = TARGET_VOLUME;
+              audio
+                .play()
+                .then(() => {
+                  setIsPlaying(true);
+                  cleanupGesture();
+                })
+                .catch(() => {
+                  // Keep listener until browser unlocks audio
+                });
+            };
+            const events = ['pointerdown', 'touchstart', 'keydown'] as const;
+            events.forEach((ev) => window.addEventListener(ev, onFirstGesture, { passive: true }));
+            gestureCleanupRef.current = () => {
+              events.forEach((ev) => window.removeEventListener(ev, onFirstGesture));
+            };
+          }
+        });
+    };
+
+    if (isHomeRoute || !audio.paused) {
+      tryPlay();
+    }
+
+    return () => {
+      cleanupGesture();
+    };
+  }, [mounted, isHiddenRoute, isHomeRoute, pathname]);
+
   const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
+    if (gestureCleanupRef.current) {
+      gestureCleanupRef.current();
+      gestureCleanupRef.current = null;
+    }
+
     if (!audio.paused) {
+      userMutedRef.current = true;
       audio.pause();
       setIsPlaying(false);
       return;
     }
 
+    userMutedRef.current = false;
     audio.volume = TARGET_VOLUME;
     audio
       .play()

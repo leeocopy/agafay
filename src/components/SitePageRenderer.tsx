@@ -268,6 +268,18 @@ export default function SitePageRenderer({
     };
     window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
+    // Always restart at top of page on browser refresh (unless deep-linked with a #hash like #agf-booking)
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
+    } catch {
+      // ignore
+    }
+
     // Sync html lang & body classes for exact theme behavior (preserve gallery lock classes)
     document.documentElement.lang = lang || 'fr-FR';
     document.body.dataset.site = 'agafay';
@@ -302,7 +314,7 @@ export default function SitePageRenderer({
       // Load booking modal handler in parallel with theme bundle
       const bookingPromise = loadScript('/assets/js/agafay-booking.js');
       await loadScript('/assets/js/vendor.min.js');
-      await loadScript('/assets/js/app.min.js');
+      await loadScript('/assets/js/app.min.js?v=agafay2');
       await bookingPromise;
       if (hasReserveWidget) {
         await loadScript('/assets/js/reserve-agafay.js');
