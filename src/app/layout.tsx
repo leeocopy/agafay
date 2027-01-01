@@ -58,7 +58,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="stylesheet" href="/assets/css/theme.css" />
-        <link rel="stylesheet" href="/assets/css/mobile-responsive.css" />
+        <link rel="stylesheet" href="/assets/css/mobile-responsive.css?v=20270101" />
       </head>
       <body data-site="agafay" className="agafay-theme" suppressHydrationWarning>
         <DeferredFonts />

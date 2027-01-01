@@ -2470,3 +2470,50 @@ body {
     gap: 10px !important;
   }
 }
+
+/* ================================================================
+   UN HAVRE DE PAIX CAROUSEL: HIDE STALE MUTE ICON & SHOW MOBILE ARROWS
+   ================================================================ */
+.slider-v5-variant-1 .slider__audio {
+  display: none !important;
+}
+
+.agf-story-mob-btn {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .slider-v5-variant-1 .sliders {
+    position: relative !important;
+  }
+  .agf-story-mob-btn {
+    appearance: none;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 45 !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 0 2px !important;
+    border-radius: 9999px !important;
+    background: rgba(24, 24, 24, 0.58) !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    color: #ffffff !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  }
+  .agf-story-mob-prev {
+    left: 10px !important;
+  }
+  .agf-story-mob-next {
+    right: 10px !important;
+  }
+}

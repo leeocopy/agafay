@@ -254,6 +254,197 @@ export default function SitePageRenderer({
     };
   }, [bodyHtml]);
 
+  // Clean, zero-conflict mobile carousel for "UN HAVRE DE PAIX À AGAFAY" (desktop stays 100% native app.min.js)
+  useEffect(() => {
+    const section = document.querySelector<HTMLElement>('.slider-v5-variant-1');
+    if (!section) return;
+    const slidersWrap = section.querySelector<HTMLElement>('.sliders');
+    const audioEl = section.querySelector<HTMLElement>('.slider__audio');
+    if (audioEl) audioEl.style.display = 'none';
+    if (!slidersWrap) return;
+
+    const STORY_PHOTOS = [
+      { src: '/PHOTO/new/pass-soiree-pool-night.jpg', alt: 'Agafay Ecolodge — Soirée magique au bord de la piscine' },
+      { src: '/PHOTO/new/atlas-peaks-1.jpg', alt: 'Agafay Ecolodge — Désert d’Agafay et montagnes de l’Atlas' },
+      { src: '/PHOTO/new/exp-balloon-sunrise.jpg', alt: 'Agafay Ecolodge — Vol en montgolfière au lever du soleil' },
+      { src: '/PHOTO/new/diner-sous-les-etoiles.jpg', alt: 'Agafay Ecolodge — Dîner sous les étoiles' },
+      { src: '/PHOTO/new/royale-terrace-pool.jpg', alt: 'Agafay Ecolodge — Détente et piscine panoramique' },
+    ];
+
+    const hostEl = slidersWrap.parentElement || slidersWrap;
+    hostEl.style.position = 'relative';
+
+    let mobWrap: HTMLDivElement | null = null;
+    let mobImg: HTMLImageElement | null = null;
+    let mobBars: HTMLDivElement[] = [];
+    let mobTimer: number | null = null;
+    let currentIdx = 0;
+    let inView = false;
+
+    const stopTimer = () => {
+      if (mobTimer !== null) {
+        window.clearInterval(mobTimer);
+        mobTimer = null;
+      }
+    };
+
+    const showSlide = (idx: number) => {
+      const safe = ((idx % STORY_PHOTOS.length) + STORY_PHOTOS.length) % STORY_PHOTOS.length;
+      currentIdx = safe;
+      if (mobImg) {
+        mobImg.style.opacity = '0.25';
+        mobImg.src = STORY_PHOTOS[safe].src;
+        mobImg.alt = STORY_PHOTOS[safe].alt;
+        requestAnimationFrame(() => {
+          if (mobImg) mobImg.style.opacity = '1';
+        });
+      }
+      mobBars.forEach((bar, i) => {
+        bar.style.transition = 'none';
+        bar.style.transformOrigin = '0% 50%';
+        bar.style.transform = i < safe ? 'scaleX(1)' : 'scaleX(0)';
+        if (i === safe) {
+          void bar.offsetWidth;
+          bar.style.transition = 'transform 4.5s linear';
+          bar.style.transform = 'scaleX(1)';
+        }
+      });
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (!inView || !mobWrap) return;
+      mobTimer = window.setInterval(() => {
+        if (!inView || !mobWrap) return;
+        showSlide(currentIdx + 1);
+      }, 4500);
+    };
+
+    const setLegacyDisplay = (hide: boolean) => {
+      slidersWrap.style.display = hide ? 'none' : '';
+    };
+
+    const mountMobile = () => {
+      if (mobWrap) return;
+      setLegacyDisplay(true);
+
+      mobWrap = document.createElement('div');
+      mobWrap.className = 'agf-mob-story';
+      mobWrap.style.cssText = 'position:relative;width:100%;padding:0 58px;box-sizing:border-box;margin:0 auto;';
+
+      const frame = document.createElement('div');
+      frame.style.cssText =
+        'position:relative;width:100%;aspect-ratio:9/15;border-radius:4px;overflow:hidden;background:#1a1e22;';
+
+      mobImg = document.createElement('img');
+      mobImg.src = STORY_PHOTOS[0].src;
+      mobImg.alt = STORY_PHOTOS[0].alt;
+      mobImg.decoding = 'async';
+      mobImg.style.cssText =
+        'width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.35s ease;';
+      frame.appendChild(mobImg);
+      mobWrap.appendChild(frame);
+
+      const makeBtn = (side: 'left' | 'right', char: string, label: string, dir: 1 | -1) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', label);
+        btn.innerHTML = char;
+        btn.style.cssText = [
+          'position:absolute',
+          'top:46%',
+          'transform:translateY(-50%)',
+          `${side}:10px`,
+          'z-index:60',
+          'width:38px',
+          'height:38px',
+          'border-radius:9999px',
+          'background:rgba(24,24,24,0.68)',
+          'border:1.5px solid rgba(255,255,255,0.85)',
+          'color:#ffffff',
+          'font-size:24px',
+          'line-height:1',
+          'padding:0 0 2px',
+          'display:inline-flex',
+          'align-items:center',
+          'justify-content:center',
+          'cursor:pointer',
+          'box-shadow:0 4px 14px rgba(0,0,0,0.3)',
+        ].join(';');
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showSlide(currentIdx + dir);
+          startTimer();
+        });
+        return btn;
+      };
+
+      mobWrap.appendChild(makeBtn('left', '&#8249;', 'Photo précédente', -1));
+      mobWrap.appendChild(makeBtn('right', '&#8250;', 'Photo suivante', 1));
+
+      const dotsRow = document.createElement('div');
+      dotsRow.style.cssText = 'display:flex;gap:6px;margin-top:14px;';
+      mobBars = STORY_PHOTOS.map((_, i) => {
+        const track = document.createElement('div');
+        track.style.cssText =
+          'flex:1;height:2px;background:rgba(255,255,255,0.28);border-radius:2px;overflow:hidden;cursor:pointer;';
+        const fill = document.createElement('div');
+        fill.style.cssText = 'width:100%;height:100%;background:#ffffff;transform:scaleX(0);transform-origin:0% 50%;';
+        track.appendChild(fill);
+        track.addEventListener('click', () => {
+          showSlide(i);
+          startTimer();
+        });
+        dotsRow.appendChild(track);
+        return fill;
+      });
+      mobWrap.appendChild(dotsRow);
+
+      slidersWrap.insertAdjacentElement('afterend', mobWrap);
+      showSlide(currentIdx);
+    };
+
+    const unmountMobile = () => {
+      stopTimer();
+      if (mobWrap) {
+        mobWrap.remove();
+        mobWrap = null;
+        mobImg = null;
+        mobBars = [];
+      }
+      setLegacyDisplay(false);
+    };
+
+    const syncMode = () => {
+      if (window.innerWidth <= 767) mountMobile();
+      else unmountMobile();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        if (inView && mobWrap) {
+          showSlide(currentIdx);
+          startTimer();
+        } else {
+          stopTimer();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(section);
+
+    syncMode();
+    window.addEventListener('resize', syncMode);
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener('resize', syncMode);
+      unmountMobile();
+    };
+  }, [bodyHtml]);
+
   useEffect(() => {
     // Suppress benign HTMLMediaElement play()/pause() AbortError rejections from legacy autoplay-onscroll
     const handleUnhandledRejection = (e: PromiseRejectionEvent) => {
@@ -314,7 +505,7 @@ export default function SitePageRenderer({
       // Load booking modal handler in parallel with theme bundle
       const bookingPromise = loadScript('/assets/js/agafay-booking.js');
       await loadScript('/assets/js/vendor.min.js');
-      await loadScript('/assets/js/app.min.js?v=agafay2');
+      await loadScript('/assets/js/app.min.js?v=agafay3');
       await bookingPromise;
       if (hasReserveWidget) {
         await loadScript('/assets/js/reserve-agafay.js');
